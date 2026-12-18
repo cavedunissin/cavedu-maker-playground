@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>橋樑挑戰預算：載重除以成本｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#8a5a33">專題整合與永續</span>
+<h1>橋樑挑戰預算：載重除以成本</h1>
+<p class="lede"><strong>學習目標：</strong>在材料預算內設計橋，比較載重／成本比。<br>
+<strong>建議時間：</strong>35 分鐘　<strong>教師提問：</strong>同樣預算，買粗材料還是買更多斜撐？</p>
+<div class="mis"><b>要打破的誤解：</b>用最多材料就會贏，預算只是限制。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">選材料、調用量、跨距與結構型式，看承載、成本與效率比。</p>
+<div class="controls"><div class="ctl"><label for="mat">材料</label><select id="mat"><option value="stick" selected>冰棒棍（NT$2/支）</option><option value="balsa">巴沙木條（NT$15/支）</option><option value="steel">鋼條（NT$60/支）</option></select></div>
+<div class="ctl"><label for="count">材料數量<output id="count-val"></output></label><input type="range" id="count" min="10" max="200" step="5" value="60" data-unit=" 支"></div>
+<div class="ctl"><label for="span">跨距<output id="span-val"></output></label><input type="range" id="span" min="30" max="120" step="5" value="60" data-unit=" cm"></div>
+<div class="ctl"><label for="design">結構型式</label><select id="design"><option value="beam" selected>平板樑</option><option value="truss">桁架</option><option value="arch">拱橋</option></select></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「橋樑挑戰預算：載重除以成本」這個 lab。頁面上有這些控制項：「材料」選單（冰棒棍（NT$2/支）／巴沙木條（NT$15/支）／鋼條（NT$60/支））、「材料數量」滑桿（10–200 支）、「跨距」滑桿（30–120 cm）、「結構型式」選單（平板樑／桁架／拱橋），調整後畫面與量化結果會即時更新。學習目標是：在材料預算內設計橋，比較載重／成本比。要打破的誤解是：用最多材料就會贏，預算只是限制。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>冰棒棍或竹籤、熱熔膠、砝碼、預算表</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>載重測試站在側邊，不要把手伸到橋下。</p></section>
+</div>
+<p><strong>工程的勝負是效率：每塊錢換到多少性能。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var mat=sv("mat"),count=v("count"),span=v("span"),design=sv("design");
+ var M={stick:[2,0.9],balsa:[15,2.6],steel:[60,9]}[mat]; // 單價, 單支強度係數
+ var designF={beam:0.35,truss:1,arch:0.85}[design];
+ var cap=M[1]*Math.pow(count,0.72)*designF*Math.pow(60/span,1.5)*2.2; // kg
+ var cost=count*M[0]+40,ratio=cap/cost*100;
+ clear();var x0=80,x1=640,y=200,sag=Math.min(40,300/Math.max(cap,1));
+ if(design==="arch"){ctx.strokeStyle="#c75b26";ctx.lineWidth=7;ctx.beginPath();ctx.arc(360,y+120,300,Math.PI*1.15,Math.PI*1.85);ctx.stroke()}
+ line(x0,y,x1,y,"#8a5a33",7);
+ if(design==="truss"){line(x0,y-64,x1,y-64,"#8a5a33",5);var p=8;
+  for(var i=0;i<p;i++){var px=x0+(x1-x0)*i/p,pw=(x1-x0)/p;line(px,y,px+pw,y-64,"#c75b26",3.5);line(px,y-64,px,y,"#b8860b",3)}}
+ line(x0,y,x0-20,y+56,"#2b2622",4);line(x1,y,x1+20,y+56,"#2b2622",4);
+ rect(326,y+6,68,34,"#3f7d5a");txt(fmt(cap,1)+" kg",360,y+29,"#fff","center",15);
+ txt("跨距 "+span+" cm",360,320,"#6f6259","center");
+ metrics([["預估承載",fmt(cap,1)+" kg"],["總成本","NT$"+fmt(cost,0)],
+  ["效率（每 NT$100 承載）",fmt(ratio,2)+" kg"],["結構效率係數",fmt(designF,2)]]);
+ verdict(design==="beam"?"平板樑效率最低：同樣材料做成桁架，承載可以差近 3 倍。":
+  mat==="steel"&&ratio<1?"鋼條強但貴，效率比被成本吃掉——比賽看的是比值不是絕對強度。":
+  "效率不錯。材料用量有邊際遞減（指數 0.72），堆料到後面不划算。",design==="beam"?"warn":"");
+}
+</script>
+</body></html>

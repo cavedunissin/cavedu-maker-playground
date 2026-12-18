@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>防呆設計：讓錯誤裝不進去｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#2f6f8f">產品與使用者</span>
+<h1>防呆設計：讓錯誤裝不進去</h1>
+<p class="lede"><strong>學習目標：</strong>比較防呆手法對裝反錯誤率的影響，用模擬驗證。<br>
+<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>USB-C 為什麼正反都能插？舊 USB 為什麼總是插反？</p>
+<div class="mis"><b>要打破的誤解：</b>使用者小心一點就好，裝反是使用者的錯。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">選防呆手法、調使用者匆忙程度，模擬 200 次安裝的錯誤次數。</p>
+<div class="controls"><div class="ctl"><label for="design">防呆手法</label><select id="design"><option value="none" selected>對稱設計（無防呆）</option><option value="color">顏色標示</option><option value="label">文字標籤</option><option value="shape">形狀不對稱（缺口/凸點）</option><option value="keyed">物理卡榫（裝反進不去）</option></select></div>
+<div class="ctl"><label for="hurry">使用者匆忙程度<output id="hurry-val"></output></label><input type="range" id="hurry" min="0" max="100" step="5" value="50" data-unit=" %"></div>
+<div class="ctl"><label for="light">環境光線<output id="light-val"></output></label><input type="range" id="light" min="10" max="100" step="5" value="70" data-unit=" %"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「防呆設計：讓錯誤裝不進去」這個 lab。頁面上有這些控制項：「防呆手法」選單（對稱設計（無防呆）／顏色標示／文字標籤／形狀不對稱（缺口/凸點）／物理卡榫（裝反進不去））、「使用者匆忙程度」滑桿（0–100 %）、「環境光線」滑桿（10–100 %），調整後畫面與量化結果會即時更新。學習目標是：比較防呆手法對裝反錯誤率的影響，用模擬驗證。要打破的誤解是：使用者小心一點就好，裝反是使用者的錯。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>電池盒、不同插頭、樂高積木（不對稱卡榫）</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>電池裝反可能漏液，示範用沒電的電池。</p></section>
+</div>
+<p><strong>好的設計讓錯誤不可能發生，而不是事後責怪使用者。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var design=sv("design"),hurry=v("hurry")/100,light=v("light")/100;
+ var base={none:.5,color:.18,label:.22,shape:.03,keyed:0}[design];
+ var p=base*(0.5+hurry)*(design==="color"||design==="label"?(1.6-light):1);
+ p=Math.min(0.95,p);var rnd=seeded(7),errors=0;
+ for(var i=0;i<200;i++)if(rnd()<p)errors++;
+ clear();var cx=360,cy=170;
+ rect(cx-130,cy-60,260,120,"#f6ecdd","#8a5a33");
+ if(design==="shape"||design==="keyed"){rect(cx+96,cy-60,34,44,"#c75b26");txt("缺口",cx+113,cy-74,"#c75b26","center",13)}
+ if(design==="color"){circ(cx-80,cy,20,"#b23a2a");circ(cx+80,cy,20,"#2b2622");txt("+ 紅",cx-80,cy+48,"#b23a2a","center");txt("− 黑",cx+80,cy+48,"#2b2622","center")}
+ if(design==="label"){txt("+  正極",cx-80,cy+6,"#2b2622","center",17);txt("−  負極",cx+80,cy+6,"#2b2622","center",17)}
+ if(design==="none"){circ(cx-80,cy,20,"#cccccc","#8a5a33");circ(cx+80,cy,20,"#cccccc","#8a5a33");txt("長得一模一樣…",cx,cy+92,"#6f6259","center")}
+ txt("模擬 200 次安裝",cx,52,"#2b2622","center",16);
+ metrics([["單次裝反機率",fmt(p*100,1)+" %"],["200 次中錯誤",errors+" 次"],
+  ["每 1000 台預估錯誤",fmt(p*1000,0)+" 台"]]);
+ verdict(design==="keyed"?"物理卡榫讓錯誤「裝不進去」，機率直接歸零——這是防呆的最高境界。":
+  design==="shape"?"形狀不對稱幾乎不用看就能裝對，匆忙或暗處都有效。":
+  "靠標示防呆，匆忙、光線差、看不懂文字時就失效。升級到形狀防呆吧。",
+  p>0.15?"bad":p>0.05?"warn":"");
+}
+</script>
+</body></html>

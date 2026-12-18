@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>齒輪比與扭力：快與力只能換｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#c75b26">機構與運動</span>
+<h1>齒輪比與扭力：快與力只能換</h1>
+<p class="lede"><strong>學習目標：</strong>用齒數算出輸出轉速與扭力，替小車選對減速比。<br>
+<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>爬坡車和競速車，齒輪比應該往哪邊調？為什麼？</p>
+<div class="mis"><b>要打破的誤解：</b>齒輪只改變速度，力量不會變。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">換主動／從動齒數，看輸出轉速與扭力如何此消彼長（含 92% 傳動效率）。</p>
+<div class="controls"><div class="ctl"><label for="z1">主動齒輪齒數<output id="z1-val"></output></label><input type="range" id="z1" min="8" max="40" step="1" value="12" data-unit=" 齒"></div>
+<div class="ctl"><label for="z2">從動齒輪齒數<output id="z2-val"></output></label><input type="range" id="z2" min="8" max="60" step="1" value="36" data-unit=" 齒"></div>
+<div class="ctl"><label for="rpm">馬達轉速<output id="rpm-val"></output></label><input type="range" id="rpm" min="60" max="600" step="10" value="300" data-unit=" rpm"></div>
+<div class="ctl"><label for="tq">馬達扭力<output id="tq-val"></output></label><input type="range" id="tq" min="0.1" max="2" step="0.1" value="0.5" data-unit=" N·m"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「齒輪比與扭力：快與力只能換」這個 lab。頁面上有這些控制項：「主動齒輪齒數」滑桿（8–40 齒）、「從動齒輪齒數」滑桿（8–60 齒）、「馬達轉速」滑桿（60–600 rpm）、「馬達扭力」滑桿（0.1–2 N·m），調整後畫面與量化結果會即時更新。學習目標是：用齒數算出輸出轉速與扭力，替小車選對減速比。要打破的誤解是：齒輪只改變速度，力量不會變。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>齒輪組或樂高齒輪、小馬達、電池盒、轉速計 App</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>齒輪咬合處不要伸手指；長髮綁好。</p></section>
+</div>
+<p><strong>齒輪不創造能量，它只是把轉速換成扭力，或反過來。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function gear(x,y,r,teeth,color,phase){circ(x,y,r,color+"33",color);for(var i=0;i<teeth;i++){var t=phase+i/teeth*2*Math.PI;
+ line(x+Math.cos(t)*(r-4),y+Math.sin(t)*(r-4),x+Math.cos(t)*(r+7),y+Math.sin(t)*(r+7),color,3)}circ(x,y,7,color)}
+function update(){var z1=v("z1"),z2=v("z2"),rpm=v("rpm"),tq=v("tq");var ratio=z2/z1,eff=0.92;
+ var outRpm=rpm/ratio,outTq=tq*ratio*eff,pIn=tq*rpm*2*Math.PI/60,pOut=outTq*outRpm*2*Math.PI/60;
+ clear();var r1=28+z1*1.5,r2=28+z2*1.5;gear(190,180,r1,z1,"#b8860b",0.3);gear(190+r1+r2+12,180,r2,z2,"#c75b26",-0.3/ratio);
+ txt("主動 "+z1+" 齒",190,180+r1+34,"#2b2622","center");txt("從動 "+z2+" 齒",190+r1+r2+12,180+r2+34,"#2b2622","center");
+ txt("↻",190,60,"#b8860b","center",30);txt("↺",190+r1+r2+12,60,"#c75b26","center",30);
+ metrics([["減速比（從動/主動）",fmt(ratio,2)+" : 1"],["輸出轉速",fmt(outRpm,0)+" rpm"],
+  ["輸出扭力（含效率 92%）",fmt(outTq,2)+" N·m"],["功率 輸入→輸出",fmt(pIn,1)+" W → "+fmt(pOut,1)+" W"]]);
+ verdict(ratio>1?"減速增扭：轉速變慢 "+fmt(ratio,1)+" 倍，扭力約變大 "+fmt(ratio*eff,1)+" 倍，適合爬坡、載重。":
+  ratio<1?"增速減扭：轉得快但沒力，適合風扇、競速，負載太重會堵轉。":"1:1 只改變方向，速度扭力都不變。",ratio<0.5?"warn":"");
+}
+</script>
+</body></html>

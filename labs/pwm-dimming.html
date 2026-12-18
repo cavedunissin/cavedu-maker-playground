@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWM 調光調速：用開關騙眼睛｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#b8860b">電路與電子</span>
+<h1>PWM 調光調速：用開關騙眼睛</h1>
+<p class="lede"><strong>學習目標：</strong>理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。<br>
+<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>PWM 調暗的 LED，用手機慢動作拍會看到什麼？</p>
+<div class="mis"><b>要打破的誤解：</b>調光就是把電壓調小，跟水龍頭一樣。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調 duty cycle 與頻率，看波形、平均電壓、閃爍感與馬達轉速。</p>
+<div class="controls"><div class="ctl"><label for="duty">Duty cycle<output id="duty-val"></output></label><input type="range" id="duty" min="0" max="100" step="1" value="50" data-unit=" %"></div>
+<div class="ctl"><label for="freq">PWM 頻率<output id="freq-val"></output></label><input type="range" id="freq" min="10" max="5000" step="10" value="490" data-unit=" Hz"></div>
+<div class="ctl"><label for="vs">電源電壓<output id="vs-val"></output></label><input type="range" id="vs" min="3" max="12" step="0.5" value="5" data-unit=" V"></div>
+<div class="ctl"><label for="load">負載</label><select id="load"><option value="led" selected>LED 調光</option><option value="motor">直流馬達調速</option></select></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「PWM 調光調速：用開關騙眼睛」這個 lab。頁面上有這些控制項：「Duty cycle」滑桿（0–100 %）、「PWM 頻率」滑桿（10–5000 Hz）、「電源電壓」滑桿（3–12 V）、「負載」選單（LED 調光／直流馬達調速），調整後畫面與量化結果會即時更新。學習目標是：理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。要打破的誤解是：調光就是把電壓調小，跟水龍頭一樣。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>Arduino／micro:bit、LED、直流馬達、手機慢動作攝影</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>馬達不要直接接微控制器腳位，要用驅動板；注意電源極性。</p></section>
+</div>
+<p><strong>PWM 不調電壓大小，它調「開的時間比例」，平均效果才是你要的。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var duty=v("duty"),freq=v("freq"),vs=v("vs"),load=sv("load");
+ var vavg=vs*duty/100,vrms=vs*Math.sqrt(duty/100),rpm=6000*duty/100*(vs/5);
+ clear();var Lx=70,Rx=680,T=60,B=260,periods=4,pw=(Rx-Lx)/periods;
+ line(Lx,B,Rx,B,"#8a5a33",2);ctx.strokeStyle="#c75b26";ctx.lineWidth=3;ctx.beginPath();
+ for(var p=0;p<periods;p++){var x=Lx+p*pw,on=pw*duty/100;
+  ctx.moveTo(x,B);ctx.lineTo(x,T);ctx.lineTo(x+on,T);ctx.lineTo(x+on,B);ctx.lineTo(x+pw,B)}ctx.stroke();
+ ctx.setLineDash([6,5]);line(Lx,B-(B-T)*duty/100,Rx,B-(B-T)*duty/100,"#3f7d5a",2.5);ctx.setLineDash([]);
+ txt("平均電壓 "+fmt(vavg,2)+" V",Rx-170,B-(B-T)*duty/100-10,"#3f7d5a");
+ txt(vs+" V",Lx-8,T+5,"#6f6259","right");txt("0 V",Lx-8,B,"#6f6259","right");
+ txt("一週期 = "+fmt(1000/freq,2)+" ms，開 "+fmt(10*duty/freq,2)+" ms",360,320,"#2b2622","center");
+ metrics([["平均電壓",fmt(vavg,2)+" V"],["RMS 電壓（發熱相關）",fmt(vrms,2)+" V"],
+  [load==="led"?"感知亮度約":"馬達轉速約",load==="led"?fmt(Math.pow(duty/100,0.6)*100,0)+" %":fmt(rpm,0)+" rpm"],
+  ["閃爍風險",freq<60?"明顯閃爍":freq<200?"餘光可能察覺":"幾乎無感"]]);
+ verdict(freq<60?"頻率太低，眼睛直接看到閃爍，馬達也會抖——提高頻率（Arduino 預設約 490Hz）。":
+  load==="motor"&&duty>0&&duty<18?"duty 太小，馬達扭力不足以克服靜摩擦，會嗡嗡叫不轉。":
+  "duty 決定平均效果，頻率決定騙不騙得過眼睛與馬達慣性。",freq<60?"warn":(load==="motor"&&duty>0&&duty<18)?"warn":"");
+}
+</script>
+</body></html>

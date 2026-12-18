@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雷射切割 Kerf：切縫吃掉的尺寸｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#7a4a8c">設計與製造</span>
+<h1>雷射切割 Kerf：切縫吃掉的尺寸</h1>
+<p class="lede"><strong>學習目標：</strong>算出 kerf 對卡榫鬆緊的影響，學會補償設計尺寸。<br>
+<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>卡榫畫 3mm、槽也畫 3mm，為什麼組起來鬆鬆的？</p>
+<div class="mis"><b>要打破的誤解：</b>圖上尺寸就是成品尺寸，畫多少切多少。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調 kerf、卡榫與槽的設計寬度，開關補償，看實際鬆緊。</p>
+<div class="controls"><div class="ctl"><label for="kerf">Kerf 切縫寬度<output id="kerf-val"></output></label><input type="range" id="kerf" min="0.05" max="0.4" step="0.01" value="0.15" data-unit=" mm"></div>
+<div class="ctl"><label for="tab">卡榫設計寬度<output id="tab-val"></output></label><input type="range" id="tab" min="2.6" max="3.4" step="0.01" value="3.0" data-unit=" mm"></div>
+<div class="ctl"><label for="slot">槽設計寬度<output id="slot-val"></output></label><input type="range" id="slot" min="2.6" max="3.4" step="0.01" value="3.0" data-unit=" mm"></div>
+<div class="ctl"><label for="comp">Kerf 補償</label><select id="comp"><option value="0" selected>不補償</option><option value="1">已補償（圖面外擴 kerf/2）</option></select></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「雷射切割 Kerf：切縫吃掉的尺寸」這個 lab。頁面上有這些控制項：「Kerf 切縫寬度」滑桿（0.05–0.4 mm）、「卡榫設計寬度」滑桿（2.6–3.4 mm）、「槽設計寬度」滑桿（2.6–3.4 mm）、「Kerf 補償」選單（不補償／已補償（圖面外擴 kerf/2）），調整後畫面與量化結果會即時更新。學習目標是：算出 kerf 對卡榫鬆緊的影響，學會補償設計尺寸。要打破的誤解是：圖上尺寸就是成品尺寸，畫多少切多少。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>雷射切割機（教師操作）、3mm 椴木板、游標卡尺</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>雷射切割由教師操作，盯著機器不可離開；注意通風與防火。</p></section>
+</div>
+<p><strong>雷射光束有寬度，設計時要先把切縫算進去。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var kerf=v("kerf"),tab=v("tab"),slot=v("slot"),comp=sv("comp")==="1";
+ var tabAct=comp?tab:tab-kerf,slotAct=comp?slot:slot+kerf,gap=(slotAct-tabAct)*1000;
+ var fit=Math.abs(gap)<=60?"剛好（手壓可入）":gap>60?"太鬆（會晃）":"太緊（壓不進／會裂）";
+ clear();var sc=90,cx=360;
+ rect(cx-slotAct*sc/2-160,90,160,190,"#d9b98a","#8a5a33");rect(cx+slotAct*sc/2,90,160,190,"#d9b98a","#8a5a33");
+ txt("板材（槽）",cx-180,76,"#8a5a33");txt("實際槽寬 "+fmt(slotAct,2)+" mm",cx,320,"#2b2622","center");
+ rect(cx-tabAct*sc/2,150,tabAct*sc,130,gap<-60?"#b23a2a":"#c75b26","#8a5a33");
+ txt("卡榫實際 "+fmt(tabAct,2)+" mm",cx,140,"#c75b26","center");
+ if(gap>60){txt("← 縫隙 →",cx,120,"#b8860b","center")}
+ metrics([["卡榫實際寬度",fmt(tabAct,3)+" mm"],["槽實際寬度",fmt(slotAct,3)+" mm"],
+  ["間隙（槽−榫）",fmt(gap,0)+" µm"],["配合判斷",fit]]);
+ verdict(comp?"補償後圖面尺寸＝成品尺寸。實務上先切測試片量 kerf，再批次生產。":
+  gap>60?"沒補償時卡榫被切小、槽被切大，雙倍誤差——這就是鬆動來源。每邊補 kerf/2 = "+fmt(kerf/2,3)+" mm。":
+  fit,comp?"":(Math.abs(gap)<=60?"":"warn"));
+}
+</script>
+</body></html>

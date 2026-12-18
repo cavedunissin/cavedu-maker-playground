@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小屋能源預算：日夜平衡｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#8a5a33">專題整合與永續</span>
+<h1>小屋能源預算：日夜平衡</h1>
+<p class="lede"><strong>學習目標：</strong>算太陽能發電、電池儲能與負載的日夜平衡。<br>
+<strong>建議時間：</strong>30 分鐘　<strong>教師提問：</strong>陰天三天沒太陽，小屋靠什麼撐？</p>
+<div class="mis"><b>要打破的誤解：</b>裝了太陽能就用不完電，越大片越好。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調板子瓦數、日照、電池與負載，模擬 7 天電量進出。</p>
+<div class="controls"><div class="ctl"><label for="panel">太陽能板功率<output id="panel-val"></output></label><input type="range" id="panel" min="50" max="2000" step="50" value="400" data-unit=" W"></div>
+<div class="ctl"><label for="sun">等效日照時數<output id="sun-val"></output></label><input type="range" id="sun" min="1" max="8" step="0.5" value="4" data-unit=" 小時/天"></div>
+<div class="ctl"><label for="batt">電池容量<output id="batt-val"></output></label><input type="range" id="batt" min="0.5" max="20" step="0.5" value="5" data-unit=" kWh"></div>
+<div class="ctl"><label for="load">每日負載<output id="load-val"></output></label><input type="range" id="load" min="0.5" max="15" step="0.5" value="3" data-unit=" kWh/天"></div>
+<div class="ctl"><label for="cloud">陰天程度<output id="cloud-val"></output></label><input type="range" id="cloud" min="0" max="90" step="5" value="30" data-unit=" %"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「小屋能源預算：日夜平衡」這個 lab。頁面上有這些控制項：「太陽能板功率」滑桿（50–2000 W）、「等效日照時數」滑桿（1–8 小時/天）、「電池容量」滑桿（0.5–20 kWh）、「每日負載」滑桿（0.5–15 kWh/天）、「陰天程度」滑桿（0–90 %），調整後畫面與量化結果會即時更新。學習目標是：算太陽能發電、電池儲能與負載的日夜平衡。要打破的誤解是：裝了太陽能就用不完電，越大片越好。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>小型太陽能板、USB 電流計、電池、LED 燈串</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>電池接線防短路；太陽能板不要直視反光。</p></section>
+</div>
+<p><strong>能源系統要算最差的那幾天，不是平均的那一天。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var panel=v("panel"),sun=v("sun"),batt=v("batt"),load=v("load"),cloud=v("cloud")/100;
+ var gen=panel/1000*sun*0.82,balance=gen-load,autonomy=batt*0.85/load;
+ var soc=batt*0.7,pts=[],minSoc=100,weather=[1,0.9,1-cloud,1-cloud*1.2,0.95,1,1-cloud*0.8];
+ for(var d=0;d<7;d++){soc+=gen*Math.max(0.05,weather[d])-load;soc=Math.max(0,Math.min(batt,soc));
+  pts.push(soc/batt*100);minSoc=Math.min(minSoc,soc/batt*100)}
+ plot([[pts,"#b8860b","電池電量 %"]],0,105,"7 天電池電量（中段陰天）");
+ metrics([["每日發電約",fmt(gen,1)+" kWh"],["每日負載",fmt(load,1)+" kWh"],
+  ["日結餘",fmt(balance,1)+" kWh"],["無日照可撐",fmt(autonomy,1)+" 天"],["7 天最低電量",fmt(minSoc,0)+" %"]]);
+ verdict(minSoc<=2?"陰天期間電池見底會斷電：加大電池、減負載，或接受備援電源。":
+  balance<0?"平均每天入不敷出 "+fmt(-balance,1)+" kWh，電池再大也只是延後斷電。":
+  "日夜平衡成立。設計時用陰天情境驗證，不要只看晴天。",minSoc<=2||balance<0?"bad":"");
+}
+</script>
+</body></html>

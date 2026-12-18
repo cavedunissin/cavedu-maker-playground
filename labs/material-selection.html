@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>材料選擇：最硬不一定最好｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#7a4a8c">設計與製造</span>
+<h1>材料選擇：最硬不一定最好</h1>
+<p class="lede"><strong>學習目標：</strong>用樑彎曲公式比較材料的強度、重量、成本與變形。<br>
+<strong>建議時間：</strong>30 分鐘　<strong>教師提問：</strong>飛機為什麼不用鋼？手機殼為什麼不用木頭？</p>
+<div class="mis"><b>要打破的誤解：</b>最硬的材料最好，全部用金屬就對了。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">選材料、調載重、跨距與厚度，看應力、變形、安全係數與成本。</p>
+<div class="controls"><div class="ctl"><label for="mat">材料</label><select id="mat"><option value="pla" selected>PLA（3D 列印）</option><option value="wood">椴木合板</option><option value="acrylic">壓克力</option><option value="alu">鋁合金</option><option value="steel">鋼</option></select></div>
+<div class="ctl"><label for="load">中央載重<output id="load-val"></output></label><input type="range" id="load" min="1" max="50" step="1" value="10" data-unit=" kg"></div>
+<div class="ctl"><label for="span">跨距<output id="span-val"></output></label><input type="range" id="span" min="100" max="600" step="20" value="300" data-unit=" mm"></div>
+<div class="ctl"><label for="thick">厚度<output id="thick-val"></output></label><input type="range" id="thick" min="2" max="20" step="1" value="6" data-unit=" mm"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「材料選擇：最硬不一定最好」這個 lab。頁面上有這些控制項：「材料」選單（PLA（3D 列印）／椴木合板／壓克力／鋁合金／鋼）、「中央載重」滑桿（1–50 kg）、「跨距」滑桿（100–600 mm）、「厚度」滑桿（2–20 mm），調整後畫面與量化結果會即時更新。學習目標是：用樑彎曲公式比較材料的強度、重量、成本與變形。要打破的誤解是：最硬的材料最好，全部用金屬就對了。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>PLA、椴木板、壓克力、鋁條樣品、秤、砝碼</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>壓克力受力會脆裂，測試時戴護目鏡、不要站在正前方。</p></section>
+</div>
+<p><strong>選材料是在強度、重量、成本、加工之間找平衡點。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var mat=sv("mat"),load=v("load"),span=v("span"),t=v("thick"),w=40;
+ var M={pla:[3.5,50,1240,600],wood:[9,40,650,180],acrylic:[3.2,70,1180,350],alu:[69,240,2700,220],steel:[200,400,7850,60]}[mat];
+ // E GPa, 強度 MPa, 密度 kg/m3, 成本 NT$/kg
+ var F=load*9.8,L=span/1000,tt=t/1000,ww=w/1000,I=ww*Math.pow(tt,3)/12;
+ var stress=(F*L/4)*(tt/2)/I/1e6,defl=F*Math.pow(L,3)/(48*M[0]*1e9*I)*1000;
+ var mass=M[2]*L*ww*tt,cost=mass*M[3],sf=M[1]/stress;
+ clear();var x0=90,x1=630,y=150,sag=Math.min(90,defl*6);
+ line(x0,y+70,x0-18,y+110,"#2b2622",4);line(x1,y+70,x1+18,y+110,"#2b2622",4);
+ ctx.strokeStyle=sf<1?"#b23a2a":"#c75b26";ctx.lineWidth=Math.max(4,t);ctx.beginPath();
+ ctx.moveTo(x0,y);ctx.quadraticCurveTo((x0+x1)/2,y+sag*2,x1,y);ctx.stroke();
+ line(360,y+sag,360,y+sag+44,"#b23a2a",3);txt(load+" kg ↓",360,y+sag+68,"#b23a2a","center",16);
+ txt("下沉 "+fmt(defl,1)+" mm",360,60,"#2f6f8f","center",16);
+ metrics([["彎曲應力",fmt(stress,1)+" MPa"],["材料強度",M[1]+" MPa"],["安全係數",fmt(sf,2)],
+  ["下沉量",fmt(defl,1)+" mm"],["重量 / 成本",fmt(mass*1000,0)+" g / NT$"+fmt(cost,0)]]);
+ verdict(sf<1?"應力超過材料強度，會斷或永久變形。加厚（厚度影響是三次方）最有效。":
+  defl>span/50?"沒斷但下沉太多，剛性不足——E 值低的材料常見問題。":
+  mat==="steel"&&load<20?"鋼當然撐得住，但重量是鋁的近 3 倍，這個載重用鋁或木頭就夠。":
+  "強度與變形都在合理範圍，材料選得剛剛好。",sf<1?"bad":defl>span/50?"warn":"");
+}
+</script>
+</body></html>

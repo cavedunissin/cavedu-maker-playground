@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>展開圖設計：盒子不只是六個面｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#7a4a8c">設計與製造</span>
+<h1>展開圖設計：盒子不只是六個面</h1>
+<p class="lede"><strong>學習目標：</strong>算出紙盒展開圖尺寸、材料用量與板材利用率。<br>
+<strong>建議時間：</strong>30 分鐘　<strong>教師提問：</strong>為什麼展開圖排版方式會影響一張板能做幾個盒子？</p>
+<div class="mis"><b>要打破的誤解：</b>盒子就是六個面，面積加起來就是材料。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調盒子長寬高、黏貼邊與板材大小，看展開尺寸與利用率。</p>
+<div class="controls"><div class="ctl"><label for="L">盒長<output id="L-val"></output></label><input type="range" id="L" min="4" max="30" step="1" value="12" data-unit=" cm"></div>
+<div class="ctl"><label for="W">盒寬<output id="W-val"></output></label><input type="range" id="W" min="4" max="30" step="1" value="9" data-unit=" cm"></div>
+<div class="ctl"><label for="H">盒高<output id="H-val"></output></label><input type="range" id="H" min="3" max="25" step="1" value="7" data-unit=" cm"></div>
+<div class="ctl"><label for="tab">黏貼邊寬<output id="tab-val"></output></label><input type="range" id="tab" min="0.5" max="3" step="0.5" value="1.5" data-unit=" cm"></div>
+<div class="ctl"><label for="sheet">板材大小</label><select id="sheet"><option value="60x40" selected>60×40 cm</option><option value="90x60">90×60 cm</option><option value="30x30">30×30 cm</option></select></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「展開圖設計：盒子不只是六個面」這個 lab。頁面上有這些控制項：「盒長」滑桿（4–30 cm）、「盒寬」滑桿（4–30 cm）、「盒高」滑桿（3–25 cm）、「黏貼邊寬」滑桿（0.5–3 cm）、「板材大小」選單（60×40 cm／90×60 cm／30×30 cm），調整後畫面與量化結果會即時更新。學習目標是：算出紙盒展開圖尺寸、材料用量與板材利用率。要打破的誤解是：盒子就是六個面，面積加起來就是材料。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>厚紙板、尺、美工刀、切割墊、白膠</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>美工刀朝外切、手指離開刀路；用鋼尺當導引。</p></section>
+</div>
+<p><strong>展開圖要算黏貼邊、排版與廢料，材料帳才會準。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var L=v("L"),W=v("W"),H=v("H"),tab=v("tab"),sheet=sv("sheet").split("x").map(Number);
+ var netW=2*W+2*H+tab,netH=L+2*H; // 十字展開外框（簡化模型）
+ var area=2*(L*W+L*H+W*H)+tab*(L+2*H)*0.8,vol=L*W*H;
+ var perSheet=Math.floor(sheet[0]/netW)*Math.floor(sheet[1]/netH);
+ var alt=Math.floor(sheet[0]/netH)*Math.floor(sheet[1]/netW);perSheet=Math.max(perSheet,alt);
+ var util=perSheet?perSheet*area/(sheet[0]*sheet[1])*100:0;
+ clear();var sc=Math.min(560/netW,270/netH),ox=(720-netW*sc)/2,oy=36;
+ function face(x,y,w,h,c,label){rect(ox+x*sc,oy+y*sc,w*sc,h*sc,c,"#8a5a33");txt(label,ox+(x+w/2)*sc,oy+(y+h/2)*sc+5,"#2b2622","center",13)}
+ face(H,0,L,H,"#f6ecdd","上蓋");face(0,H,H,L,"#e9d9bd","左");face(H,H,L,L,"#f0c9a6","盒底");
+ face(H+L,H,H,L,"#e9d9bd","右");face(H,H+L,L,H,"#f6ecdd","前");face(H+L+H,H,tab,L,"#cfe0d2","黏貼邊");
+ txt("展開外框 "+fmt(netW,1)+" × "+fmt(netH,1)+" cm",360,oy+netH*sc+28,"#2b2622","center");
+ metrics([["盒子容積",fmt(vol,0)+" cm³"],["展開圖面積",fmt(area,0)+" cm²"],
+  ["一張板可做",perSheet+" 個"],["材料利用率",fmt(util,0)+" %"]]);
+ verdict(perSheet===0?"展開圖比板材還大，一個都做不出來——縮小盒子或換大板。":
+  util<45?"利用率偏低，廢料很多：試著改盒子比例或轉方向排版。":
+  "排版利用率不錯。別忘了黏貼邊也要算進材料，這是新手最常漏的。",perSheet===0?"bad":util<45?"warn":"");
+}
+</script>
+</body></html>

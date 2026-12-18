@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H 橋與馬達方向：四個開關的邏輯｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#3f7d5a">感測與控制</span>
+<h1>H 橋與馬達方向：四個開關的邏輯</h1>
+<p class="lede"><strong>學習目標：</strong>用 IN1/IN2 與 PWM 理解馬達正轉、反轉、煞車與滑行。<br>
+<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>煞車和滑行差在哪？下坡小車該用哪個？</p>
+<div class="mis"><b>要打破的誤解：</b>馬達反接就好，方向控制不用電路。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">切換 IN1、IN2、PWM 與電壓，看馬達狀態、轉速與電流。</p>
+<div class="controls"><div class="ctl"><label for="in1">IN1</label><select id="in1"><option value="1" selected>HIGH（1）</option><option value="0">LOW（0）</option></select></div>
+<div class="ctl"><label for="in2">IN2</label><select id="in2"><option value="0" selected>LOW（0）</option><option value="1">HIGH（1）</option></select></div>
+<div class="ctl"><label for="duty">ENA PWM duty<output id="duty-val"></output></label><input type="range" id="duty" min="0" max="100" step="1" value="70" data-unit=" %"></div>
+<div class="ctl"><label for="vs">馬達電源<output id="vs-val"></output></label><input type="range" id="vs" min="3" max="12" step="0.5" value="7.4" data-unit=" V"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「H 橋與馬達方向：四個開關的邏輯」這個 lab。頁面上有這些控制項：「IN1」選單（HIGH（1）／LOW（0））、「IN2」選單（LOW（0）／HIGH（1））、「ENA PWM duty」滑桿（0–100 %）、「馬達電源」滑桿（3–12 V），調整後畫面與量化結果會即時更新。學習目標是：用 IN1/IN2 與 PWM 理解馬達正轉、反轉、煞車與滑行。要打破的誤解是：馬達反接就好，方向控制不用電路。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>L298N 或 TB6612 驅動板、直流馬達、電池</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>馬達電源與邏輯電源分開供電並共地；不要帶電改線。</p></section>
+</div>
+<p><strong>H 橋用四個開關決定電流方向，程式才能控制正反轉。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var in1=sv("in1"),in2=sv("in2"),duty=v("duty"),vs=v("vs");
+ var state,rpm,current;
+ if(in1==="1"&&in2==="0"){state="正轉";rpm=180*vs/7.4*duty/100;current=0.15+duty/100*0.85}
+ else if(in1==="0"&&in2==="1"){state="反轉";rpm=-180*vs/7.4*duty/100;current=0.15+duty/100*0.85}
+ else if(in1==="1"&&in2==="1"){state="煞車（兩端接高）";rpm=0;current=0.4}
+ else{state="滑行（兩端接低）";rpm=0;current=0.02}
+ clear();var x1=200,x2=520,yT=70,yB=270;
+ txt("Vcc "+vs+"V",360,44,"#b23a2a","center",16);line(x1,yT,x2,yT,"#b23a2a",3);line(x1,yB,x2,yB,"#2b2622",3);txt("GND",360,yB+28,"#2b2622","center");
+ function sw(x,y,on,label){rect(x-42,y-20,84,40,on?"#3f7d5a":"#e8ded0",on?"#3f7d5a":"#8a5a33");txt(label,x,y+6,on?"#fff":"#6f6259","center",14)}
+ var s1=in1==="1",s2=in2==="1";
+ sw(x1,120,s1,"Q1 "+(s1?"ON":"OFF"));sw(x1,220,!s1,"Q2 "+(!s1?"ON":"OFF"));
+ sw(x2,120,s2,"Q3 "+(s2?"ON":"OFF"));sw(x2,220,!s2,"Q4 "+(!s2?"ON":"OFF"));
+ line(x1,140,x1,200,"#2b2622",2);line(x2,140,x2,200,"#2b2622",2);
+ circ(360,170,42,"#f6ecdd","#c75b26");txt("M",360,178,"#c75b26","center",22);
+ line(x1,170,318,170,state==="正轉"?"#3f7d5a":"#999999",3);line(402,170,x2,170,state==="反轉"?"#3f7d5a":"#999999",3);
+ txt(state==="正轉"?"電流 →→→":state==="反轉"?"←←← 電流":state,360,320,state.indexOf("轉")>=0?"#3f7d5a":"#b8860b","center",17);
+ metrics([["馬達狀態",state],["轉速約",fmt(rpm,0)+" rpm"],["電流約",fmt(current,2)+" A"],["功率約",fmt(vs*current,1)+" W"]]);
+ verdict(state.indexOf("煞車")>=0?"煞車：馬達兩端短接，發電機效應快速停下，適合精準定位。":
+  state.indexOf("滑行")>=0?"滑行：斷電靠慣性慢慢停，省電但停不準。":
+  "IN1/IN2 決定方向，PWM duty 決定速度——兩個維度分開控制。","");
+}
+</script>
+</body></html>

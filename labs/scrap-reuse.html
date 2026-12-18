@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>廢料再利用配對：廢料是放錯位置的材料｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#8a5a33">專題整合與永續</span>
+<h1>廢料再利用配對：廢料是放錯位置的材料</h1>
+<p class="lede"><strong>學習目標：</strong>把廢料清單配對到設計需求，算省下的錢與碳排。<br>
+<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>寶特瓶做花盆和回收再製，哪個比較省碳？為什麼？</p>
+<div class="mis"><b>要打破的誤解：</b>回收就是把東西丟進回收桶，之後不關我的事。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調四種廢料數量、選專案需求，看可用量、省錢與減碳。</p>
+<div class="controls"><div class="ctl"><label for="cardboard">紙箱<output id="cardboard-val"></output></label><input type="range" id="cardboard" min="0" max="20" step="1" value="6" data-unit=" kg"></div>
+<div class="ctl"><label for="wood">木料邊角<output id="wood-val"></output></label><input type="range" id="wood" min="0" max="20" step="1" value="4" data-unit=" kg"></div>
+<div class="ctl"><label for="bottle">寶特瓶<output id="bottle-val"></output></label><input type="range" id="bottle" min="0" max="50" step="1" value="12" data-unit=" 個"></div>
+<div class="ctl"><label for="can">鋁罐<output id="can-val"></output></label><input type="range" id="can" min="0" max="50" step="1" value="8" data-unit=" 個"></div>
+<div class="ctl"><label for="project">專案需求</label><select id="project"><option value="planter" selected>花盆／種植</option><option value="storage">收納盒</option><option value="lamp">燈罩</option><option value="car">小車車身</option></select></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「廢料再利用配對：廢料是放錯位置的材料」這個 lab。頁面上有這些控制項：「紙箱」滑桿（0–20 kg）、「木料邊角」滑桿（0–20 kg）、「寶特瓶」滑桿（0–50 個）、「鋁罐」滑桿（0–50 個）、「專案需求」選單（花盆／種植／收納盒／燈罩／小車車身），調整後畫面與量化結果會即時更新。學習目標是：把廢料清單配對到設計需求，算省下的錢與碳排。要打破的誤解是：回收就是把東西丟進回收桶，之後不關我的事。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>紙箱、木料邊角、寶特瓶、鋁罐（清洗乾淨）、秤</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>鋁罐邊緣銳利要包邊；廢料先清洗晾乾再使用。</p></section>
+</div>
+<p><strong>再利用的價值在配對：對的材料用在對的地方。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var cb=v("cardboard"),wood=v("wood"),bottle=v("bottle"),can=v("can"),proj=sv("project");
+ // 各專案對材料可用率與每單位省錢/減碳
+ var use={planter:[0.2,0.5,0.95,0.6],storage:[0.95,0.8,0.3,0.4],lamp:[0.5,0.3,0.85,0.9],car:[0.7,0.85,0.4,0.5]}[proj];
+ var amounts=[cb,wood,bottle*0.03,can*0.015]; // kg
+ var usable=amounts.reduce(function(s,a,i){return s+a*use[i]},0);
+ var total=amounts.reduce(function(s,a){return s+a},0);
+ var saved=cb*use[0]*18+wood*use[1]*45+bottle*use[2]*3+can*use[3]*2; // NT$
+ var co2=cb*use[0]*0.9+wood*use[1]*0.5+bottle*use[2]*0.08+can*use[3]*0.09; // kg CO2e
+ bars([["紙箱可用 kg",cb*use[0],"#c75b26"],["木料可用 kg",wood*use[1],"#8a5a33"],
+  ["寶特瓶可用 kg",bottle*0.03*use[2],"#2f6f8f"],["鋁罐可用 kg",can*0.015*use[3],"#3f7d5a"]],
+  Math.max(cb,wood,1));
+ metrics([["廢料總量",fmt(total,1)+" kg"],["本專案可用",fmt(usable,1)+" kg（"+fmt(total?usable/total*100:0,0)+"%）"],
+  ["省下材料費約","NT$"+fmt(saved,0)],["減少碳排約",fmt(co2,1)+" kg CO₂e"]]);
+ verdict(total>0&&usable/total<0.35?"這批廢料和專案需求配不起來——先看有什麼材料，再決定做什麼，順序反過來。":
+  "配對率不錯。再利用省下再製的能源，通常比回收再製更省碳。",total>0&&usable/total<0.35?"warn":"");
+}
+</script>
+</body></html>

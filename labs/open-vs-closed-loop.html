@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開迴路 vs 閉迴路：擾動下見真章｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#3f7d5a">感測與控制</span>
+<h1>開迴路 vs 閉迴路：擾動下見真章</h1>
+<p class="lede"><strong>學習目標：</strong>在擾動下比較開迴路與閉迴路的速度控制誤差。<br>
+<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>閉迴路為什麼還需要調增益？增益太大會怎樣？</p>
+<div class="mis"><b>要打破的誤解：</b>有感測器就自動準確，裝上就好。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調目標轉速、擾動（上坡／載重）與閉迴路增益，看兩條曲線分岔。</p>
+<div class="controls"><div class="ctl"><label for="target">目標轉速<output id="target-val"></output></label><input type="range" id="target" min="50" max="300" step="10" value="180" data-unit=" rpm"></div>
+<div class="ctl"><label for="disturb">擾動強度（載重/坡度）<output id="disturb-val"></output></label><input type="range" id="disturb" min="0" max="60" step="1" value="30" data-unit=" %"></div>
+<div class="ctl"><label for="gain">閉迴路修正增益<output id="gain-val"></output></label><input type="range" id="gain" min="0" max="3" step="0.1" value="1.2" data-unit=""></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「開迴路 vs 閉迴路：擾動下見真章」這個 lab。頁面上有這些控制項：「目標轉速」滑桿（50–300 rpm）、「擾動強度（載重/坡度）」滑桿（0–60 %）、「閉迴路修正增益」滑桿（0–3），調整後畫面與量化結果會即時更新。學習目標是：在擾動下比較開迴路與閉迴路的速度控制誤差。要打破的誤解是：有感測器就自動準確，裝上就好。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>直流馬達、編碼器或霍爾感測、Arduino</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>旋轉部件加護罩；手指遠離轉軸。</p></section>
+</div>
+<p><strong>開迴路靠猜，閉迴路靠量；量了還要會修正才算控制。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var target=v("target"),dist=v("disturb")/100,gain=v("gain");
+ var open=[],closed=[],so=0,sc=0,pwmO=target/300*100,pwmC=pwmO;
+ for(var i=0;i<160;i++){var d=i<60?0:dist; // 第 60 步起加擾動
+  var goalO=pwmO/100*300*(1-d);so+=(goalO-so)*0.08;open.push(so);
+  var err=target-sc;pwmC=Math.max(0,Math.min(100,pwmO+gain*err*0.35));
+  var goalC=pwmC/100*300*(1-d);sc+=(goalC-sc)*0.08;closed.push(sc)}
+ plot([[open,"#b23a2a","開迴路"],[closed,"#3f7d5a","閉迴路"]],0,target*1.35,"轉速 rpm（中段加入擾動）");
+ var errO=target-open[159],errC=target-closed[159];
+ var osc=0;for(var j=120;j<159;j++)if((closed[j]-target)*(closed[j+1]-target)<0)osc++;
+ metrics([["開迴路最終誤差",fmt(errO,0)+" rpm"],["閉迴路最終誤差",fmt(errC,0)+" rpm"],
+  ["閉迴路最終 PWM",fmt(pwmC,0)+" %"],["閉迴路尾段震盪穿越",osc+" 次"]]);
+ verdict(gain===0?"增益 0 的閉迴路等於開迴路——有感測器但不用它修正，裝飾而已。":
+  osc>6?"增益太大，修正過頭來回震盪，這就是控制系統的經典翻車。":
+  Math.abs(errC)<Math.abs(errO)*0.4?"擾動一來開迴路直接掉速，閉迴路自己加 PWM 補回來。":
+  "增益偏小，補償不夠力，誤差還在。",gain===0||osc>6?"warn":"");
+}
+</script>
+</body></html>

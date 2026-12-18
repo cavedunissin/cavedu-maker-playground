@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人因尺寸：手的大小決定設計｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#2f6f8f">產品與使用者</span>
+<h1>人因尺寸：手的大小決定設計</h1>
+<p class="lede"><strong>學習目標：</strong>依手掌尺寸推估合適的握把直徑與按鈕間距。<br>
+<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>為什麼兒童剪刀和成人剪刀握把差這麼多？</p>
+<div class="mis"><b>要打破的誤解：</b>一個尺寸適合所有人，大人能用小孩也能用。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調手掌長、握把直徑與按鈕間距，看舒適分數與誤觸率。</p>
+<div class="controls"><div class="ctl"><label for="hand">手掌長（腕到中指尖）<output id="hand-val"></output></label><input type="range" id="hand" min="12" max="23" step="0.5" value="18" data-unit=" cm"></div>
+<div class="ctl"><label for="grip">握把直徑<output id="grip-val"></output></label><input type="range" id="grip" min="15" max="65" step="1" value="34" data-unit=" mm"></div>
+<div class="ctl"><label for="spacing">按鈕間距（中心距）<output id="spacing-val"></output></label><input type="range" id="spacing" min="8" max="35" step="1" value="18" data-unit=" mm"></div>
+<div class="ctl"><label for="btn">按鈕直徑<output id="btn-val"></output></label><input type="range" id="btn" min="6" max="30" step="1" value="14" data-unit=" mm"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「人因尺寸：手的大小決定設計」這個 lab。頁面上有這些控制項：「手掌長（腕到中指尖）」滑桿（12–23 cm）、「握把直徑」滑桿（15–65 mm）、「按鈕間距（中心距）」滑桿（8–35 mm）、「按鈕直徑」滑桿（6–30 mm），調整後畫面與量化結果會即時更新。學習目標是：依手掌尺寸推估合適的握把直徑與按鈕間距。要打破的誤解是：一個尺寸適合所有人，大人能用小孩也能用。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>尺、不同粗細的握把（筆、寶特瓶、球棒）、按鈕板</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>量手掌時輕輕量就好，不要用力壓。</p></section>
+</div>
+<p><strong>尺寸要配合使用者的身體，不是配合設計者的想像。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var hand=v("hand"),grip=v("grip"),spacing=v("spacing"),btn=v("btn");
+ var optGrip=hand*1.9; // mm 經驗式：手長 cm ×1.9
+ var gripScore=Math.exp(-Math.pow((grip-optGrip)/14,2))*100;
+ var fingerW=hand*0.95,errRate=Math.max(0,Math.min(60,(fingerW+btn-spacing*1.15)*2.2));
+ var comfort=Math.round(gripScore*0.65+(100-errRate*1.4)*0.35);
+ clear();var cx=250,cy=185;
+ ctx.strokeStyle="#c75b26";ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,grip*1.7,0,7);ctx.stroke();
+ ctx.setLineDash([5,5]);ctx.strokeStyle="#3f7d5a";ctx.beginPath();ctx.arc(cx,cy,optGrip*1.7,0,7);ctx.stroke();ctx.setLineDash([]);
+ txt("你的握把 Ø"+grip+"mm",cx,cy-grip*1.7-16,"#c75b26","center");
+ txt("建議 Ø"+fmt(optGrip,0)+"mm（綠圈）",cx,cy+optGrip*1.7+30,"#3f7d5a","center");
+ for(var i=0;i<3;i++){var x=480+i*spacing*3.2;circ(x,170,btn*1.6,"#2f6f8f");txt("按鈕",x,170+btn*1.6+22,"#2b2622","center",12)}
+ txt("間距 "+spacing+" mm",480+spacing*3.2,96,"#2b2622","center");
+ metrics([["建議握把直徑",fmt(optGrip,0)+" mm"],["握持舒適分數",fmt(gripScore,0)+" / 100"],
+  ["預估誤觸率",fmt(errRate,0)+" %"],["整體人因分數",comfort+" / 100"]]);
+ verdict(grip<optGrip-14?"握把太細，手指要過度彎曲用力，久握手痠——兒童產品常見問題。":
+  grip>optGrip+14?"握把太粗，手指包不住、施力不穩。":
+  errRate>18?"按鈕太擠，誤觸率 "+fmt(errRate,0)+"%，拉開間距或縮小按鈕。":
+  "尺寸配合這雙手。設計時要決定服務哪個百分位的使用者（通常 5–95%）。",
+  comfort<55?"warn":"");
+}
+</script>
+</body></html>

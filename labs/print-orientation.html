@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 列印方向：印得出來不等於堅固｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#7a4a8c">設計與製造</span>
+<h1>3D 列印方向：印得出來不等於堅固</h1>
+<p class="lede"><strong>學習目標：</strong>比較列印方向對強度、支撐量與列印時間的影響。<br>
+<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>掛勾為什麼要躺著印，站著印一拉就斷？</p>
+<div class="mis"><b>要打破的誤解：</b>印得出來就一樣堅固，方向隨便擺。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">選列印方向、填充率與層高，看強度、支撐、時間與材料用量。</p>
+<div class="controls"><div class="ctl"><label for="ori">列印方向（受力方向）</label><select id="ori"><option value="flat" selected>平躺（力沿層面）</option><option value="side">側躺 45°</option><option value="upright">直立（力拉開層間）</option></select></div>
+<div class="ctl"><label for="infill">填充率<output id="infill-val"></output></label><input type="range" id="infill" min="10" max="100" step="5" value="30" data-unit=" %"></div>
+<div class="ctl"><label for="layer">層高<output id="layer-val"></output></label><input type="range" id="layer" min="0.08" max="0.32" step="0.04" value="0.2" data-unit=" mm"></div>
+<div class="ctl"><label for="size">零件體積<output id="size-val"></output></label><input type="range" id="size" min="10" max="120" step="5" value="40" data-unit=" cm³"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「3D 列印方向：印得出來不等於堅固」這個 lab。頁面上有這些控制項：「列印方向（受力方向）」選單（平躺（力沿層面）／側躺 45°／直立（力拉開層間））、「填充率」滑桿（10–100 %）、「層高」滑桿（0.08–0.32 mm）、「零件體積」滑桿（10–120 cm³），調整後畫面與量化結果會即時更新。學習目標是：比較列印方向對強度、支撐量與列印時間的影響。要打破的誤解是：印得出來就一樣堅固，方向隨便擺。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>3D 列印機、PLA 線材、不同方向印的測試掛勾</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>噴頭高溫勿摸；列印中不要伸手進機台。</p></section>
+</div>
+<p><strong>FDM 的層間是弱點，方向決定力怎麼穿過層與層。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var ori=sv("ori"),infill=v("infill"),layer=v("layer"),size=v("size");
+ var oriF={flat:1,side:0.72,upright:0.45}[ori],supportF={flat:0.03,side:0.14,upright:0.22}[ori];
+ var strength=52*oriF*(0.35+0.65*infill/100); // MPa 等效抗拉
+ var matG=size*1.24*(0.25+0.75*infill/100)*(1+supportF);
+ var timeH=size*(0.25+0.75*infill/100)*0.16*(0.2/layer)*(1+supportF*1.5);
+ clear();var cx=300,cy=190;
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(ori==="upright"?Math.PI/2:ori==="side"?Math.PI/4:0);
+ for(var i=0;i<9;i++)rect(-110,-72+i*16,220,13,i%2?"#e8a06a":"#c75b26");
+ txt("層紋方向",0,110,"#8a5a33","center");ctx.restore();
+ line(560,90,560,210,"#b23a2a",4);txt("拉力 ↓",560,80,"#b23a2a","center");
+ txt(ori==="upright"?"拉力把層與層撕開":ori==="flat"?"拉力沿著層面，最強":"斜向受力，居中",560,250,"#2b2622","center",14);
+ metrics([["等效抗拉強度",fmt(strength,0)+" MPa"],["支撐材比例",fmt(supportF*100,0)+" %"],
+  ["材料用量",fmt(matG,0)+" g"],["預估列印時間",fmt(timeH,1)+" 小時"]]);
+ verdict(ori==="upright"?"直立印強度只剩約 45%，層間剝離是 FDM 的死穴——受力件優先平躺。":
+  infill>70?"填充拉到 "+infill+"% 強度增益有限，時間與材料卻翻倍，30–40% 通常夠了。":
+  "方向對了，低填充也能很堅固。",ori==="upright"?"warn":"");
+}
+</script>
+</body></html>

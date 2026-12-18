@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>超音波距離與盲區：量不到的地方｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#3f7d5a">感測與控制</span>
+<h1>超音波距離與盲區：量不到的地方</h1>
+<p class="lede"><strong>學習目標：</strong>理解 HC-SR04 的盲區、波束角與溫度對測距的影響。<br>
+<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>障礙物貼太近時，超音波為什麼反而讀不到？</p>
+<div class="mis"><b>要打破的誤解：</b>感測器什麼都量得到，數字出來就是真的。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">移動障礙物距離、角度與大小，調氣溫，看回波時間與量測結果。</p>
+<div class="controls"><div class="ctl"><label for="dist">障礙物距離<output id="dist-val"></output></label><input type="range" id="dist" min="1" max="450" step="1" value="80" data-unit=" cm"></div>
+<div class="ctl"><label for="angle">偏離正前方角度<output id="angle-val"></output></label><input type="range" id="angle" min="0" max="40" step="1" value="5" data-unit="°"></div>
+<div class="ctl"><label for="size">障礙物寬度<output id="size-val"></output></label><input type="range" id="size" min="2" max="60" step="1" value="20" data-unit=" cm"></div>
+<div class="ctl"><label for="temp">氣溫<output id="temp-val"></output></label><input type="range" id="temp" min="0" max="40" step="1" value="25" data-unit=" °C"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「超音波距離與盲區：量不到的地方」這個 lab。頁面上有這些控制項：「障礙物距離」滑桿（1–450 cm）、「偏離正前方角度」滑桿（0–40°）、「障礙物寬度」滑桿（2–60 cm）、「氣溫」滑桿（0–40 °C），調整後畫面與量化結果會即時更新。學習目標是：理解 HC-SR04 的盲區、波束角與溫度對測距的影響。要打破的誤解是：感測器什麼都量得到，數字出來就是真的。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>HC-SR04、Arduino、捲尺、紙板障礙物</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>接線斷電操作；模組邊角較利，小心拿取。</p></section>
+</div>
+<p><strong>每顆感測器都有盲區與條件，讀值前先問它量不量得到。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var dist=v("dist"),ang=v("angle"),size=v("size"),temp=v("temp");
+ var c=331.3+0.606*temp,echoUs=2*(dist/100)/c*1e6;
+ var beamHalf=7.5,footprint=2*dist*Math.tan(beamHalf*Math.PI/180);
+ var inBeam=ang<=beamHalf+Math.atan((size/2)/dist)*180/Math.PI;
+ var status=dist<2?"盲區（<2cm）":dist>400?"超出量程（>400cm）":!inBeam?"不在波束內":size<footprint*0.25?"回波太弱，不穩定":"量測成功";
+ var measured=status==="量測成功"||status.indexOf("不穩定")>=0?dist*(331.3+0.606*temp)/(331.3+0.606*20):null;
+ clear();var sx=110,sy=185,sc=520/450;
+ ctx.fillStyle="rgba(199,91,38,.16)";ctx.beginPath();ctx.moveTo(sx,sy);
+ ctx.lineTo(sx+400*sc,sy-Math.tan(beamHalf*Math.PI/180)*400*sc);ctx.lineTo(sx+400*sc,sy+Math.tan(beamHalf*Math.PI/180)*400*sc);
+ ctx.closePath();ctx.fill();txt("波束 ±7.5°",sx+330,sy-58,"#c75b26");
+ rect(sx-34,sy-26,34,52,"#2b2622");circ(sx-17,sy-12,8,"#f0c9a6");circ(sx-17,sy+12,8,"#f0c9a6");
+ txt("HC-SR04",sx-17,sy+48,"#2b2622","center",13);
+ var ox=sx+dist*sc,oy=sy-Math.tan(ang*Math.PI/180)*dist*sc*0.6;
+ rect(ox,oy-size*sc*0.7,12,size*sc*1.4,status==="量測成功"?"#3f7d5a":"#b23a2a");
+ txt("障礙物",ox+6,oy-size*sc*0.7-10,"#2b2622","center",13);
+ line(sx,sy,Math.min(ox,690),oy,"#2f6f8f",1.5);
+ metrics([["聲速（依氣溫）",fmt(c,1)+" m/s"],["回波時間",fmt(echoUs,0)+" µs"],
+  ["狀態",status],["若程式假設 20°C 讀值",measured?fmt(measured,1)+" cm":"無讀值"]]);
+ verdict(status==="量測成功"?"量得到。注意氣溫差 10°C，讀值誤差約 "+fmt(Math.abs(dist*0.606*10/c),1)+" cm，精密場合要補償。":
+  status.indexOf("盲區")>=0?"太近了：發射還沒結束回波就回來，模組分不出來，這就是盲區。":
+  status.indexOf("波束")>=0?"障礙物不在波束錐內，感測器「看」不到它，讀值會跳到更遠的東西或無回波。":
+  status,"warn");
+}
+</script>
+</body></html>

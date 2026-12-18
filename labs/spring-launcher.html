@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>彈簧儲能發射：射程與安全距離｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#c75b26">機構與運動</span>
+<h1>彈簧儲能發射：射程與安全距離</h1>
+<p class="lede"><strong>學習目標：</strong>用彈簧位能與拋體公式預測射程，並劃出安全距離。<br>
+<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>壓縮量加倍，射程變幾倍？為什麼不是兩倍？</p>
+<div class="mis"><b>要打破的誤解：</b>彈簧拉越滿越好，反正越遠越厲害。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調彈簧常數、壓縮量、球重與角度，看初速、射程與建議安全距離。</p>
+<div class="controls"><div class="ctl"><label for="k">彈簧常數 k<output id="k-val"></output></label><input type="range" id="k" min="50" max="1000" step="10" value="300" data-unit=" N/m"></div>
+<div class="ctl"><label for="x">壓縮量<output id="x-val"></output></label><input type="range" id="x" min="2" max="20" step="0.5" value="10" data-unit=" cm"></div>
+<div class="ctl"><label for="m">球質量<output id="m-val"></output></label><input type="range" id="m" min="20" max="500" step="10" value="100" data-unit=" g"></div>
+<div class="ctl"><label for="ang">發射角度<output id="ang-val"></output></label><input type="range" id="ang" min="15" max="75" step="1" value="45" data-unit="°"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「彈簧儲能發射：射程與安全距離」這個 lab。頁面上有這些控制項：「彈簧常數 k」滑桿（50–1000 N/m）、「壓縮量」滑桿（2–20 cm）、「球質量」滑桿（20–500 g）、「發射角度」滑桿（15–75°），調整後畫面與量化結果會即時更新。學習目標是：用彈簧位能與拋體公式預測射程，並劃出安全距離。要打破的誤解是：彈簧拉越滿越好，反正越遠越厲害。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>彈簧或橡皮筋、紙杯發射器、軟球（泡棉）、捲尺</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>只射軟球、朝空曠處；安全距離內不站人；不對人發射。</p></section>
+</div>
+<p><strong>先算射程再拉彈簧，安全距離是設計的一部分。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var k=v("k"),x=v("x")/100,m=v("m")/1000,th=v("ang")*Math.PI/180;var eta=0.8;
+ var E=0.5*k*x*x,vel=Math.sqrt(2*E*eta/m),range=vel*vel*Math.sin(2*th)/9.8,hmax=Math.pow(vel*Math.sin(th),2)/(2*9.8);
+ var force=k*x,safe=range*1.5+2;
+ var pts=[];for(var i=0;i<=60;i++){var t=i/60;pts.push(range*t)} // x positions
+ clear();var Lx=70,B=300,Rx=680,T=50;var maxR=Math.max(10,range*1.15),maxH=Math.max(3,hmax*1.3);
+ line(Lx,B,Rx,B,"#8a5a33",3);ctx.strokeStyle="#c75b26";ctx.lineWidth=3;ctx.beginPath();
+ for(var j=0;j<=60;j++){var px=range*j/60,py=px*Math.tan(th)-9.8*px*px/(2*vel*vel*Math.cos(th)*Math.cos(th));
+  var X=Lx+(Rx-Lx)*px/maxR,Y=B-(B-T)*Math.max(0,py)/maxH;j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();
+ circ(Lx,B,8,"#2b2622");txt("發射器",Lx-10,B+26);var landX=Lx+(Rx-Lx)*range/maxR;
+ line(landX,B-16,landX,B,"#b23a2a",3);txt("落點 "+fmt(range,1)+" m",landX-30,B+26,"#b23a2a");
+ txt("最高點 "+fmt(hmax,1)+" m",360,T+6,"#2f6f8f","center");
+ metrics([["彈簧位能 ½kx²",fmt(E,2)+" J"],["初速（效率 80%）",fmt(vel,1)+" m/s"],
+  ["射程",fmt(range,1)+" m"],["拉力（壓到底）",fmt(force,0)+" N"],["建議安全距離",fmt(safe,1)+" m"]]);
+ verdict(force>120?"壓到底要 "+fmt(force,0)+" N（約 "+fmt(force/9.8,0)+" kg），手拉不動也危險——換軟一點的彈簧或加槓桿。":
+  "射程約 "+fmt(range,1)+" m，場地至少留 "+fmt(safe,1)+" m；壓縮量加倍，能量變 4 倍。",force>120?"bad":"");
+}
+</script>
+</body></html>

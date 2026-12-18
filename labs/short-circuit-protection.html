@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>短路與保護診斷：保險絲救全家｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#b8860b">電路與電子</span>
+<h1>短路與保護診斷：保險絲救全家</h1>
+<p class="lede"><strong>學習目標：</strong>診斷短路電流、電線壓降與發熱，選對保險絲。<br>
+<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>保險絲燒了換大一號的，為什麼是危險動作？</p>
+<div class="mis"><b>要打破的誤解：</b>電線粗細隨便選，有電通就好。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">選線徑、長度、負載與保險絲，切換正常／短路，看電流與發熱。</p>
+<div class="controls"><div class="ctl"><label for="awg">電線線徑</label><select id="awg"><option value="24">24 AWG（細）</option><option value="20" selected>20 AWG</option><option value="16">16 AWG</option><option value="12">12 AWG（粗）</option></select></div>
+<div class="ctl"><label for="len">電線長度（來回）<output id="len-val"></output></label><input type="range" id="len" min="0.5" max="10" step="0.5" value="2" data-unit=" m"></div>
+<div class="ctl"><label for="load">正常負載電流<output id="load-val"></output></label><input type="range" id="load" min="0.5" max="20" step="0.5" value="3" data-unit=" A"></div>
+<div class="ctl"><label for="fuse">保險絲額定</label><select id="fuse"><option value="1">1 A</option><option value="3">3 A</option><option value="5" selected>5 A</option><option value="10">10 A</option><option value="20">20 A</option></select></div>
+<div class="ctl"><label for="fault">電路狀態</label><select id="fault"><option value="ok" selected>正常運作</option><option value="short">發生短路（負載被短接）</option></select></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「短路與保護診斷：保險絲救全家」這個 lab。頁面上有這些控制項：「電線線徑」選單（24 AWG（細）／20 AWG／16 AWG／12 AWG（粗））、「電線長度（來回）」滑桿（0.5–10 m）、「正常負載電流」滑桿（0.5–20 A）、「保險絲額定」選單（1 A／3 A／5 A／10 A／20 A）、「電路狀態」選單（正常運作／發生短路（負載被短接）），調整後畫面與量化結果會即時更新。學習目標是：診斷短路電流、電線壓降與發熱，選對保險絲。要打破的誤解是：電線粗細隨便選，有電通就好。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>三用電表、保險絲座、不同線徑電線（斷電量測）</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>本 lab 只模擬；真實短路不要故意製造。量測前確認斷電。</p></section>
+</div>
+<p><strong>保險絲是故意設計的最弱環節，它先死，電線才不會燒。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var awg=sv("awg"),len=v("len"),load=v("load"),fuse=parseFloat(sv("fuse")),fault=sv("fault");
+ var spec={"24":[0.084,3.5],"20":[0.033,7],"16":[0.013,13],"12":[0.0052,25]}[awg]; // Ω/m, 安全電流A
+ var rWire=spec[0]*len,vs=12;
+ var current=fault==="short"?vs/(rWire+0.05):load;
+ var drop=current*rWire,heat=current*current*rWire,trip=current>fuse;
+ var wireSafe=current<=spec[1];
+ clear();line(90,180,630,180,trip?"#cccccc":(heat>20?"#b23a2a":"#c75b26"),4+ (24-parseInt(awg))/3);
+ rect(90,140,90,80,"#2b2622");txt("12V 電源",135,186,"#fff","center",14);
+ rect(300,158,80,44,trip?"#fbe3dd":"#e9f2e4",trip?"#b23a2a":"#3f7d5a");
+ txt(trip?"保險絲熔斷":"保險絲 "+fuse+"A",340,186,trip?"#b23a2a":"#3f7d5a","center",14);
+ rect(520,140,110,80,fault==="short"?"#b23a2a":"#2f6f8f");txt(fault==="short"?"短路點！":"負載",575,186,"#fff","center",15);
+ txt("電流 "+fmt(current,1)+" A",360,110,current>spec[1]?"#b23a2a":"#2b2622","center",18);
+ if(heat>20&&!trip)txt("電線正在發熱冒煙…",360,270,"#b23a2a","center",17);
+ metrics([["電線電阻",fmt(rWire,3)+" Ω"],["實際電流",fmt(current,1)+" A"],
+  ["電壓降",fmt(drop,2)+" V"],["電線發熱功率",fmt(heat,1)+" W"],["電線安全電流",spec[1]+" A"]]);
+ verdict(fault==="short"&&trip?"短路電流 "+fmt(current,0)+" A 讓保險絲熔斷，電路被切斷——這正是它存在的目的。":
+  fault==="short"&&!trip?"危險！保險絲額定比短路電流還大（或電線太細先燒），保護失效。":
+  !wireSafe?"正常電流就超過電線安全值，電線會長期發熱，換粗線或降負載。":
+  drop>1?"壓降 "+fmt(drop,1)+" V 太大，負載端電壓不足——線太細或太長。":"電流、壓降、保險絲都在合理範圍。 ",
+  (fault==="short"&&!trip)||!wireSafe?"bad":drop>1?"warn":"");
+}
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>門檻與遲滯：消除開關抖動｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#3f7d5a">感測與控制</span>
+<h1>門檻與遲滯：消除開關抖動</h1>
+<p class="lede"><strong>學習目標：</strong>用雙門檻（遲滯）消除感測值在門檻附近抖動造成的開關亂跳。<br>
+<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>黃昏時路燈為什麼不會一直閃？它用了什麼招？</p>
+<div class="mis"><b>要打破的誤解：</b>一個門檻就夠，超過開、以下關，很合理。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調門檻、遲滯寬度與雜訊，看單門檻與雙門檻的開關次數對照。</p>
+<div class="controls"><div class="ctl"><label for="th">門檻（照度）<output id="th-val"></output></label><input type="range" id="th" min="100" max="900" step="10" value="500" data-unit=" lux"></div>
+<div class="ctl"><label for="hyst">遲滯寬度<output id="hyst-val"></output></label><input type="range" id="hyst" min="0" max="300" step="10" value="120" data-unit=" lux"></div>
+<div class="ctl"><label for="noise">雜訊幅度<output id="noise-val"></output></label><input type="range" id="noise" min="0" max="200" step="5" value="80" data-unit=" lux"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「門檻與遲滯：消除開關抖動」這個 lab。頁面上有這些控制項：「門檻（照度）」滑桿（100–900 lux）、「遲滯寬度」滑桿（0–300 lux）、「雜訊幅度」滑桿（0–200 lux），調整後畫面與量化結果會即時更新。學習目標是：用雙門檻（遲滯）消除感測值在門檻附近抖動造成的開關亂跳。要打破的誤解是：一個門檻就夠，超過開、以下關，很合理。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>光敏電阻、Arduino、LED 或繼電器模組</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>繼電器接市電負載需教師監督；課堂先用 LED 代替燈泡。</p></section>
+</div>
+<p><strong>門檻決定何時動作，遲滯決定動作後多穩。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var th=v("th"),hyst=v("hyst"),noise=v("noise");var rnd=seeded(42);
+ var lux=[],single=[],dual=[],sState=0,dState=0,sCount=0,dCount=0;
+ for(var i=0;i<200;i++){var base=th+260*Math.sin(i/200*2*Math.PI*2);var val=base+(rnd()-0.5)*2*noise;lux.push(val);
+  var ns=val<th?1:0;if(ns!==sState&&i>0)sCount++;sState=ns;single.push(ns);
+  var nd=dState;if(val<th-hyst/2)nd=1;else if(val>th+hyst/2)nd=0;if(nd!==dState&&i>0)dCount++;dState=nd;dual.push(nd)}
+ plot([[lux,"#b8860b","照度 lux"]],th-450,th+450,"照度隨時間（模擬黃昏波動）");
+ // overlay states at bottom
+ function stateLine(arr,y,color,label){ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();
+  arr.forEach(function(p,i){var x=64+(695-64)*i/(arr.length-1),yy=y-p*16;i?ctx.lineTo(x,yy):ctx.moveTo(x,yy)});ctx.stroke();txt(label,66,y+16,color,"left",13)}
+ stateLine(single,300,"#b23a2a","單門檻開關");stateLine(dual,336,"#3f7d5a","雙門檻（遲滯）開關");
+ metrics([["單門檻切換次數",sCount+" 次"],["雙門檻切換次數",dCount+" 次"],
+  ["開燈門檻","低於 "+fmt(th-hyst/2,0)+" lux"],["關燈門檻","高於 "+fmt(th+hyst/2,0)+" lux"]]);
+ verdict(hyst===0?"遲滯 0 等於單門檻，雜訊一跨線就切換，繼電器會喀喀喀跳個不停。":
+  dCount<sCount?"遲滯把切換從 "+sCount+" 次降到 "+dCount+" 次——中間地帶「維持現狀」就是穩定來源。":
+  "遲滯太寬會變遲鈍：天都亮了還不關燈，要在穩定與靈敏間取捨。",hyst===0?"warn":"");
+}
+</script>
+</body></html>

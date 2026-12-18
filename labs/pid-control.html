@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PID 入門：調參不是玄學｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#3f7d5a">感測與控制</span>
+<h1>PID 入門：調參不是玄學</h1>
+<p class="lede"><strong>學習目標：</strong>親手調 P/I/D，看溫度控制曲線的上升、震盪與穩態誤差。<br>
+<strong>建議時間：</strong>35 分鐘　<strong>教師提問：</strong>只有 P 的時候，為什麼溫度永遠差目標一點點？</p>
+<div class="mis"><b>要打破的誤解：</b>PID 調參是玄學，靠運氣轉旋鈕。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調 Kp、Ki、Kd 與目標溫度，模擬 120 秒加熱迴圈，看震盪與誤差。</p>
+<div class="controls"><div class="ctl"><label for="kp">Kp（比例）<output id="kp-val"></output></label><input type="range" id="kp" min="0" max="8" step="0.1" value="2.5" data-unit=""></div>
+<div class="ctl"><label for="ki">Ki（積分）<output id="ki-val"></output></label><input type="range" id="ki" min="0" max="1" step="0.02" value="0.12" data-unit=""></div>
+<div class="ctl"><label for="kd">Kd（微分）<output id="kd-val"></output></label><input type="range" id="kd" min="0" max="3" step="0.1" value="0.4" data-unit=""></div>
+<div class="ctl"><label for="sp">目標溫度<output id="sp-val"></output></label><input type="range" id="sp" min="40" max="90" step="1" value="65" data-unit=" °C"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「PID 入門：調參不是玄學」這個 lab。頁面上有這些控制項：「Kp（比例）」滑桿（0–8）、「Ki（積分）」滑桿（0–1）、「Kd（微分）」滑桿（0–3）、「目標溫度」滑桿（40–90 °C），調整後畫面與量化結果會即時更新。學習目標是：親手調 P/I/D，看溫度控制曲線的上升、震盪與穩態誤差。要打破的誤解是：PID 調參是玄學，靠運氣轉旋鈕。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>Arduino、溫度感測器、小加熱片或風扇（低壓）</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>加熱元件會燙，教師監督下操作；先用風扇＋燈泡模擬更安全。</p></section>
+</div>
+<p><strong>P 管力道、I 管補差、D 管煞車，三者分工明確。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var kp=v("kp"),ki=v("ki"),kd=v("kd"),sp=v("sp");
+ var T=25,integ=0,prevErr=sp-T,pts=[],maxT=25,dt=0.5,ambient=25;
+ for(var i=0;i<240;i++){var err=sp-T;integ+=err*dt;integ=Math.max(-300,Math.min(300,integ));
+  var deriv=(err-prevErr)/dt;prevErr=err;
+  var u=kp*err+ki*integ+kd*deriv;u=Math.max(0,Math.min(100,u)); // 加熱功率 %
+  T+=(u*0.055-(T-ambient)*0.02)*dt*2;pts.push(T);maxT=Math.max(maxT,T)}
+ var finalErr=sp-pts[pts.length-1],over=Math.max(0,maxT-sp);
+ var settle="未穩定";for(var j=0;j<pts.length;j++){var ok=true;for(var k=j;k<pts.length;k++)if(Math.abs(pts[k]-sp)>2){ok=false;break}
+  if(ok){settle=fmt(j*dt,0)+" 秒";break}}
+ plot([[pts,"#c75b26","溫度 °C"]],20,Math.max(95,sp+18),"溫度（120 秒模擬）");
+ var ySp=316-(316-34)*(sp-20)/(Math.max(95,sp+18)-20);
+ ctx.setLineDash([6,5]);line(64,ySp,695,ySp,"#3f7d5a",2);ctx.setLineDash([]);txt("目標 "+sp+"°C",600,ySp-8,"#3f7d5a");
+ metrics([["超調量",fmt(over,1)+" °C"],["最終誤差",fmt(finalErr,1)+" °C"],
+  ["進入 ±2°C 時間",settle],["最高溫度",fmt(maxT,1)+" °C"]]);
+ verdict(over>8?"超調 "+fmt(over,0)+"°C 太大：Kp 太猛或 Kd 太小，接近目標時沒煞車。":
+  Math.abs(finalErr)>3&&ki===0?"穩態誤差 "+fmt(finalErr,1)+"°C 消不掉——這正是積分項 Ki 存在的理由。":
+  Math.abs(finalErr)<=1&&over<=3?"調得不錯：快、穩、不超調。記下這組參數，它只適用這個系統。":
+  "再微調：先 P 到微震盪，加 D 壓震盪，最後 I 消誤差。",over>8?"warn":"");
+}
+</script>
+</body></html>

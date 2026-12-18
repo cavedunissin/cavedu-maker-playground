@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桌面小車整合：全系統一起算｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#8a5a33">專題整合與永續</span>
+<h1>桌面小車整合：全系統一起算</h1>
+<p class="lede"><strong>學習目標：</strong>把齒輪比、輪徑、重量與電池一起算出速度、加速與續航。<br>
+<strong>建議時間：</strong>35 分鐘　<strong>教師提問：</strong>換大輪子變快了，為什麼爬坡反而沒力？</p>
+<div class="mis"><b>要打破的誤解：</b>各零件都選最強，整車就會最強。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調齒輪比、輪徑、車重與電池，看極速、爬坡力與續航的拉扯。</p>
+<div class="controls"><div class="ctl"><label for="ratio">減速比<output id="ratio-val"></output></label><input type="range" id="ratio" min="1" max="30" step="1" value="10" data-unit=" : 1"></div>
+<div class="ctl"><label for="wheel">輪徑<output id="wheel-val"></output></label><input type="range" id="wheel" min="30" max="100" step="5" value="65" data-unit=" mm"></div>
+<div class="ctl"><label for="mass">車重<output id="mass-val"></output></label><input type="range" id="mass" min="200" max="2000" step="50" value="600" data-unit=" g"></div>
+<div class="ctl"><label for="batt">電池能量<output id="batt-val"></output></label><input type="range" id="batt" min="2" max="40" step="1" value="10" data-unit=" Wh"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「桌面小車整合：全系統一起算」這個 lab。頁面上有這些控制項：「減速比」滑桿（1–30 : 1）、「輪徑」滑桿（30–100 mm）、「車重」滑桿（200–2000 g）、「電池能量」滑桿（2–40 Wh），調整後畫面與量化結果會即時更新。學習目標是：把齒輪比、輪徑、重量與電池一起算出速度、加速與續航。要打破的誤解是：各零件都選最強，整車就會最強。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>TT 馬達、齒輪、輪子、電池盒、底盤、捲尺</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>測試跑道清空；電池接線注意極性與短路。</p></section>
+</div>
+<p><strong>系統設計是取捨的藝術，單點最強不等於整體最強。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var ratio=v("ratio"),wheel=v("wheel"),mass=v("mass")/1000,batt=v("batt");
+ var motorRpm=8000,motorTq=0.012,eff=0.8;
+ var wheelRpm=motorRpm/ratio,speed=wheelRpm/60*Math.PI*wheel/1000; // m/s
+ var wheelTq=motorTq*ratio*eff,force=wheelTq/(wheel/2000);
+ var accel=force/mass,slope=Math.asin(Math.min(1,force/(mass*9.8)))*180/Math.PI;
+ var power=3.2+mass*2.2+speed*1.1,runtime=batt*0.85/power;
+ clear();var cx=300,cy=250,r=wheel*0.85;
+ circ(cx-120,cy,r,"#2b2622");circ(cx-120,cy,r*0.45,"#f0c9a6");circ(cx+130,cy,r,"#2b2622");circ(cx+130,cy,r*0.45,"#f0c9a6");
+ rect(cx-170,cy-r-56,340,50,"#c75b26");txt("桌面小車",cx,cy-r-24,"#fff","center",17);
+ line(60,cy+r,660,cy+r,"#8a5a33",3);
+ txt("極速 "+fmt(speed*3.6,1)+" km/h",560,90,"#3f7d5a","center",18);
+ metrics([["極速",fmt(speed,2)+" m/s（"+fmt(speed*3.6,1)+" km/h）"],["輪端推力",fmt(force,1)+" N"],
+  ["加速度約",fmt(accel,1)+" m/s²"],["可爬坡度約",fmt(slope,0)+"°"],["續航約",fmt(runtime,1)+" 小時"]]);
+ verdict(force<mass*9.8*0.15?"推力不足，起步與爬坡會很吃力：加大減速比或縮小輪徑。":
+  speed>3?"極速很高但桌面跑道煞不住，記得留煞車距離。":
+  "速度、推力、續航取得平衡。改一個參數，其他全部跟著動——這就是系統。",force<mass*9.8*0.15?"warn":"");
+}
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>串聯並聯：一顆壞掉會怎樣｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#b8860b">電路與電子</span>
+<h1>串聯並聯：一顆壞掉會怎樣</h1>
+<p class="lede"><strong>學習目標：</strong>比較串聯、並聯、混聯時每顆燈泡的電壓、功率與故障影響。<br>
+<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>聖誕燈串一顆壞整串滅，是哪種接法？為什麼現在不這樣做了？</p>
+<div class="mis"><b>要打破的誤解：</b>串並聯只是接法不同，亮度應該一樣。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">換接法與燈泡數，模擬一顆燒斷，看其他燈泡亮度與總電流。</p>
+<div class="controls"><div class="ctl"><label for="topo">接法</label><select id="topo"><option value="series" selected>全部串聯</option><option value="parallel">全部並聯</option><option value="mixed">兩串並聯（混聯）</option></select></div>
+<div class="ctl"><label for="n">燈泡數量<output id="n-val"></output></label><input type="range" id="n" min="2" max="6" step="1" value="4" data-unit=" 顆"></div>
+<div class="ctl"><label for="vs">電源電壓<output id="vs-val"></output></label><input type="range" id="vs" min="3" max="12" step="1" value="6" data-unit=" V"></div>
+<div class="ctl"><label for="rb">每顆燈泡電阻<output id="rb-val"></output></label><input type="range" id="rb" min="10" max="60" step="5" value="30" data-unit=" Ω"></div>
+<div class="ctl"><label for="broken">故障模擬</label><select id="broken"><option value="0" selected>全部正常</option><option value="1">第 1 顆燒斷（斷路）</option></select></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「串聯並聯：一顆壞掉會怎樣」這個 lab。頁面上有這些控制項：「接法」選單（全部串聯／全部並聯／兩串並聯（混聯））、「燈泡數量」滑桿（2–6 顆）、「電源電壓」滑桿（3–12 V）、「每顆燈泡電阻」滑桿（10–60 Ω）、「故障模擬」選單（全部正常／第 1 顆燒斷（斷路）），調整後畫面與量化結果會即時更新。學習目標是：比較串聯、並聯、混聯時每顆燈泡的電壓、功率與故障影響。要打破的誤解是：串並聯只是接法不同，亮度應該一樣。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>小燈泡座、電池盒、電線、開關</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>燈泡會發燙，通電時不要摸玻璃；短路會讓電線發熱。</p></section>
+</div>
+<p><strong>接法決定電壓怎麼分、電流怎麼分，也決定故障怎麼擴散。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var topo=sv("topo"),n=v("n"),vs=v("vs"),rb=v("rb"),broken=sv("broken")==="1";
+ var perV=[],totalI=0;
+ if(topo==="series"){var alive=broken?0:n;for(var i=0;i<n;i++)perV.push(broken?0:vs/n);totalI=broken?0:vs/(n*rb)}
+ else if(topo==="parallel"){for(var j=0;j<n;j++)perV.push(broken&&j===0?0:vs);totalI=vs/rb*(n-(broken?1:0))}
+ else{var half=Math.ceil(n/2),half2=n-half;var deadBranch=broken;
+  for(var k=0;k<n;k++){if(k<half)perV.push(deadBranch?0:vs/half);else perV.push(half2?vs/half2:0)}
+  totalI=(deadBranch?0:vs/(half*rb))+(half2?vs/(half2*rb):0)}
+ clear();txt(topo==="series"?"串聯：電壓平分，一顆斷全滅":topo==="parallel"?"並聯：每顆都吃滿電壓":"混聯：兩串各自獨立",360,42,"#2b2622","center",16);
+ perV.forEach(function(pv,i){var x=110+i*(520/Math.max(1,n-1||1));if(n===1)x=360;var pw=pv*pv/rb,glow=Math.min(1,pw/1.2);
+  circ(x,180,24+glow*30,"rgba(255,180,60,"+(glow*0.6)+")");circ(x,180,22,pv>0?"#ffcf6e":"#dddddd","#8a5a33");
+  txt(fmt(pv,1)+"V",x,238,"#2b2622","center");txt(fmt(pw,2)+"W",x,262,"#6f6259","center",13);
+  if(broken&&((topo!=="mixed"&&i===0)||(topo==="mixed"&&i===0)))txt("✕ 燒斷",x,120,"#b23a2a","center")});
+ var totalP=perV.reduce(function(s,pv){return s+pv*pv/rb},0);
+ metrics([["總電流",fmt(totalI*1000,0)+" mA"],["總功率",fmt(totalP,2)+" W"],
+  ["最亮燈泡功率",fmt(Math.max.apply(null,perV.map(function(pv){return pv*pv/rb})),2)+" W"],
+  ["還亮著的燈泡",perV.filter(function(pv){return pv>0}).length+" / "+n+" 顆"]]);
+ verdict(topo==="series"&&broken?"串聯一顆斷路，整串全滅——這就是老式聖誕燈的惡夢。":
+  topo==="parallel"?"並聯每顆獨立，壞一顆其他照亮；代價是總電流大、電線要夠粗。":
+  topo==="series"?"串聯電壓被平分，每顆只分到 "+fmt(vs/n,1)+" V，所以變暗。":"混聯是折衷：故障只影響其中一串。",topo==="series"&&broken?"bad":"");
+}
+</script>
+</body></html>

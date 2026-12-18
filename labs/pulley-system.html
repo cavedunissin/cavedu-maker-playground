@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>滑輪組省力：省力不省功｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#c75b26">機構與運動</span>
+<h1>滑輪組省力：省力不省功</h1>
+<p class="lede"><strong>學習目標：</strong>算出滑輪組的拉力、繩長與做功，理解省力的代價。<br>
+<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>拉力變成 1/4 時，手要拉多長的繩子？</p>
+<div class="mis"><b>要打破的誤解：</b>滑輪省力又省功，拉起來輕鬆就是賺到。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">加動滑輪、調載重與高度，看拉力下降但繩長等比例增加。</p>
+<div class="controls"><div class="ctl"><label for="kg">載重<output id="kg-val"></output></label><input type="range" id="kg" min="5" max="100" step="1" value="40" data-unit=" kg"></div>
+<div class="ctl"><label for="n">支撐繩段數<output id="n-val"></output></label><input type="range" id="n" min="1" max="8" step="1" value="4" data-unit=" 段"></div>
+<div class="ctl"><label for="h">吊起高度<output id="h-val"></output></label><input type="range" id="h" min="1" max="5" step="0.5" value="2" data-unit=" m"></div>
+<div class="ctl"><label for="eff">每顆滑輪效率<output id="eff-val"></output></label><input type="range" id="eff" min="80" max="99" step="1" value="95" data-unit=" %"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「滑輪組省力：省力不省功」這個 lab。頁面上有這些控制項：「載重」滑桿（5–100 kg）、「支撐繩段數」滑桿（1–8 段）、「吊起高度」滑桿（1–5 m）、「每顆滑輪效率」滑桿（80–99 %），調整後畫面與量化結果會即時更新。學習目標是：算出滑輪組的拉力、繩長與做功，理解省力的代價。要打破的誤解是：滑輪省力又省功，拉起來輕鬆就是賺到。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>滑輪 2–4 個、繩子、彈簧秤、重物（水瓶）</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>重物下方不要站人；繩子檢查磨損。</p></section>
+</div>
+<p><strong>省力必費距離，能量帳永遠要平。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var kg=v("kg"),n=v("n"),h=v("h"),eff=v("eff")/100;var W=kg*9.8;
+ var effTotal=Math.pow(eff,Math.ceil(n/2));var pull=W/(n*effTotal);var rope=h*n;
+ var workOut=W*h,workIn=pull*rope;
+ clear();var topY=56;rect(120,34,480,14,"#8a5a33");txt("固定樑",600,46,"#8a5a33");
+ var loadY=270,x0=200,dx=320/Math.max(1,n);
+ for(var i=0;i<n;i++){var x=x0+i*dx;line(x,topY,x,loadY-26,i%2?"#b8860b":"#c75b26",2.5)}
+ circ(x0+(n-1)*dx/2,loadY-26,17,"#f6ecdd","#2b2622");
+ rect(x0+(n-1)*dx/2-52,loadY,104,52,"#c75b26");txt(kg+" kg",x0+(n-1)*dx/2,loadY+33,"#fff","center",17);
+ line(x0+(n-1)*dx,topY,640,120,"#3f7d5a",2.5);txt("拉力 "+fmt(pull,0)+" N",648,116,"#3f7d5a");
+ txt("支撐繩 "+n+" 段",x0,topY-8,"#c75b26");
+ metrics([["載重重量",fmt(W,0)+" N"],["需要拉力",fmt(pull,1)+" N（約 "+fmt(pull/9.8,1)+" kg）"],
+  ["要拉的繩長",fmt(rope,1)+" m"],["做功 輸入 vs 輸出",fmt(workIn,0)+" J vs "+fmt(workOut,0)+" J"]]);
+ verdict("拉力省到 1/"+n+" 左右，但繩子要拉 "+n+" 倍長；輸入功還比輸出多 "+fmt(workIn-workOut,0)+" J，摩擦吃掉的。",n===1?"warn":"");
+}
+</script>
+</body></html>

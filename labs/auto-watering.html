@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自動澆水系統：水與電的預算｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#8a5a33">專題整合與永續</span>
+<h1>自動澆水系統：水與電的預算</h1>
+<p class="lede"><strong>學習目標：</strong>用土壤濕度門檻、水箱與耗電預算設計自動澆水。<br>
+<strong>建議時間：</strong>30 分鐘　<strong>教師提問：</strong>水箱多久要補一次？這算不算「自動」？</p>
+<div class="mis"><b>要打破的誤解：</b>自動就是不用維護，裝好就忘記它。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調澆水門檻、盆土體積、蒸散量與水箱大小，模擬 14 天濕度。</p>
+<div class="controls"><div class="ctl"><label for="th">澆水門檻（濕度低於）<output id="th-val"></output></label><input type="range" id="th" min="10" max="70" step="1" value="35" data-unit=" %"></div>
+<div class="ctl"><label for="soil">盆土體積<output id="soil-val"></output></label><input type="range" id="soil" min="1" max="20" step="1" value="5" data-unit=" L"></div>
+<div class="ctl"><label for="evap">每日蒸散量<output id="evap-val"></output></label><input type="range" id="evap" min="0.1" max="2" step="0.1" value="0.5" data-unit=" L/天"></div>
+<div class="ctl"><label for="tank">水箱容量<output id="tank-val"></output></label><input type="range" id="tank" min="1" max="30" step="1" value="10" data-unit=" L"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「自動澆水系統：水與電的預算」這個 lab。頁面上有這些控制項：「澆水門檻（濕度低於）」滑桿（10–70 %）、「盆土體積」滑桿（1–20 L）、「每日蒸散量」滑桿（0.1–2 L/天）、「水箱容量」滑桿（1–30 L），調整後畫面與量化結果會即時更新。學習目標是：用土壤濕度門檻、水箱與耗電預算設計自動澆水。要打破的誤解是：自動就是不用維護，裝好就忘記它。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>土壤濕度感測器、小水泵、繼電器、水箱、盆栽</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>水電分離：電子部分遠離水箱；水泵不要空轉太久。</p></section>
+</div>
+<p><strong>自動化把工作從「每天澆水」變成「定期補水與檢查」。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var th=v("th"),soil=v("soil"),evap=v("evap"),tank=v("tank");
+ var waterPer=soil*0.25,moist=65,pts=[],events=0,tankLeft=tank,emptyDay=-1;
+ for(var d=0;d<14*4;d++){moist-=evap/soil*100/4*0.55;
+  if(moist<th){if(tankLeft>=waterPer){moist=Math.min(85,moist+waterPer/soil*100*0.8);tankLeft-=waterPer;events++}
+   else if(emptyDay<0)emptyDay=Math.floor(d/4)+1}
+  moist=Math.max(5,moist);pts.push(moist)}
+ var pumpMin=events*waterPer/1.2,energyWh=events*(5*(waterPer/1.2*60))/3600; // 5W泵, 1.2L/min
+ plot([[pts,"#2f6f8f","土壤濕度 %"]],0,100,"14 天土壤濕度模擬");
+ var yTh=316-(316-34)*th/100;ctx.setLineDash([6,5]);line(64,yTh,695,yTh,"#b23a2a",2);ctx.setLineDash([]);
+ txt("門檻 "+th+"%",600,yTh-8,"#b23a2a");
+ metrics([["14 天澆水次數",events+" 次"],["每次水量",fmt(waterPer,1)+" L"],
+  ["水箱剩餘",fmt(tankLeft,1)+" L"],["水箱可用天數",emptyDay>0?"第 "+emptyDay+" 天見底":"14 天以上"],
+  ["水泵總耗電",fmt(energyWh,2)+" Wh"]]);
+ verdict(emptyDay>0?"水箱第 "+emptyDay+" 天就見底，植物之後渴著——加大水箱或降低門檻（少澆一點）。":
+  th>55?"門檻太高，土壤一直很濕，根容易爛；多數植物 30–40% 再澆就好。":
+  "系統能撐 14 天。記得排「補水檢查」行事曆，自動化不等於免維護。",emptyDay>0?"bad":th>55?"warn":"");
+}
+</script>
+</body></html>

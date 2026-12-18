@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOM 成本估算：材料費只是冰山｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#7a4a8c">設計與製造</span>
+<h1>BOM 成本估算：材料費只是冰山</h1>
+<p class="lede"><strong>學習目標：</strong>用零件清單加總成本、重量，並算量產折扣與售價。<br>
+<strong>建議時間：</strong>30 分鐘　<strong>教師提問：</strong>做 1 個和做 100 個，單價為什麼差這麼多？</p>
+<div class="mis"><b>要打破的誤解：</b>成本只有材料費，零件加起來就是售價。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調各零件數量、生產批量與毛利率，看單機成本與建議售價。</p>
+<div class="controls"><div class="ctl"><label for="motor">馬達數量（NT$120/顆）<output id="motor-val"></output></label><input type="range" id="motor" min="0" max="6" step="1" value="2" data-unit=" 顆"></div>
+<div class="ctl"><label for="sensor">感測器數量（NT$85/顆）<output id="sensor-val"></output></label><input type="range" id="sensor" min="0" max="8" step="1" value="3" data-unit=" 顆"></div>
+<div class="ctl"><label for="board">控制板（NT$350/片）<output id="board-val"></output></label><input type="range" id="board" min="0" max="3" step="1" value="1" data-unit=" 片"></div>
+<div class="ctl"><label for="batch">生產批量<output id="batch-val"></output></label><input type="range" id="batch" min="1" max="200" step="1" value="20" data-unit=" 台"></div>
+<div class="ctl"><label for="margin">目標毛利率<output id="margin-val"></output></label><input type="range" id="margin" min="10" max="80" step="5" value="40" data-unit=" %"></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「BOM 成本估算：材料費只是冰山」這個 lab。頁面上有這些控制項：「馬達數量（NT$120/顆）」滑桿（0–6 顆）、「感測器數量（NT$85/顆）」滑桿（0–8 顆）、「控制板（NT$350/片）」滑桿（0–3 片）、「生產批量」滑桿（1–200 台）、「目標毛利率」滑桿（10–80 %），調整後畫面與量化結果會即時更新。學習目標是：用零件清單加總成本、重量，並算量產折扣與售價。要打破的誤解是：成本只有材料費，零件加起來就是售價。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>零件型錄或購物網站價格、秤、試算表</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>線上比價注意運費與最低訂購量；不要用來路不明的電池。</p></section>
+</div>
+<p><strong>BOM 是產品的帳本：零件、運費、耗損、工時都要進去。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var motor=v("motor"),sensor=v("sensor"),board=v("board"),batch=v("batch"),margin=v("margin");
+ var parts=motor*120+sensor*85+board*350+95; // +電池與線材固定 95
+ var discount=batch>=100?0.78:batch>=50?0.85:batch>=20?0.92:1;
+ var shipPer=300/batch,contingency=0.08;
+ var unit=parts*discount*(1+contingency)+shipPer;
+ var price=unit/(1-margin/100),weight=motor*45+sensor*12+board*28+120;
+ bars([["馬達",motor*120,"#c75b26"],["感測器",sensor*85,"#b8860b"],["控制板",board*350,"#3f7d5a"],["電池線材",95,"#2f6f8f"]],
+  Math.max(motor*120,sensor*85,board*350,95,1)," 元");
+ metrics([["零件小計（未折扣）","NT$"+fmt(parts,0)],["批量折扣",fmt((1-discount)*100,0)+" % off"],
+  ["單機成本（含耗損/運費）","NT$"+fmt(unit,0)],["建議售價（毛利 "+margin+"%）","NT$"+fmt(price,0)],
+  ["單機重量",fmt(weight,0)+" g"],["整批總成本","NT$"+fmt(unit*batch,0)]]);
+ verdict(batch<20?"小批量沒有折扣、運費攤不掉，單機成本最高——這就是原型貴的原因。":
+  "批量 "+batch+" 台拿到 "+fmt((1-discount)*100,0)+"% 折扣。別忘了耗損 8% 與運費，漏算就虧錢。",batch<5?"warn":"");
+}
+</script>
+</body></html>

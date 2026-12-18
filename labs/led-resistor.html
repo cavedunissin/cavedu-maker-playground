@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LED 電阻計算：歐姆定律保命｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#b8860b">電路與電子</span>
+<h1>LED 電阻計算：歐姆定律保命</h1>
+<p class="lede"><strong>學習目標：</strong>用歐姆定律選出 LED 限流電阻，看電流與亮度。<br>
+<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>5V 接紅光 LED 不加電阻，為什麼一下就燒？</p>
+<div class="mis"><b>要打破的誤解：</b>LED 直接接電池就好，亮就代表沒問題。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">調電源、LED 顏色、目標電流與實際選用的標準電阻，看真實電流。</p>
+<div class="controls"><div class="ctl"><label for="vs">電源電壓<output id="vs-val"></output></label><input type="range" id="vs" min="3" max="12" step="0.5" value="5" data-unit=" V"></div>
+<div class="ctl"><label for="color">LED 顏色（順向電壓）</label><select id="color"><option value="2.0" selected>紅光 Vf=2.0V</option><option value="2.2">綠光 Vf=2.2V</option><option value="3.2">藍光 Vf=3.2V</option><option value="3.2">白光 Vf=3.2V</option></select></div>
+<div class="ctl"><label for="target">目標電流<output id="target-val"></output></label><input type="range" id="target" min="5" max="30" step="1" value="15" data-unit=" mA"></div>
+<div class="ctl"><label for="r">實際選用電阻</label><select id="r"><option value="47">47 Ω</option><option value="100">100 Ω</option><option value="150">150 Ω</option><option value="220" selected>220 Ω</option><option value="330">330 Ω</option><option value="470">470 Ω</option><option value="1000">1 kΩ</option></select></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「LED 電阻計算：歐姆定律保命」這個 lab。頁面上有這些控制項：「電源電壓」滑桿（3–12 V）、「LED 顏色（順向電壓）」選單（紅光 Vf=2.0V／綠光 Vf=2.2V／藍光 Vf=3.2V／白光 Vf=3.2V）、「目標電流」滑桿（5–30 mA）、「實際選用電阻」選單（47 Ω／100 Ω／150 Ω／220 Ω／330 Ω／470 Ω／1 kΩ），調整後畫面與量化結果會即時更新。學習目標是：用歐姆定律選出 LED 限流電阻，看電流與亮度。要打破的誤解是：LED 直接接電池就好，亮就代表沒問題。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>LED、電阻包、電池盒或 USB 5V、麵包板、三用電表</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>先斷電再改線；LED 燒掉前會發燙，聞到味道立刻斷電。</p></section>
+</div>
+<p><strong>電阻不是配角，它決定 LED 的電流與壽命。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var vs=v("vs"),vf=parseFloat(sv("color")),target=v("target"),r=parseFloat(sv("r"));
+ var rNeed=(vs-vf)/(target/1000),iAct=vs>vf?(vs-vf)/r*1000:0,pR=Math.pow(iAct/1000,2)*r,bright=Math.min(1.4,iAct/20);
+ clear();line(120,180,300,180,"#2b2622",3);rect(300,164,90,32,"#f6ecdd","#8a5a33");txt(r+" Ω",345,186,"#2b2622","center");
+ line(390,180,470,180,"#2b2622",3);
+ var glow=iAct<=0?0:Math.min(1,iAct/25);
+ circ(520,180,26+glow*44,"rgba(255,180,60,"+(0.15+glow*0.55)+")");
+ ctx.beginPath();ctx.moveTo(500,158);ctx.lineTo(500,202);ctx.lineTo(540,180);ctx.closePath();
+ ctx.fillStyle=iAct>35?"#5a3a2a":(glow>0.05?"#ffb43c":"#cccccc");ctx.fill();ctx.strokeStyle="#2b2622";ctx.stroke();
+ line(540,156,540,204,"#2b2622",4);line(540,180,630,180,"#2b2622",3);
+ txt("電源 "+vs+" V",120,150);txt("LED Vf="+vf+" V",470,120);
+ if(iAct>35)txt("冒煙了！",520,96,"#b23a2a","center",18);
+ metrics([["需要的電阻 (Vs−Vf)/I",rNeed>0?fmt(rNeed,0)+" Ω":"電壓不足"],
+  ["實際電流",fmt(iAct,1)+" mA"],["電阻耗散功率",fmt(pR*1000,0)+" mW"],["相對亮度（20mA=1）",fmt(bright,2)]]);
+ verdict(vs<=vf?"電源電壓低於 LED 順向電壓，LED 不會亮——藍白光 LED 接 3V 常常就是這樣。":
+  iAct>30?"電流 "+fmt(iAct,0)+" mA 超過一般 LED 上限 30 mA，會快速衰減甚至燒毀，換大一點的電阻。":
+  iAct<3?"電流太小，幾乎看不到亮，換小一點的電阻。":"電流在安全範圍，亮度與壽命平衡得不錯。",vs<=vf||iAct>30?"bad":iAct<3?"warn":"");
+}
+</script>
+</body></html>

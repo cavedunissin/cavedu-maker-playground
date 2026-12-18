@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公差與配合：太緊太鬆都不行｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
+<main>
+<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
+<span class="tag" style="background:#7a4a8c">設計與製造</span>
+<h1>公差與配合：太緊太鬆都不行</h1>
+<p class="lede"><strong>學習目標：</strong>用軸孔尺寸差判斷間隙配合、過渡配合與干涉配合。<br>
+<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>為什麼軸和孔都寫 10mm，實際上裝不進去？</p>
+<div class="mis"><b>要打破的誤解：</b>尺寸寫多少就做多少，10mm 軸配 10mm 孔剛剛好。</div>
+<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p class="hint">拖軸徑與孔徑，看間隙、配合種類、裝配力道與晃動量。</p>
+<div class="controls"><div class="ctl"><label for="hole">孔徑<output id="hole-val"></output></label><input type="range" id="hole" min="9.8" max="10.3" step="0.01" value="10.05" data-unit=" mm"></div>
+<div class="ctl"><label for="shaft">軸徑<output id="shaft-val"></output></label><input type="range" id="shaft" min="9.7" max="10.2" step="0.01" value="9.98" data-unit=" mm"></div>
+<div class="ctl"><label for="use">用途</label><select id="use"><option value="rotate" selected>要轉動（軸承座）</option><option value="locate">定位（可拆）</option><option value="press">壓配（不拆）</option></select></div></div>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div></section>
+<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「公差與配合：太緊太鬆都不行」這個 lab。頁面上有這些控制項：「孔徑」滑桿（9.8–10.3 mm）、「軸徑」滑桿（9.7–10.2 mm）、「用途」選單（要轉動（軸承座）／定位（可拆）／壓配（不拆）），調整後畫面與量化結果會即時更新。學習目標是：用軸孔尺寸差判斷間隙配合、過渡配合與干涉配合。要打破的誤解是：尺寸寫多少就做多少，10mm 軸配 10mm 孔剛剛好。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
+<div class="two">
+<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>游標卡尺、不同尺寸的軸與軸承、3D 列印測試件</p></section>
+<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>壓配不要用蠻力敲，損壞零件也傷手。</p></section>
+</div>
+<p><strong>設計尺寸要留公差，配合是刻意設計的鬆緊。</strong></p>
+<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js"></script>
+<script>
+function update(){var hole=v("hole"),shaft=v("shaft"),use=sv("use");var gap=(hole-shaft)*1000; // µm
+ var type=gap>25?"間隙配合（鬆）":gap>=0?"小間隙配合":gap>-30?"過渡／輕干涉":"干涉配合（緊）";
+ var force=gap<0?Math.abs(gap)*18:0,wobble=Math.max(0,gap)/1000;
+ clear();var cx=360,cy=180,sc=15;
+ circ(cx,cy,hole/2*sc,"#f6ecdd","#8a5a33");circ(cx,cy,shaft/2*sc,gap<0?"#b23a2a":"#2f6f8f");
+ txt("孔 "+fmt(hole,2)+" mm",cx,cy-hole/2*sc-14,"#8a5a33","center");
+ txt("軸 "+fmt(shaft,2)+" mm",cx,cy+6,"#fff","center",16);
+ if(gap>60)txt("縫隙看得出來，會晃",cx,cy+hole/2*sc+30,"#b8860b","center");
+ if(gap<-30)txt("干涉量太大，硬壓會裂",cx,cy+hole/2*sc+30,"#b23a2a","center");
+ metrics([["間隙（孔−軸）",fmt(gap,0)+" µm"],["配合種類",type],
+  ["預估壓入力道",force?fmt(force,0)+" N":"手推可入"],["晃動量約",fmt(wobble,3)+" mm"]]);
+ var ok=(use==="rotate"&&gap>=10&&gap<=80)||(use==="locate"&&gap>=-10&&gap<=30)||(use==="press"&&gap<0&&gap>=-40);
+ verdict(ok?"這個配合符合用途需求。記住：圖面要標公差範圍，不是只寫一個數字。":
+  use==="rotate"&&gap<10?"要轉動的軸不能這麼緊，會卡死或燒軸承，間隙至少留 10µm 以上。":
+  use==="press"&&gap>=0?"壓配需要干涉（軸比孔大），現在是鬆的，壓進去也會掉。":
+  "配合與用途不匹配，調整軸徑或孔徑再試。",ok?"":"warn");
+}
+</script>
+</body></html>

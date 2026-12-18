@@ -8,7 +8,7 @@
 分類靈感來源：MAKE: Magazine（makezine.com）作品導向分類，未搬用其圖文。
 對象：國小高年級以上、教師、Maker 入門。純 HTML/CSS/JS、無 build、無 API Key、零外部 CDN，離線可跑。
 
-姊妹站：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)｜[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)｜[AI 素養](https://cavedunissin.github.io/cavedu-ai-literacy-playground/)
+四站互連：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)｜[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)｜[AI 素養](https://cavedunissin.github.io/cavedu-ai-literacy-playground/)
 
 ## 本機開啟
 

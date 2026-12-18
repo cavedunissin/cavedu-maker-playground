@@ -1352,7 +1352,7 @@ proj(slug="voice-lamp",cat="music",title="聲控檯燈",sell="拍手兩下，檯
 # ---------- 產生器 ----------
 SISTERS = [("STEAM Playground","https://cavedunissin.github.io/cavedu-steam-playground/"),
  ("Physical AI Playground","https://cavedunissin.github.io/cavedu-physical-ai-playground/"),
- ("AI 素養 Playground（姊妹站）","https://cavedunissin.github.io/cavedu-ai-literacy-playground/")]
+ ("AI 素養 Playground","https://cavedunissin.github.io/cavedu-ai-literacy-playground/")]
 
 def esc(s): return html.escape(str(s),quote=True)
 
@@ -1600,7 +1600,7 @@ def readme():
      "專題為原創台灣教室版：賣點、對應 labs、難度／預算 NT$／時間、台灣買得到的材料、做法大綱、安全與變體。",
      "分類靈感來源：MAKE: Magazine（makezine.com）作品導向分類，未搬用其圖文。",
      "對象：國小高年級以上、教師、Maker 入門。純 HTML/CSS/JS、無 build、無 API Key、零外部 CDN，離線可跑。","",
-     "姊妹站：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)｜"
+     "四站互連：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)｜"
      "[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)｜"
      "[AI 素養](https://cavedunissin.github.io/cavedu-ai-literacy-playground/)","",
      "## 本機開啟","","```bash","python3 -m http.server 8000","# 開 http://localhost:8000","```","",

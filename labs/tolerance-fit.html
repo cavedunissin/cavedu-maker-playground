@@ -2,16 +2,22 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>公差與配合：太緊太鬆都不行｜CAVEDU Maker Playground</title>
+<meta name="description" content="用軸孔尺寸差判斷間隙配合、過渡配合與干涉配合。">
+<meta property="og:title" content="公差與配合：太緊太鬆都不行｜CAVEDU Maker Playground">
+<meta property="og:description" content="用軸孔尺寸差判斷間隙配合、過渡配合與干涉配合。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
-<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
-<main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
-<div class="labhero" style="background:#7a4a8c">
-<span class="tag" style="background:rgba(0,0,0,.28)">設計與製造</span>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
+<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#6b3d7d 0%,#23170e 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">設計與製造</span>
 <h1>公差與配合</h1>
 <p>用軸孔尺寸差判斷間隙配合、過渡配合與干涉配合。</p>
-<div class="chips"><span class="chip">建議 25 分鐘</span></div></div>
+<div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
 <div class="mis"><b>先打破誤解：</b>尺寸寫多少就做多少，10mm 軸配 10mm 孔剛剛好。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">拖軸徑與孔徑，看間隙、配合種類、裝配力道與晃動量。</p>
@@ -21,7 +27,7 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<p><strong>設計尺寸要留公差，配合是刻意設計的鬆緊。</strong></p>
+<div class="takeaway">核心重點：設計尺寸要留公差，配合是刻意設計的鬆緊。</div>
 <details class="fold"><summary>教師提問</summary><p>為什麼軸和孔都寫 10mm，實際上裝不進去？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「公差與配合：太緊太鬆都不行」這個 lab。頁面上有這些控制項：「孔徑」滑桿（9.8–10.3 mm）、「軸徑」滑桿（9.7–10.2 mm）、「用途」選單（要轉動（軸承座）／定位（可拆）／壓配（不拆）），調整後畫面與量化結果會即時更新。學習目標是：用軸孔尺寸差判斷間隙配合、過渡配合與干涉配合。要打破的誤解是：尺寸寫多少就做多少，10mm 軸配 10mm 孔剛剛好。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
@@ -30,7 +36,7 @@
 <section class="smallcard"><h3>真的要做：材料</h3><p>游標卡尺、不同尺寸的軸與軸承、3D 列印測試件</p></section>
 <section class="smallcard"><h3>安全提醒</h3><p>壓配不要用蠻力敲，損壞零件也傷手。</p></section>
 </div>
-<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
 <script src="../assets/lab.js"></script>

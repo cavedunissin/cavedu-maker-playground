@@ -2,16 +2,22 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>專題展示檢查：好作品也要講得好｜CAVEDU Maker Playground</title>
+<meta name="description" content="用結構化檢查估算展示的理解度與風險，補齊缺口。">
+<meta property="og:title" content="專題展示檢查：好作品也要講得好｜CAVEDU Maker Playground">
+<meta property="og:description" content="用結構化檢查估算展示的理解度與風險，補齊缺口。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
-<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
-<main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
-<div class="labhero" style="background:#8a5a33">
-<span class="tag" style="background:rgba(0,0,0,.28)">專題整合與永續</span>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
+<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#7a4d28 0%,#23170e 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">專題整合與永續</span>
 <h1>專題展示檢查</h1>
 <p>用結構化檢查估算展示的理解度與風險，補齊缺口。</p>
-<div class="chips"><span class="chip">建議 25 分鐘</span></div></div>
+<div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
 <div class="mis"><b>先打破誤解：</b>作品好就不用講，評審自己會看。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">調證據數量、字體大小、講述時間與現場 demo 成功率，看展示分數。</p>
@@ -23,7 +29,7 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<p><strong>展示是把你的思考過程，壓縮成別人聽得懂的故事。</strong></p>
+<div class="takeaway">核心重點：展示是把你的思考過程，壓縮成別人聽得懂的故事。</div>
 <details class="fold"><summary>教師提問</summary><p>三分鐘展示，你會先講什麼、砍掉什麼？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「專題展示檢查：好作品也要講得好」這個 lab。頁面上有這些控制項：「數據證據（圖表/量測）」滑桿（0–8 項）、「展示板最小字體」滑桿（10–48 pt）、「講述時間」滑桿（1–12 分鐘）、「現場 demo 成功率」滑桿（30–100 %）、「展示結構」選單（問題→方法→數據→結論／直接 demo 不講背景／只講故事沒數據），調整後畫面與量化結果會即時更新。學習目標是：用結構化檢查估算展示的理解度與風險，補齊缺口。要打破的誤解是：作品好就不用講，評審自己會看。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
@@ -32,7 +38,7 @@
 <section class="smallcard"><h3>真的要做：材料</h3><p>展示板、計時器、手機錄影回看</p></section>
 <section class="smallcard"><h3>安全提醒</h3><p>錄影前徵得同意；展示區電線固定防絆倒。</p></section>
 </div>
-<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
 <script src="../assets/lab.js"></script>

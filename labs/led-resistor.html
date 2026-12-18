@@ -2,16 +2,22 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LED 電阻計算：歐姆定律保命｜CAVEDU Maker Playground</title>
+<meta name="description" content="用歐姆定律選出 LED 限流電阻，看電流與亮度。">
+<meta property="og:title" content="LED 電阻計算：歐姆定律保命｜CAVEDU Maker Playground">
+<meta property="og:description" content="用歐姆定律選出 LED 限流電阻，看電流與亮度。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
-<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
-<main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
-<div class="labhero" style="background:#b8860b">
-<span class="tag" style="background:rgba(0,0,0,.28)">電路與電子</span>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
+<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#8c5e04 0%,#23170e 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">電路與電子</span>
 <h1>LED 電阻計算</h1>
 <p>用歐姆定律選出 LED 限流電阻，看電流與亮度。</p>
-<div class="chips"><span class="chip">建議 20 分鐘</span></div></div>
+<div class="chips"><span class="chip">建議時間：20 分鐘</span></div></div>
 <div class="mis"><b>先打破誤解：</b>LED 直接接電池就好，亮就代表沒問題。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">調電源、LED 顏色、目標電流與實際選用的標準電阻，看真實電流。</p>
@@ -22,7 +28,7 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<p><strong>電阻不是配角，它決定 LED 的電流與壽命。</strong></p>
+<div class="takeaway">核心重點：電阻不是配角，它決定 LED 的電流與壽命。</div>
 <details class="fold"><summary>教師提問</summary><p>5V 接紅光 LED 不加電阻，為什麼一下就燒？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「LED 電阻計算：歐姆定律保命」這個 lab。頁面上有這些控制項：「電源電壓」滑桿（3–12 V）、「LED 顏色（順向電壓）」選單（紅光 Vf=2.0V／綠光 Vf=2.2V／藍光 Vf=3.2V／白光 Vf=3.2V）、「目標電流」滑桿（5–30 mA）、「實際選用電阻」選單（47 Ω／100 Ω／150 Ω／220 Ω／330 Ω／470 Ω／1 kΩ），調整後畫面與量化結果會即時更新。學習目標是：用歐姆定律選出 LED 限流電阻，看電流與亮度。要打破的誤解是：LED 直接接電池就好，亮就代表沒問題。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
@@ -31,7 +37,7 @@
 <section class="smallcard"><h3>真的要做：材料</h3><p>LED、電阻包、電池盒或 USB 5V、麵包板、三用電表</p></section>
 <section class="smallcard"><h3>安全提醒</h3><p>先斷電再改線；LED 燒掉前會發燙，聞到味道立刻斷電。</p></section>
 </div>
-<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
 <script src="../assets/lab.js"></script>

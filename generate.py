@@ -6,12 +6,12 @@ import json, os, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 CATS = [
- ("mech","機構與運動","#c75b26"),
- ("circuit","電路與電子","#b8860b"),
- ("control","感測與控制","#3f7d5a"),
- ("make","設計與製造","#7a4a8c"),
- ("product","產品與使用者","#2f6f8f"),
- ("project","專題整合與永續","#8a5a33"),
+ ("mech","機構與運動","#b94a1c"),
+ ("circuit","電路與電子","#8c5e04"),
+ ("control","感測與控制","#2d6a49"),
+ ("make","設計與製造","#6b3d7d"),
+ ("product","產品與使用者","#245b78"),
+ ("project","專題整合與永續","#7a4d28"),
 ]
 CATNAME = {c[0]:c[1] for c in CATS}
 CATCOLOR = {c[0]:c[2] for c in CATS}
@@ -24,70 +24,232 @@ LABS=[]
 def lab(**kw): LABS.append(kw)
 
 CSS = r"""
-:root{--bg:#f7ead2;--ink:#2b1d12;--muted:#6f6259;--accent:#c75b26;--accent2:#ea580c;--amber:#f59e0b;--wood:#8a5a33;--card:#fffdf8;--line:#e3cfae;--kraft:#efe0c3}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(138,90,51,.05) 28px);color:var(--ink);line-height:1.6}
-a{color:#9a4416}header.top{background:#2b1d12;color:#f5ead9;padding:12px 20px;border-bottom:5px solid var(--accent2)}
-header.top .wrap{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
-header.top nav{display:flex;flex-wrap:wrap;gap:6px 18px}header.top a{color:#f0c9a6;text-decoration:none;font-size:.92rem}header.top a:hover{text-decoration:underline}
-.brand{font-weight:900;letter-spacing:.04em;color:#fff!important;font-size:1.08rem}
-main{max-width:1120px;margin:auto;padding:22px 16px 60px}
-h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.2;margin:.15em 0 .25em}
-h2{font-size:1.3rem;border-left:7px solid var(--accent2);padding-left:10px;margin:1.4em 0 .55em}
-.lede{color:var(--muted);max-width:46em}.tag{display:inline-block;padding:2px 11px;border-radius:999px;color:#fff;font-size:.82rem;font-weight:800}
-.hero{background:linear-gradient(135deg,#ea580c 0%,#c75b26 55%,#9a4416 100%);color:#fff;border-radius:22px;padding:30px 28px 24px;box-shadow:0 14px 30px rgba(154,68,22,.35);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border:26px solid rgba(255,255,255,.16);border-radius:50%}
-.hero h1{color:#fff;max-width:14em}.hero .one{font-size:1.12rem;font-weight:700;margin:.2em 0 18px}
-.hero .kicker{font-weight:900;letter-spacing:.18em;font-size:.82rem;color:#ffe3c2}
-.bignums{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
-.bignum{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);border-radius:16px;padding:12px 22px;min-width:150px}
-.bignum b{font-size:3rem;line-height:1;display:block}.bignum span{font-weight:800}
-.bignum small{display:block;opacity:.9}
-.wallentry{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#2b1d12;color:#fff;text-decoration:none;border-radius:20px;padding:24px 26px;margin:20px 0 6px;border:4px solid var(--amber)}
-.wallentry:hover{transform:translateY(-2px)}.wallentry .big{font-size:2.6rem;font-weight:900;color:var(--amber);line-height:1}
-.wallentry h2{border:0;padding:0;margin:0;color:#fff;font-size:1.7rem}.wallentry p{margin:.25em 0 0;color:#f0c9a6}
-.wallentry .go{margin-left:auto;background:var(--accent2);color:#fff;font-weight:900;padding:12px 22px;border-radius:999px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.stat{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent2);border-radius:12px;padding:8px 18px;min-width:120px}
-.stat b{font-size:1.7rem;display:block;line-height:1.1;color:#9a4416}.stat span{color:var(--muted);font-size:.85rem}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
-.filters button{border:2px solid var(--wood);background:var(--card);color:var(--ink);padding:7px 15px;border-radius:999px;cursor:pointer;font:inherit;font-size:.93rem;font-weight:700}
-.filters button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
-#search,#psearch{width:100%;max-width:440px;padding:11px 15px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);display:block;transition:transform .12s,box-shadow .12s}
-.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(90,55,20,.22)}
-.cardhead{height:92px;display:flex;align-items:center;justify-content:center;color:#fff}
-.cardhead svg{width:56px;height:56px}
-.cardbody{padding:14px 16px 16px}.card h3{margin:.1em 0 .3em;font-size:1.14rem;line-height:1.35}
-.card p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--kraft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;color:#6b4423}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
-.playpanel{border:3px solid var(--accent2);box-shadow:0 10px 24px rgba(199,91,38,.18)}
-.labhero{border-radius:18px;color:#fff;padding:22px 24px;margin:10px 0 16px}
-.labhero h1{color:#fff;margin:.25em 0}.labhero p{margin:.2em 0;font-weight:700}
+:root{
+ --bg:#f6ecd8;--ink:#23170e;--muted:#63554b;--accent:#c2410c;--accent2:#c2410c;--accent-dark:#9a3412;
+ --amber:#f59e0b;--wood:#7c512d;--card:#fffdf9;--line:#e0cba8;--kraft:#efe0c3;--shadow:rgba(68,38,14,.12)
+}
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+ background:var(--bg);
+ background-image:
+  radial-gradient(rgba(124,81,45,.07) 1px,transparent 1px),
+  repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(124,81,45,.045) 28px);
+ background-size:28px 28px,100% 28px;
+ color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased
+}
+a{color:var(--accent-dark);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#23170e;color:#fff;padding:10px 16px;font-weight:800;z-index:100;border-radius:0 0 8px 0}
+.skip-link:focus{left:12px;top:0}
+header.top{background:#23170e;color:#f5ead9;padding:12px 20px;border-bottom:4px solid var(--accent);box-shadow:0 4px 14px rgba(35,23,14,.18)}
+header.top .wrap{max-width:1140px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+header.top nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+header.top a{color:#f3d5b5;text-decoration:none;font-size:.9rem;font-weight:600;padding:4px 8px;border-radius:6px;transition:background .15s,color .15s}
+header.top nav a:hover{background:rgba(255,255,255,.1);color:#fff;text-decoration:none}
+.brand{font-weight:900;letter-spacing:.03em;color:#fff!important;font-size:1.08rem;padding:4px 0!important;display:inline-flex;align-items:center;gap:8px}
+.brand-dot{width:10px;height:10px;border-radius:3px;background:var(--amber);display:inline-block;transform:rotate(45deg)}
+main{max-width:1140px;margin:auto;padding:22px 16px 64px}
+.crumb{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 12px;font-size:.93rem;font-weight:700}
+h1{font-size:clamp(1.75rem,4.5vw,2.75rem);line-height:1.2;margin:.15em 0 .28em;letter-spacing:-.01em}
+h2{font-size:1.28rem;border-left:6px solid var(--accent);padding-left:11px;margin:1.35em 0 .6em;letter-spacing:-.005em}
+.lede{color:var(--muted);max-width:46em}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.03em}
+.hero{
+ background:linear-gradient(135deg,#c2410c 0%,#9a3412 58%,#6c240c 100%);
+ color:#fff;border-radius:20px;padding:28px 28px 24px;
+ box-shadow:0 14px 32px rgba(108,36,12,.28),inset 0 1px 0 rgba(255,255,255,.2);
+ position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.15)
+}
+.hero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+ background-size:24px 24px
+}
+.hero:after{content:"";position:absolute;right:-46px;top:-46px;width:230px;height:230px;border:24px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.hero h1{color:#fff;max-width:15em;position:relative;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hero .one{font-size:1.08rem;font-weight:600;margin:.2em 0 18px;color:#fff7ed;position:relative;z-index:1;max-width:40em}
+.hero .kicker{display:inline-block;font-weight:900;letter-spacing:.16em;font-size:.78rem;color:#fef3c7;background:rgba(35,23,14,.34);padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);position:relative;z-index:1;text-transform:uppercase}
+.bignums{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.bignum{
+ background:rgba(35,23,14,.32);backdrop-filter:blur(4px);
+ border:1.5px solid rgba(255,255,255,.32);border-radius:14px;padding:12px 20px;min-width:156px
+}
+.bignum b{font-size:2.6rem;line-height:1;display:block;font-variant-numeric:tabular-nums;color:#fff}
+.bignum span{font-weight:800;font-size:.95rem;color:#fff7ed;display:block;margin-top:4px}
+.bignum small{display:block;color:#fff7ed;font-size:.8rem;margin-top:2px;font-weight:600}
+.wallentry{
+ display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+ background:linear-gradient(120deg,#23170e 0%,#362417 100%);
+ color:#fff;text-decoration:none;border-radius:18px;padding:20px 24px;margin:18px 0 8px;
+ border:2px solid var(--amber);box-shadow:0 10px 24px rgba(35,23,14,.16);
+ transition:transform .16s ease,box-shadow .16s ease
+}
+.wallentry:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(35,23,14,.24)}
+.wallentry .big{
+ font-size:2.3rem;font-weight:900;color:var(--amber);line-height:1;
+ background:rgba(245,158,11,.12);border:1.5px solid rgba(245,158,11,.4);
+ padding:10px 16px;border-radius:14px;font-variant-numeric:tabular-nums
+}
+.wallentry h2{border:0;padding:0;margin:0;color:#fff;font-size:1.45rem}
+.wallentry p{margin:.2em 0 0;color:#f3d5b5;font-size:.95rem}
+.wallentry .go{
+ margin-left:auto;background:linear-gradient(180deg,#c2410c 0%,#a63609 100%);color:#fff;font-weight:800;
+ padding:10px 20px;border-radius:999px;font-size:.95rem;border:1px solid rgba(255,255,255,.22);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18);white-space:nowrap
+}
+.section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:1.3em 0 .6em}
+.section-head h2{margin:0}
+.count-pill{
+ display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;
+ background:#fbf5ea;border:1.5px solid var(--line);border-radius:999px;
+ padding:6px 14px;font-size:.88rem;color:var(--muted);font-weight:700
+}
+.count-pill b{color:var(--accent-dark);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.toolbar{
+ background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+ padding:12px 16px;margin:10px 0 18px;box-shadow:0 4px 12px var(--shadow);
+ display:flex;flex-direction:column;gap:10px
+}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+.filters button{
+ border:1.5px solid var(--line);background:#fbf5ea;color:var(--ink);
+ padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.88rem;font-weight:700;
+ transition:background .14s,border-color .14s,color .14s,transform .1s
+}
+.filters button:hover{border-color:var(--wood);background:var(--kraft)}
+.filters button.on{background:linear-gradient(180deg,#c2410c 0%,#a63609 100%);border-color:#9a3412;color:#fff;box-shadow:0 2px 8px rgba(194,65,12,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+.search-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.search-wrap{position:relative;flex:1;min-width:220px;max-width:440px}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+#search,#psearch{
+ width:100%;padding:10px 14px 10px 38px;border:1.5px solid var(--line);border-radius:11px;
+ font:inherit;font-size:.95rem;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s
+}
+#search:focus,#psearch:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(194,65,12,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:16px;margin-top:4px}
+.card{
+ background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;
+ text-decoration:none;color:var(--ink);display:flex;flex-direction:column;height:100%;
+ box-shadow:0 3px 10px var(--shadow);
+ transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(68,38,14,.18);border-color:var(--wood)}
+.cardhead{
+ height:98px;display:flex;align-items:center;justify-content:center;color:#fff;
+ position:relative;overflow:hidden;padding:10px;
+ background-image:radial-gradient(circle at 50% 52%,rgba(255,255,255,.16) 0%,rgba(0,0,0,.22) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.2)
+}
+.cardhead:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+ background-size:16px 16px
+}
+.cardhead:after{
+ content:"";position:absolute;width:82px;height:82px;border-radius:50%;
+ border:1.5px dashed rgba(255,255,255,.24);pointer-events:none
+}
+.cardhead svg{width:52px;height:52px;position:relative;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+.card-idx{
+ position:absolute;top:8px;left:10px;z-index:1;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ font-size:.72rem;font-weight:800;letter-spacing:.06em;
+ background:rgba(0,0,0,.28);color:#fff;padding:2px 7px;border-radius:6px
+}
+.card-meta-top{
+ position:absolute;top:8px;right:10px;z-index:1;
+ font-size:.72rem;font-weight:700;
+ background:rgba(255,255,255,.2);color:#fff;padding:2px 8px;border-radius:999px
+}
+.cardbody{padding:14px 16px 15px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:.05em 0 .35em;font-size:1.1rem;line-height:1.35;color:var(--ink)}
+.card p{margin:0 0 12px;color:var(--muted);font-size:.9rem;line-height:1.52}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{background:var(--kraft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;color:#5c3a1e}
+.empty-box{
+ background:var(--card);border:2px dashed var(--line);border-radius:16px;
+ padding:28px 20px;text-align:center;margin-top:16px;color:var(--muted)
+}
+.empty-box p{margin:0 0 12px;font-weight:700;font-size:1rem}
+.empty-box button{
+ background:linear-gradient(180deg,#c2410c 0%,#a63609 100%);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;
+ padding:8px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)
+}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 14px var(--shadow)}
+.playpanel{border:2.5px solid var(--accent);box-shadow:0 12px 28px rgba(194,65,12,.14)}
+.labhero{
+ border-radius:18px;color:#fff;padding:24px 26px;margin:10px 0 16px;
+ position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(35,23,14,.18)
+}
+.labhero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+ background-size:20px 20px
+}
+.labhero>*{position:relative;z-index:1}
+.labhero h1{color:#fff;margin:.3em 0 .25em}
+.labhero p{margin:.2em 0 .75em;font-weight:600;color:#fff7ed}
+.labhero .chip{background:#fff7ed;border-color:rgba(255,255,255,.6);color:var(--ink)}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px}
-.ctl label{display:flex;justify-content:space-between;font-weight:800;font-size:.95rem;margin-bottom:4px}
-.ctl label output{color:#9a4416;font-variant-numeric:tabular-nums}
-.ctl input[type=range]{width:100%;accent-color:var(--accent2);height:30px}
-.ctl select{width:100%;padding:9px;border:2px solid var(--line);border-radius:9px;font:inherit;background:#fff}
-.ctl button,.copybtn{background:var(--accent2);color:#fff;border:0;padding:11px 20px;border-radius:10px;font:inherit;font-weight:900;cursor:pointer}
+.ctl label{display:flex;justify-content:space-between;font-weight:800;font-size:.94rem;margin-bottom:4px}
+.ctl label output{color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:var(--accent);height:30px;cursor:pointer}
+.ctl select{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.ctl button,.copybtn{
+ background:linear-gradient(180deg,#c2410c 0%,#a63609 100%);color:#fff;border:1px solid rgba(255,255,255,.18);padding:10px 20px;border-radius:10px;
+ font:inherit;font-weight:800;cursor:pointer;transition:background .15s,transform .1s;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18)
+}
+.ctl button:hover,.copybtn:hover{background:var(--accent-dark)}
 .ctl button:active,.copybtn:active{transform:scale(.98)}
-canvas{width:100%;height:auto;background:#fffdf8;border:2px solid var(--line);border-radius:14px;margin-top:14px}
+canvas{width:100%;height:auto;background:#fffdf9;border:1.5px solid var(--line);border-radius:14px;margin-top:14px}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:14px}
-.metric{background:#fdeed3;border:2px solid #f3cf9a;border-radius:14px;padding:12px 15px}.metric b{display:block;font-size:1.65rem;line-height:1.15;color:#9a4416;font-variant-numeric:tabular-nums}
+.metric{background:#fdefd8;border:1.5px solid #ecc68c;border-radius:14px;padding:12px 15px}
+.metric b{display:block;font-size:1.6rem;line-height:1.15;color:var(--accent-dark);font-variant-numeric:tabular-nums}
 .metric span{font-size:.84rem;color:var(--muted);font-weight:700}
-.verdict{margin-top:12px;padding:13px 17px;border-radius:12px;font-weight:800;background:#e9f2e4;border-left:7px solid #3f7d5a}
-.verdict.warn{background:#fdf0d5;border-color:#b8860b}.verdict.bad{background:#fbe3dd;border-color:#b23a2a}
-.mis{background:#2b1d12;color:#f5ead9;border-radius:14px;padding:13px 18px;margin:12px 0}.mis b{color:#f0a868}
-pre.prompt{white-space:pre-wrap;background:#f6ecdd;border:1.5px dashed var(--wood);border-radius:10px;padding:14px;font:inherit;font-size:.93rem}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.two{grid-template-columns:1fr}.hero{padding:24px 18px}.bignum b{font-size:2.4rem}}
-details.fold{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0}
-details.fold summary{cursor:pointer;font-weight:900;padding:10px 0;color:#9a4416;font-size:1.02rem}
+.verdict{margin-top:12px;padding:13px 17px;border-radius:12px;font-weight:800;background:#e6f2e8;border-left:6px solid #2d6a49;color:#1b4332}
+.verdict.warn{background:#fdf0d5;border-color:#a16207;color:#5c3a04}
+.verdict.bad{background:#fbe3dd;border-color:#b91c1c;color:#7f1d1d}
+.mis{background:#23170e;color:#f5ead9;border-radius:14px;padding:14px 18px;margin:12px 0;border-left:5px solid var(--amber)}
+.mis b{color:#fbbf24}
+.takeaway{
+ background:#fff8eb;border:1.5px solid #e6c690;border-left:6px solid var(--accent);
+ border-radius:14px;padding:14px 18px;margin:16px 0;font-weight:800;color:var(--ink)
+}
+pre.prompt{white-space:pre-wrap;background:#f6ecdd;border:1.5px dashed var(--wood);border-radius:10px;padding:14px;font:inherit;font-size:.92rem;line-height:1.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+details.fold{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0;box-shadow:0 2px 8px var(--shadow)}
+details.fold summary{cursor:pointer;font-weight:900;padding:10px 0;color:var(--accent-dark);font-size:1.02rem}
 .smallcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
-.smallcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--amber);border-radius:14px;padding:14px 16px}
-.smallcard h3{margin:.1em 0 .4em}.smallcard ul,.smallcard ol{margin:.2em 0}
-ol.steps li{margin:.45em 0}
-ul{margin:.3em 0;padding-left:1.3em}footer{color:var(--muted);font-size:.88rem;border-top:2px solid var(--line);margin-top:40px;padding-top:16px}
-.hint{color:var(--muted);font-size:.94rem}
+.smallcard{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--amber);border-radius:14px;padding:14px 16px;box-shadow:0 3px 10px var(--shadow)}
+.smallcard h3{margin:.1em 0 .4em;font-size:1.05rem}.smallcard ul,.smallcard ol{margin:.2em 0}
+ol.steps li{margin:.5em 0}
+ul{margin:.3em 0;padding-left:1.3em}
+footer{color:var(--muted);font-size:.88rem;border-top:1.5px solid var(--line);margin-top:44px;padding-top:18px;line-height:1.6}
+.hint{color:var(--muted);font-size:.93rem}
+@media(max-width:640px){
+ header.top{padding:8px 12px}
+ header.top .wrap{gap:6px 10px}
+ header.top nav{gap:4px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+ header.top nav::-webkit-scrollbar{display:none}
+ header.top nav a{font-size:.78rem;padding:3px 7px;white-space:nowrap}
+ main{padding:14px 12px 48px}
+ .hero{padding:16px 14px 14px;border-radius:16px}
+ .hero h1{font-size:1.45rem;margin:.2em 0 .18em}
+ .hero .one{font-size:.92rem;margin:0 0 10px}
+ .bignums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .bignum{min-width:0;padding:8px 6px;border-radius:12px}
+ .bignum b{font-size:1.45rem}
+ .bignum span{font-size:.76rem}
+ .bignum small{display:none}
+ .wallentry{padding:12px 14px;gap:10px;margin:12px 0 8px}
+ .wallentry .big{font-size:1.6rem;padding:6px 10px}
+ .wallentry h2{font-size:1.15rem}
+ .wallentry p{font-size:.86rem}
+ .wallentry .go{margin-left:0;width:100%;text-align:center;padding:8px 16px}
+ .two{grid-template-columns:1fr}
+}
 """
 
 LABJS = r"""
@@ -1353,17 +1515,76 @@ ICONS={
  "outdoor":_svg('<circle cx="20" cy="44" r="10"/><circle cx="46" cy="44" r="10"/><path d="M20 44 30 26h10l6 18M30 26 42 44M24 20h9l-3 6"/>'),
  "music":_svg('<path d="M24 46V16l24-5v28"/><circle cx="18" cy="47" r="7"/><circle cx="42" cy="40" r="7"/>'),
 }
+SLUG_ICONS={
+ "four-bar-linkage":_svg('<path d="M12 48h40M16 48l6-18 22-10 4 28"/><circle cx="16" cy="48" r="3.5" fill="currentColor"/><circle cx="22" cy="30" r="3.5" fill="currentColor"/><circle cx="44" cy="20" r="3.5" fill="currentColor"/><circle cx="48" cy="48" r="3.5" fill="currentColor"/>'),
+ "cam-follower":_svg('<ellipse cx="28" cy="38" rx="14" ry="18" transform="rotate(-20 28 38)"/><circle cx="28" cy="42" r="3.5" fill="currentColor"/><path d="M40 10v16M36 16h8"/>'),
+ "pulley-system":_svg('<path d="M16 12h32M32 12v8"/><circle cx="32" cy="28" r="9"/><path d="M23 28v20M41 28v16M36 44h10v10H36z"/>'),
+ "spring-launcher":_svg('<path d="M12 46l8-8 6 6 6-10 6 6 8-12"/><path d="M44 20l10-6-4 10"/>'),
+ "truss-load":_svg('<path d="M10 48h44L32 16z"/><path d="M21 32h22M21 32l11 16 11-16"/>'),
+ "led-resistor":_svg('<path d="M24 38V24a8 8 0 0 1 16 0v14z"/><path d="M20 38h24M27 38v14M37 38v14M32 10v4M16 18l3 3M48 18l-3 3"/>'),
+ "series-parallel":_svg('<path d="M12 32h10M42 32h10M22 20h20v24H22z"/><circle cx="32" cy="20" r="4" fill="currentColor"/><circle cx="32" cy="44" r="4" fill="currentColor"/>'),
+ "pwm-dimming":_svg('<path d="M10 42h8V22h10v20h8V22h10v20h8"/>'),
+ "battery-runtime":_svg('<rect x="16" y="16" width="32" height="38" rx="4"/><path d="M26 16v-5h12v5M24 34h16M32 26v16"/>'),
+ "short-circuit-protection":_svg('<path d="M34 10 20 34h12l-2 20 14-24H32z"/>'),
+ "threshold-hysteresis":_svg('<path d="M14 44h16V20h20M14 20h6M44 44h6"/><path d="M22 20h14v24H22z" stroke-dasharray="4 3"/>'),
+ "pid-control":_svg('<path d="M10 48h44M10 24h44" stroke-dasharray="4 4"/><path d="M10 46c8-28 16-28 24-22s12 2 20 0"/>'),
+ "servo-angle":_svg('<rect x="16" y="28" width="32" height="22" rx="4"/><circle cx="32" cy="28" r="6"/><path d="M32 28 46 14"/>'),
+ "h-bridge-motor":_svg('<path d="M18 14v36M46 14v36M18 32h28"/><circle cx="32" cy="32" r="7" fill="var(--card)"/>'),
+ "open-vs-closed-loop":_svg('<path d="M14 26h32l-5-5M50 38H18l5 5"/>'),
+ "laser-kerf":_svg('<path d="M32 10v24M24 44l8-10 8 10"/><path d="M12 46h14v6H12zM38 46h14v6H38z"/>'),
+ "print-orientation":_svg('<path d="M16 48h32M20 40h24M24 32h16M28 24h8M32 12l-5 8h10z"/>'),
+ "material-selection":_svg('<path d="M12 26h40v8H12z"/><path d="M18 34v14M46 34v14M32 14v10"/>'),
+ "box-net-design":_svg('<path d="M24 12h16v40H24zM10 24h44v16H10z"/>'),
+ "bom-cost":_svg('<path d="M16 14h32v36H16zM22 24h20M22 33h14M22 42h18"/>'),
+ "accessible-switch":_svg('<rect x="14" y="20" width="36" height="24" rx="12"/><circle cx="40" cy="32" r="7" fill="currentColor"/>'),
+ "poka-yoke":_svg('<path d="M14 22h16v20H14zM36 22h14v8h-6v12h-8z"/>'),
+ "prototype-ab":_svg('<path d="M14 44 22 20l8 24M16 37h12M38 20v24M38 20h7a5 5 0 0 1 0 10h-7m0 0h8a5 5 0 0 1 0 14h-8"/>'),
+ "user-testing":_svg('<circle cx="28" cy="28" r="12"/><path d="M37 37l13 13"/>'),
+ "repairable-design":_svg('<path d="M42 14a10 10 0 0 0-12 12L16 40l8 8 14-14a10 10 0 0 0 12-12l-6 6-4-4z"/>'),
+ "desktop-car":_svg('<path d="M12 38h40l-5-12H20z"/><circle cx="22" cy="42" r="6"/><circle cx="44" cy="42" r="6"/>'),
+ "auto-watering":_svg('<path d="M32 14c-8 12-14 19-14 26a14 14 0 0 0 28 0c0-7-6-14-14-26z"/>'),
+ "bridge-budget":_svg('<path d="M10 42h44M16 42a16 16 0 0 1 32 0M24 42v-8M32 42v-14M40 42v-8"/>'),
+ "tiny-house-energy":_svg('<path d="M12 32 32 14l20 18M18 28v22h28V28"/><path d="M33 26l-5 10h6l-3 10 8-12h-6z"/>'),
+ "scrap-reuse":_svg('<path d="M22 18h20l-4-6M46 34l-10 16H24M14 36l8-14"/>'),
+ "project-showcase":_svg('<rect x="12" y="14" width="40" height="28" rx="3"/><path d="M32 42v10M22 52h20M22 28l7 7 13-13"/>'),
+ # 24 projects
+ "glow-backpack":_svg('<rect x="18" y="18" width="28" height="34" rx="8"/><path d="M25 18v-4a7 7 0 0 1 14 0v4M24 34h16"/><circle cx="32" cy="43" r="3" fill="currentColor"/><path d="M12 28l3 2M49 30l3-2"/>'),
+ "led-denim-jacket":_svg('<path d="M22 12h20l8 12-7 4v24H21V28l-7-4z"/><circle cx="28" cy="28" r="2" fill="currentColor"/><circle cx="36" cy="34" r="2" fill="currentColor"/><circle cx="29" cy="42" r="2" fill="currentColor"/><path d="M28 28l8 6-7 8"/>'),
+ "heartbeat-bracelet":_svg('<rect x="12" y="22" width="40" height="20" rx="10"/><path d="M18 32h7l3-7 5 14 3-7h10"/>'),
+ "color-umbrella":_svg('<path d="M12 32a20 20 0 0 1 40 0z"/><path d="M32 32v18a4 4 0 0 1-8 0"/><path d="M20 12v4M44 12v4M32 8v4"/>'),
+ "cardboard-spaceship-panel":_svg('<rect x="10" y="16" width="44" height="32" rx="4"/><circle cx="22" cy="28" r="5"/><path d="M22 28l3-3M35 24v8M43 24v8M18 40h28"/>'),
+ "cardboard-guitar":_svg('<path d="M26 12v18M23 12h6"/><circle cx="32" cy="40" r="12"/><circle cx="32" cy="40" r="4" fill="currentColor"/>'),
+ "sensor-paper-lantern":_svg('<path d="M32 8v6M22 14h20"/><ellipse cx="32" cy="32" rx="14" ry="16"/><path d="M24 50h16M32 24v16"/>'),
+ "cardboard-robot-costume":_svg('<rect x="16" y="18" width="32" height="28" rx="4"/><path d="M32 10v8M23 30h6M35 30h6M24 39h16"/><circle cx="32" cy="9" r="2" fill="currentColor"/>'),
+ "scare-candy-box":_svg('<rect x="14" y="30" width="36" height="20" rx="3"/><path d="M14 30l10-14 26 4"/><circle cx="34" cy="24" r="3" fill="currentColor"/><path d="M44 12l4-4M50 18h5"/>'),
+ "useless-machine":_svg('<rect x="14" y="30" width="36" height="20" rx="3"/><path d="M40 30v-8M24 30c0-10 10-14 14-8"/>'),
+ "rube-goldberg":_svg('<path d="M10 16l22 10M24 34l24 10M48 48v6"/><circle cx="16" cy="14" r="4" fill="currentColor"/><path d="M36 44l4-8M44 48l4-8"/>'),
+ "pinball-scorer":_svg('<path d="M16 52V28a16 16 0 0 1 32 0v24"/><circle cx="32" cy="26" r="4" fill="currentColor"/><path d="M20 46l9 4M44 46l-9 4"/>'),
+ "talking-plant":_svg('<path d="M24 38h16l-3 14H27zM32 38V24"/><path d="M32 28c-6 0-10-4-10-9 5 0 9 3 10 9zM32 26c6 0 10-4 10-9-5 0-9 3-10 9z"/><path d="M44 14h10v8h-6l-4 3z"/>'),
+ "pet-feeder":_svg('<path d="M18 12h28l-6 18H24zM20 48a12 8 0 0 0 24 0z"/><circle cx="30" cy="38" r="2" fill="currentColor"/><circle cx="35" cy="41" r="2" fill="currentColor"/>'),
+ "key-finder":_svg('<circle cx="22" cy="32" r="8"/><path d="M30 32h18M42 32v7M48 32v5M18 16a18 18 0 0 1 20 0"/>'),
+ "fridge-alarm":_svg('<rect x="18" y="12" width="24" height="40" rx="3"/><path d="M18 28h24M46 20l6-3M46 28h6M46 36l6 3"/>'),
+ "solar-car":_svg('<path d="M12 40h40l-4-10H20z"/><circle cx="22" cy="44" r="5"/><circle cx="44" cy="44" r="5"/><circle cx="48" cy="16" r="5"/><path d="M22 24l12-6 8 6"/>'),
+ "wind-lantern":_svg('<path d="M32 26v24M32 26l-10-8M32 26l12-4M32 26l-2 13"/><circle cx="32" cy="26" r="3" fill="currentColor"/><rect x="24" y="44" width="16" height="8"/>'),
+ "paper-plane-launcher":_svg('<path d="M10 44h36M14 34l38-16-14 22-8-6z"/>'),
+ "bike-signal-vest":_svg('<path d="M20 12h24l6 12v28H14V24z"/><path d="M25 32h14M34 27l5 5-5 5"/>'),
+ "fruit-piano":_svg('<path d="M16 42c6 6 18 4 24-4 4-5 6-12 4-18"/><path d="M20 14h28v14H20zM29 14v14M38 14v14"/>'),
+ "light-harp":_svg('<path d="M14 48h36M18 48V18l28-6v36"/><path d="M26 16v32M34 14v34M41 13v35"/>'),
+ "drum-pad":_svg('<ellipse cx="32" cy="38" rx="18" ry="8"/><path d="M14 38v10c0 4 8 8 18 8s18-4 18-8V38M16 14l14 14M48 14L34 28"/>'),
+ "voice-lamp":_svg('<path d="M22 48h20M32 48V34M20 28l6-12h12l6 12z"/><path d="M48 16a10 10 0 0 1 0 14"/>'),
+}
+def get_icon(slug,cat): return SLUG_ICONS.get(slug,ICONS[cat])
 
 # ---------- 天馬行空專題牆（原創，台灣教室版；分類靈感來自 MAKE: Magazine） ----------
 # 靈感連結經 browser.search 查證：wearables / paper-crafts / fun-games / home / music 分類頁存在；
 # 戶外移動查無確切分類頁，依規則連 MAKE: 首頁並註明靈感來源。
 PCATS=[
- ("wear","穿戴服裝","#ea580c","https://makezine.com/projects?_sft_category=wearables"),
- ("paper","道具紙藝","#d97706","https://makezine.com/projects?_sft_category=paper-crafts"),
- ("game","好玩遊戲","#dc2626","https://makezine.com/projects?_sft_category=fun-games"),
+ ("wear","穿戴服裝","#c2410c","https://makezine.com/projects?_sft_category=wearables"),
+ ("paper","道具紙藝","#a16207","https://makezine.com/projects?_sft_category=paper-crafts"),
+ ("game","好玩遊戲","#b91c1c","https://makezine.com/projects?_sft_category=fun-games"),
  ("home","家裡小幫手","#0f766e","https://makezine.com/projects?_sft_category=home"),
  ("outdoor","戶外移動","#0369a1","https://makezine.com/"),
- ("music","音樂互動","#7c3aed","https://makezine.com/category/craft/?post_type=projects&category_name=music"),
+ ("music","音樂互動","#6d28d9","https://makezine.com/category/craft/?post_type=projects&category_name=music"),
 ]
 PCATNAME={c[0]:c[1] for c in PCATS}; PCATCOLOR={c[0]:c[2] for c in PCATS}; PCATLINK={c[0]:c[3] for c in PCATS}
 PROJECTS=[]
@@ -1572,24 +1793,38 @@ def prompt_text(L):
 
 def short_title(t): return t.split("：")[0]
 
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E"
+SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+
+def head_tags(title, desc, css_href):
+    return (f'<!DOCTYPE html>\n<html lang="zh-Hant"><head><meta charset="utf-8">\n'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            f'<title>{esc(title)}</title>\n'
+            f'<meta name="description" content="{esc(desc)}">\n'
+            f'<meta property="og:title" content="{esc(title)}">\n'
+            f'<meta property="og:description" content="{esc(desc)}">\n'
+            f'<meta property="og:type" content="website">\n'
+            f'<link rel="icon" type="image/svg+xml" href="{FAVICON}">\n'
+            f'<link rel="stylesheet" href="{css_href}"></head><body>\n'
+            f'<a class="skip-link" href="#main">跳到主要內容</a>\n')
+
+def header_html(home_href, sisters):
+    return (f'<header class="top"><div class="wrap">'
+            f'<a class="brand" href="{home_href}"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>\n'
+            f'<nav aria-label="CAVEDU 系列網站">{sisters}</nav></div></header>\n')
+
 def lab_page(L):
     color=CATCOLOR[L["cat"]]; cat=CATNAME[L["cat"]]
     ctrls="\n".join(control_html(c) for c in L["controls"])
     sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
-    return f"""<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(L['title'])}｜CAVEDU Maker Playground</title>
-<link rel="stylesheet" href="../assets/lab.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
-<nav>{sisters}</nav></div></header>
-<main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
-<div class="labhero" style="background:{color}">
-<span class="tag" style="background:rgba(0,0,0,.28)">{esc(cat)}</span>
+    return (head_tags(f"{L['title']}｜CAVEDU Maker Playground", L["goal"], "../assets/lab.css") +
+            header_html("../index.html", sisters) + f"""<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,{color} 0%,#23170e 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">{esc(cat)}</span>
 <h1>{esc(short_title(L['title']))}</h1>
 <p>{esc(L['goal'])}</p>
-<div class="chips"><span class="chip">建議 {esc(L['time'])}</span></div></div>
+<div class="chips"><span class="chip">建議時間：{esc(L['time'])}</span></div></div>
 <div class="mis"><b>先打破誤解：</b>{esc(L['mis'])}</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">{esc(L['hint'])}</p>
@@ -1597,7 +1832,7 @@ def lab_page(L):
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<p><strong>{esc(L['close'])}</strong></p>
+<div class="takeaway">核心重點：{esc(L['close'])}</div>
 <details class="fold"><summary>教師提問</summary><p>{esc(L['q'])}</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">{esc(prompt_text(L))}</pre>
@@ -1606,28 +1841,24 @@ def lab_page(L):
 <section class="smallcard"><h3>真的要做：材料</h3><p>{esc(L['mat'])}</p></section>
 <section class="smallcard"><h3>安全提醒</h3><p>{esc(L['safe'])}</p></section>
 </div>
-<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
 <script src="../assets/lab.js"></script>
 <script>{L['js']}</script>
 </body></html>
-"""
+""")
 
 def index_page():
-    data=[{"slug":L["slug"],"title":short_title(L["title"]),"full":L["title"],"cat":L["cat"],
-           "catName":CATNAME[L["cat"]],"color":CATCOLOR[L["cat"]],"goal":L["goal"],
-           "icon":ICONS[L["cat"]]} for L in LABS]
+    data=[{"idx":f"LAB {i+1:02d}","slug":L["slug"],"title":short_title(L["title"]),"full":L["title"],"cat":L["cat"],
+           "catName":CATNAME[L["cat"]],"color":CATCOLOR[L["cat"]],"goal":L["goal"],"time":L["time"],
+           "icon":get_icon(L["slug"],L["cat"])} for i,L in enumerate(LABS)]
     cats=[{"id":c[0],"name":c[1],"color":c[2]} for c in CATS]
     sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
-    return f"""<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CAVEDU Maker Playground｜設計、製造、產品、永續</title>
-<link rel="stylesheet" href="assets/lab.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">CAVEDU Maker Playground</a>
-<nav>{sisters}</nav></div></header>
-<main>
+    return (head_tags("CAVEDU Maker Playground｜設計、製造、產品、永續",
+                      "36 個互動式 Maker 模擬實驗室與 24 個台灣教室版動手做專題，涵蓋機構、電路、感測控制、設計製造與永續。",
+                      "assets/lab.css") +
+            header_html("index.html", sisters) + f"""<main id="main">
 <section class="hero">
 <div class="kicker">CAVEDU MAKER PLAYGROUND</div>
 <h1>東西怎麼設計、做得出來、用得久、修得好？</h1>
@@ -1641,12 +1872,21 @@ def index_page():
 <div class="big">{len(PROJECTS)}</div>
 <div><h2>天馬行空專題牆</h2><p>發光書包、無用機器、水果鋼琴……挑一個真的做，材料台灣都買得到。</p></div>
 <span class="go">去逛專題牆 →</span></a>
+<div class="section-head">
 <h2>互動 labs</h2>
-<div class="stats"><div class="stat"><b id="stat-showing">–</b><span>目前顯示 labs</span></div></div>
+</div>
+<div class="toolbar">
 <div class="filters" id="filters" role="group" aria-label="分類篩選"></div>
-<input id="search" type="search" placeholder="搜尋 lab（例如：齒輪、電池、公差）" aria-label="搜尋 lab">
+<div class="search-row">
+<div class="search-wrap">{SEARCH_SVG}<input id="search" type="search" placeholder="搜尋 lab（例如：齒輪、電池、公差）" aria-label="搜尋 lab"></div>
+<div class="count-pill">顯示 <b id="stat-showing">–</b> / <span id="stat-total-inline">{len(LABS)}</span></div>
+</div>
+</div>
 <div class="grid" id="grid"></div>
-<p class="hint" id="empty" hidden>找不到符合的 lab，換個關鍵字或分類試試。</p>
+<div class="empty-box" id="empty" hidden>
+<p>找不到符合條件的 lab，試試調整分類或關鍵字。</p>
+<button type="button" id="reset-filters">重設篩選條件</button>
+</div>
 <footer>CAVEDU 四站：STEAM 看自然現象、Physical AI 看機器人系統、AI 素養看 AI 判斷、Maker 看設計製造。純 HTML/CSS/JS，離線可跑，無需帳號。</footer>
 </main>
 """ + (r'''<script>
@@ -1656,46 +1896,49 @@ var currentCat="all",keyword="";
 document.getElementById("stat-total").textContent=LABS.length;
 document.getElementById("stat-cats").textContent=CATS.length;
 var filtersEl=document.getElementById("filters");
-function makeBtn(id,name){var b=document.createElement("button");b.textContent=name;b.dataset.cat=id;
+function makeBtn(id,name){var b=document.createElement("button");b.type="button";b.textContent=name;b.dataset.cat=id;
+ b.setAttribute("aria-pressed",id===currentCat?"true":"false");
  if(id===currentCat)b.className="on";
  b.addEventListener("click",function(){currentCat=id;render()});filtersEl.appendChild(b)}
 makeBtn("all","全部");
 CATS.forEach(function(c){makeBtn(c.id,c.name+"（"+LABS.filter(function(l){return l.cat===c.id}).length+"）")});
-document.getElementById("search").addEventListener("input",function(e){keyword=e.target.value.trim();render()});
+var searchEl=document.getElementById("search");
+searchEl.addEventListener("input",function(e){keyword=e.target.value.trim();render()});
+document.getElementById("reset-filters").addEventListener("click",function(){currentCat="all";keyword="";searchEl.value="";render()});
 function filterLabs(){return LABS.filter(function(l){
  var okCat=currentCat==="all"||l.cat===currentCat;
- var okKw=!keyword||(l.title+l.full+l.goal+l.catName).indexOf(keyword)>=0;
+ var okKw=!keyword||(l.title+l.full+l.goal+l.catName).toLowerCase().indexOf(keyword.toLowerCase())>=0;
  return okCat&&okKw})}
 function render(){
- filtersEl.querySelectorAll("button").forEach(function(b){b.className=b.dataset.cat===currentCat?"on":""});
+ filtersEl.querySelectorAll("button").forEach(function(b){
+  var active=b.dataset.cat===currentCat;
+  b.className=active?"on":"";
+  b.setAttribute("aria-pressed",active?"true":"false");
+ });
  var list=filterLabs();
  document.getElementById("stat-showing").textContent=list.length;
  document.getElementById("empty").hidden=list.length>0;
  document.getElementById("grid").innerHTML=list.map(function(l){
-  return '<a class="card" href="labs/'+l.slug+'.html"><div class="cardhead" style="background:'+l.color+'">'+l.icon+'</div>'+
+  return '<a class="card" href="labs/'+l.slug+'.html"><div class="cardhead" style="background:'+l.color+'"><span class="card-idx">'+l.idx+'</span><span class="card-meta-top">'+l.time+'</span>'+l.icon+'</div>'+
   '<div class="cardbody"><h3>'+l.title+'</h3><p>'+l.goal+'</p>'+
   '<div class="chips"><span class="chip">'+l.catName+'</span></div></div></a>'}).join("");
 }
 render();
 </script>'''.replace("__DATA__",json.dumps(data,ensure_ascii=False)).replace("__CATS__",json.dumps(cats,ensure_ascii=False))) + """
 </body></html>
-"""
+""")
 
 def projects_page():
-    data=[{"slug":P["slug"],"title":P["title"],"cat":P["cat"],"catName":PCATNAME[P["cat"]],
+    data=[{"idx":f"PROJ {i+1:02d}","slug":P["slug"],"title":P["title"],"cat":P["cat"],"catName":PCATNAME[P["cat"]],
            "color":PCATCOLOR[P["cat"]],"sell":P["sell"],"diff":P["diff"],
-           "budget":P["budget"],"time":P["time"],"icon":ICONS[P["cat"]]} for P in PROJECTS]
+           "budget":P["budget"],"time":P["time"],"icon":get_icon(P["slug"],P["cat"])} for i,P in enumerate(PROJECTS)]
     cats=[{"id":c[0],"name":c[1],"color":c[2]} for c in PCATS]
     sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
-    return f"""<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>天馬行空專題牆｜CAVEDU Maker Playground</title>
-<link rel="stylesheet" href="assets/lab.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">CAVEDU Maker Playground</a>
-<nav>{sisters}</nav></div></header>
-<main>
-<p><a href="index.html">← 回首頁（{len(LABS)} labs）</a></p>
+    return (head_tags("天馬行空專題牆｜CAVEDU Maker Playground",
+                      "24 個原創台灣教室版 Maker 專題，材料在五金行、文具店、蝦皮與光華商場都買得到。",
+                      "assets/lab.css") +
+            header_html("index.html", sisters) + f"""<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="index.html">← 回首頁（{len(LABS)} labs）</a></nav>
 <section class="hero">
 <div class="kicker">天馬行空專題牆</div>
 <h1>挑一個，真的做起來！</h1>
@@ -1703,10 +1946,21 @@ def projects_page():
 <div class="bignums"><div class="bignum"><b id="p-total">–</b><span>個專題</span><small>六大分類，每類 4 個</small></div>
 <div class="bignum"><b id="p-showing">–</b><span>目前顯示</span><small>用分類或搜尋挑</small></div></div>
 </section>
+<div class="section-head">
+<h2>精選專題</h2>
+</div>
+<div class="toolbar">
 <div class="filters" id="pfilters" role="group" aria-label="專題分類篩選"></div>
-<input id="psearch" type="search" placeholder="搜尋專題（例如：燈、紙箱、音樂）" aria-label="搜尋專題">
+<div class="search-row">
+<div class="search-wrap">{SEARCH_SVG}<input id="psearch" type="search" placeholder="搜尋專題（例如：燈、紙箱、音樂）" aria-label="搜尋專題"></div>
+<div class="count-pill">顯示 <b id="p-showing-pill">–</b> / <span>{len(PROJECTS)}</span></div>
+</div>
+</div>
 <div class="grid" id="pgrid"></div>
-<p class="hint" id="pempty" hidden>找不到符合的專題，換個關鍵字或分類試試。</p>
+<div class="empty-box" id="pempty" hidden>
+<p>找不到符合條件的專題，試試調整分類或關鍵字。</p>
+<button type="button" id="preset-filters">重設篩選條件</button>
+</div>
 <footer>分類靈感來源：MAKE: Magazine（makezine.com）的作品導向分類；專題內容為 CAVEDU 原創台灣教室版，未搬用 MAKE: 圖文。</footer>
 </main>
 """ + (r'''<script>
@@ -1715,54 +1969,57 @@ var PCATS=__CATS__;
 var currentCat="all",keyword="";
 document.getElementById("p-total").textContent=PROJECTS.length;
 var filtersEl=document.getElementById("pfilters");
-function makeBtn(id,name){var b=document.createElement("button");b.textContent=name;b.dataset.cat=id;
+function makeBtn(id,name){var b=document.createElement("button");b.type="button";b.textContent=name;b.dataset.cat=id;
+ b.setAttribute("aria-pressed",id===currentCat?"true":"false");
  if(id===currentCat)b.className="on";
  b.addEventListener("click",function(){currentCat=id;render()});filtersEl.appendChild(b)}
 makeBtn("all","全部");
 PCATS.forEach(function(c){makeBtn(c.id,c.name+"（"+PROJECTS.filter(function(p){return p.cat===c.id}).length+"）")});
-document.getElementById("psearch").addEventListener("input",function(e){keyword=e.target.value.trim();render()});
+var psearchEl=document.getElementById("psearch");
+psearchEl.addEventListener("input",function(e){keyword=e.target.value.trim();render()});
+document.getElementById("preset-filters").addEventListener("click",function(){currentCat="all";keyword="";psearchEl.value="";render()});
 function filterProjects(){return PROJECTS.filter(function(p){
  var okCat=currentCat==="all"||p.cat===currentCat;
- var okKw=!keyword||(p.title+p.sell+p.catName).indexOf(keyword)>=0;
+ var okKw=!keyword||(p.title+p.sell+p.catName).toLowerCase().indexOf(keyword.toLowerCase())>=0;
  return okCat&&okKw})}
 function render(){
- filtersEl.querySelectorAll("button").forEach(function(b){b.className=b.dataset.cat===currentCat?"on":""});
+ filtersEl.querySelectorAll("button").forEach(function(b){
+  var active=b.dataset.cat===currentCat;
+  b.className=active?"on":"";
+  b.setAttribute("aria-pressed",active?"true":"false");
+ });
  var list=filterProjects();
  document.getElementById("p-showing").textContent=list.length;
+ document.getElementById("p-showing-pill").textContent=list.length;
  document.getElementById("pempty").hidden=list.length>0;
  document.getElementById("pgrid").innerHTML=list.map(function(p){
-  return '<a class="card" href="projects/'+p.slug+'.html"><div class="cardhead" style="background:'+p.color+'">'+p.icon+'</div>'+
+  return '<a class="card" href="projects/'+p.slug+'.html"><div class="cardhead" style="background:'+p.color+'"><span class="card-idx">'+p.idx+'</span><span class="card-meta-top">'+p.diff+'</span>'+p.icon+'</div>'+
   '<div class="cardbody"><h3>'+p.title+'</h3><p>'+p.sell+'</p>'+
-  '<div class="chips"><span class="chip">'+p.catName+'</span><span class="chip">'+p.diff+'</span>'+
+  '<div class="chips"><span class="chip">'+p.catName+'</span>'+
   '<span class="chip">'+p.budget+'</span><span class="chip">'+p.time+'</span></div></div></a>'}).join("");
 }
 render();
 </script>'''.replace("__DATA__",json.dumps(data,ensure_ascii=False)).replace("__CATS__",json.dumps(cats,ensure_ascii=False))) + """
 </body></html>
-"""
+""")
 
 def project_page(P):
     color=PCATCOLOR[P["cat"]]; cat=PCATNAME[P["cat"]]
     sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
     labmap={L["slug"]:L for L in LABS}
     lablinks="".join(
-        f'<a class="card" href="../labs/{s}.html"><div class="cardhead" style="background:{CATCOLOR[labmap[s]["cat"]]}">{ICONS[labmap[s]["cat"]]}</div>'
-        f'<div class="cardbody"><h3>{esc(short_title(labmap[s]["title"]))}</h3><p>{esc(labmap[s]["goal"])}</p></div></a>'
+        f'<a class="card" href="../labs/{s}.html"><div class="cardhead" style="background:{CATCOLOR[labmap[s]["cat"]]}"><span class="card-meta-top">{esc(labmap[s]["time"])}</span>{get_icon(s,labmap[s]["cat"])}</div>'
+        f'<div class="cardbody"><h3>{esc(short_title(labmap[s]["title"]))}</h3><p>{esc(labmap[s]["goal"])}</p>'
+        f'<div class="chips"><span class="chip">{esc(CATNAME[labmap[s]["cat"]])}</span></div></div></a>'
         for s in P["labs"])
     mat="".join(f"<li>{esc(m)}</li>" for m in P["mat"])
     steps="".join(f"<li>{esc(s)}</li>" for s in P["steps"])
     variants="".join(f"<li>{esc(v)}</li>" for v in P["variants"])
-    return f"""<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(P['title'])}｜天馬行空專題牆</title>
-<link rel="stylesheet" href="../assets/lab.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
-<nav>{sisters}</nav></div></header>
-<main>
-<p><a href="../projects.html">← 回專題牆</a>　<a href="../index.html">回首頁（{len(LABS)} labs）</a></p>
-<div class="labhero" style="background:{color}">
-<span class="tag" style="background:rgba(0,0,0,.28)">{esc(cat)}</span>
+    return (head_tags(f"{P['title']}｜天馬行空專題牆", P["sell"], "../assets/lab.css") +
+            header_html("../index.html", sisters) + f"""<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（{len(LABS)} labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,{color} 0%,#23170e 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">{esc(cat)}</span>
 <h1>{esc(P['title'])}</h1><p>{esc(P['sell'])}</p>
 <div class="chips"><span class="chip">難度 {esc(P['diff'])}</span><span class="chip">預算 {esc(P['budget'])}</span><span class="chip">時間 {esc(P['time'])}</span></div></div>
 <section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>{esc(P['why'])}</p></section>
@@ -1776,11 +2033,11 @@ def project_page(P):
 <section class="panel"><h2 style="margin-top:0">做法大綱</h2><ol class="steps">{steps}</ol></section>
 <section class="panel"><h2 style="margin-top:0">變體想法</h2><ul>{variants}</ul></section>
 <p class="hint">靈感來源：MAKE: Magazine 的「{esc(cat)}」類作品分類 — <a href="{PCATLINK[P['cat']]}" rel="noopener">{PCATLINK[P['cat']]}</a>。本專題為 CAVEDU 原創台灣教室版，未搬用 MAKE: 圖文。</p>
-<p><a href="../projects.html">← 回專題牆看其他專題</a></p>
+<p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
 <footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
 </main>
 </body></html>
-"""
+""")
 
 def readme():
     lines=["# CAVEDU Maker Playground","",

@@ -2,16 +2,22 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>彈簧儲能發射：射程與安全距離｜CAVEDU Maker Playground</title>
+<meta name="description" content="用彈簧位能與拋體公式預測射程，並劃出安全距離。">
+<meta property="og:title" content="彈簧儲能發射：射程與安全距離｜CAVEDU Maker Playground">
+<meta property="og:description" content="用彈簧位能與拋體公式預測射程，並劃出安全距離。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
-<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
-<main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
-<div class="labhero" style="background:#c75b26">
-<span class="tag" style="background:rgba(0,0,0,.28)">機構與運動</span>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
+<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#b94a1c 0%,#23170e 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">機構與運動</span>
 <h1>彈簧儲能發射</h1>
 <p>用彈簧位能與拋體公式預測射程，並劃出安全距離。</p>
-<div class="chips"><span class="chip">建議 25 分鐘</span></div></div>
+<div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
 <div class="mis"><b>先打破誤解：</b>彈簧拉越滿越好，反正越遠越厲害。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">調彈簧常數、壓縮量、球重與角度，看初速、射程與建議安全距離。</p>
@@ -22,7 +28,7 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<p><strong>先算射程再拉彈簧，安全距離是設計的一部分。</strong></p>
+<div class="takeaway">核心重點：先算射程再拉彈簧，安全距離是設計的一部分。</div>
 <details class="fold"><summary>教師提問</summary><p>壓縮量加倍，射程變幾倍？為什麼不是兩倍？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「彈簧儲能發射：射程與安全距離」這個 lab。頁面上有這些控制項：「彈簧常數 k」滑桿（50–1000 N/m）、「壓縮量」滑桿（2–20 cm）、「球質量」滑桿（20–500 g）、「發射角度」滑桿（15–75°），調整後畫面與量化結果會即時更新。學習目標是：用彈簧位能與拋體公式預測射程，並劃出安全距離。要打破的誤解是：彈簧拉越滿越好，反正越遠越厲害。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
@@ -31,7 +37,7 @@
 <section class="smallcard"><h3>真的要做：材料</h3><p>彈簧或橡皮筋、紙杯發射器、軟球（泡棉）、捲尺</p></section>
 <section class="smallcard"><h3>安全提醒</h3><p>只射軟球、朝空曠處；安全距離內不站人；不對人發射。</p></section>
 </div>
-<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
 <script src="../assets/lab.js"></script>

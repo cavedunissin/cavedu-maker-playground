@@ -2,16 +2,22 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>凸輪與從動件：旋轉變升降｜CAVEDU Maker Playground</title>
+<meta name="description" content="看懂凸輪輪廓如何決定從動件的升程曲線與速度。">
+<meta property="og:title" content="凸輪與從動件：旋轉變升降｜CAVEDU Maker Playground">
+<meta property="og:description" content="看懂凸輪輪廓如何決定從動件的升程曲線與速度。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
-<nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
-<main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
-<div class="labhero" style="background:#c75b26">
-<span class="tag" style="background:rgba(0,0,0,.28)">機構與運動</span>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
+<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#b94a1c 0%,#23170e 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">機構與運動</span>
 <h1>凸輪與從動件</h1>
 <p>看懂凸輪輪廓如何決定從動件的升程曲線與速度。</p>
-<div class="chips"><span class="chip">建議 25 分鐘</span></div></div>
+<div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
 <div class="mis"><b>先打破誤解：</b>旋轉只能變旋轉，要升降就得用馬達正反轉。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">選凸輪型式、調升程與轉速，看輪廓（左）與升程曲線（右）一起變。</p>
@@ -22,7 +28,7 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<p><strong>凸輪把「時間順序」刻進形狀裡，轉一圈就是一套動作程式。</strong></p>
+<div class="takeaway">核心重點：凸輪把「時間順序」刻進形狀裡，轉一圈就是一套動作程式。</div>
 <details class="fold"><summary>教師提問</summary><p>哪種凸輪會讓從動件「慢慢升、突然掉」？用在哪裡？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「凸輪與從動件：旋轉變升降」這個 lab。頁面上有這些控制項：「凸輪型式」選單（偏心圓（平滑升降）／蝸牛凸輪（慢升快降）／三葉凸輪（一圈升降三次））、「最大升程」滑桿（5–40 mm）、「基圓半徑」滑桿（30–70 mm）、「轉速」滑桿（10–240 rpm），調整後畫面與量化結果會即時更新。學習目標是：看懂凸輪輪廓如何決定從動件的升程曲線與速度。要打破的誤解是：旋轉只能變旋轉，要升降就得用馬達正反轉。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
@@ -31,7 +37,7 @@
 <section class="smallcard"><h3>真的要做：材料</h3><p>厚紙板或木片、竹籤軸、吸管從動件、剪刀</p></section>
 <section class="smallcard"><h3>安全提醒</h3><p>剪厚紙板用力方向朝外；軸端磨平防刺。</p></section>
 </div>
-<p><a href="../index.html">← 回首頁看其他 labs</a></p>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
 <script src="../assets/lab.js"></script>

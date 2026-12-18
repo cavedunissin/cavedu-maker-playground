@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""CAVEDU Maker Playground 產生器：資料驅動，產出 index / labs/*.html / assets / README。
+"""CAVEDU Maker Playground 產生器：資料驅動，產出 index / labs/*.html / projects.html / projects/*.html / assets / README。
 重跑：python3 generate.py（產出一致，無外部相依）"""
 import json, os, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -24,45 +24,70 @@ LABS=[]
 def lab(**kw): LABS.append(kw)
 
 CSS = r"""
-:root{--bg:#faf6ef;--ink:#2b2622;--muted:#6f6259;--accent:#c75b26;--wood:#8a5a33;--card:#fffdf8;--line:#e3d5c3}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-a{color:var(--accent)}header.top{background:#2b2622;color:#f5ead9;padding:14px 20px}
-header.top .wrap{max-width:1080px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+:root{--bg:#f7ead2;--ink:#2b1d12;--muted:#6f6259;--accent:#c75b26;--accent2:#ea580c;--amber:#f59e0b;--wood:#8a5a33;--card:#fffdf8;--line:#e3cfae;--kraft:#efe0c3}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(138,90,51,.05) 28px);color:var(--ink);line-height:1.6}
+a{color:#9a4416}header.top{background:#2b1d12;color:#f5ead9;padding:12px 20px;border-bottom:5px solid var(--accent2)}
+header.top .wrap{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
 header.top a{color:#f0c9a6;text-decoration:none;font-size:.92rem}header.top a:hover{text-decoration:underline}
-.brand{font-weight:800;letter-spacing:.04em;color:#fff!important;font-size:1.05rem}
-main{max-width:1080px;margin:auto;padding:26px 18px 60px}
-h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.25;margin:.2em 0 .3em}
-h2{font-size:1.25rem;border-left:6px solid var(--accent);padding-left:10px;margin:1.6em 0 .6em}
-.lede{color:var(--muted);max-width:46em}.tag{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:.82rem;font-weight:700}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.stat{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:10px 18px;min-width:130px}
-.stat b{font-size:1.6rem;display:block;line-height:1.1}.stat span{color:var(--muted);font-size:.85rem}
+.brand{font-weight:900;letter-spacing:.04em;color:#fff!important;font-size:1.08rem}
+main{max-width:1120px;margin:auto;padding:22px 16px 60px}
+h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.2;margin:.15em 0 .25em}
+h2{font-size:1.3rem;border-left:7px solid var(--accent2);padding-left:10px;margin:1.4em 0 .55em}
+.lede{color:var(--muted);max-width:46em}.tag{display:inline-block;padding:2px 11px;border-radius:999px;color:#fff;font-size:.82rem;font-weight:800}
+.hero{background:linear-gradient(135deg,#ea580c 0%,#c75b26 55%,#9a4416 100%);color:#fff;border-radius:22px;padding:30px 28px 24px;box-shadow:0 14px 30px rgba(154,68,22,.35);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border:26px solid rgba(255,255,255,.16);border-radius:50%}
+.hero h1{color:#fff;max-width:14em}.hero .one{font-size:1.12rem;font-weight:700;margin:.2em 0 18px}
+.hero .kicker{font-weight:900;letter-spacing:.18em;font-size:.82rem;color:#ffe3c2}
+.bignums{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.bignum{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);border-radius:16px;padding:12px 22px;min-width:150px}
+.bignum b{font-size:3rem;line-height:1;display:block}.bignum span{font-weight:800}
+.bignum small{display:block;opacity:.9}
+.wallentry{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#2b1d12;color:#fff;text-decoration:none;border-radius:20px;padding:24px 26px;margin:20px 0 6px;border:4px solid var(--amber)}
+.wallentry:hover{transform:translateY(-2px)}.wallentry .big{font-size:2.6rem;font-weight:900;color:var(--amber);line-height:1}
+.wallentry h2{border:0;padding:0;margin:0;color:#fff;font-size:1.7rem}.wallentry p{margin:.25em 0 0;color:#f0c9a6}
+.wallentry .go{margin-left:auto;background:var(--accent2);color:#fff;font-weight:900;padding:12px 22px;border-radius:999px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.stat{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent2);border-radius:12px;padding:8px 18px;min-width:120px}
+.stat b{font-size:1.7rem;display:block;line-height:1.1;color:#9a4416}.stat span{color:var(--muted);font-size:.85rem}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
-.filters button{border:1.5px solid var(--wood);background:transparent;color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.92rem}
-.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-#search{width:100%;max-width:420px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);display:block;transition:transform .12s,box-shadow .12s}
-.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(90,55,20,.15)}
-.card h3{margin:.45em 0 .3em;font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.9rem}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.filters button{border:2px solid var(--wood);background:var(--card);color:var(--ink);padding:7px 15px;border-radius:999px;cursor:pointer;font:inherit;font-size:.93rem;font-weight:700}
+.filters button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+#search,#psearch{width:100%;max-width:440px;padding:11px 15px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);display:block;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(90,55,20,.22)}
+.cardhead{height:92px;display:flex;align-items:center;justify-content:center;color:#fff}
+.cardhead svg{width:56px;height:56px}
+.cardbody{padding:14px 16px 16px}.card h3{margin:.1em 0 .3em;font-size:1.14rem;line-height:1.35}
+.card p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--kraft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;color:#6b4423}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.playpanel{border:3px solid var(--accent2);box-shadow:0 10px 24px rgba(199,91,38,.18)}
+.labhero{border-radius:18px;color:#fff;padding:22px 24px;margin:10px 0 16px}
+.labhero h1{color:#fff;margin:.25em 0}.labhero p{margin:.2em 0;font-weight:700}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px}
-.ctl label{display:flex;justify-content:space-between;font-weight:700;font-size:.93rem;margin-bottom:4px}
-.ctl label output{color:var(--accent);font-variant-numeric:tabular-nums}
-.ctl input[type=range]{width:100%;accent-color:var(--accent);height:28px}
-.ctl select{width:100%;padding:9px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff}
-.ctl button,.copybtn{background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}
+.ctl label{display:flex;justify-content:space-between;font-weight:800;font-size:.95rem;margin-bottom:4px}
+.ctl label output{color:#9a4416;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:var(--accent2);height:30px}
+.ctl select{width:100%;padding:9px;border:2px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.ctl button,.copybtn{background:var(--accent2);color:#fff;border:0;padding:11px 20px;border-radius:10px;font:inherit;font-weight:900;cursor:pointer}
 .ctl button:active,.copybtn:active{transform:scale(.98)}
-canvas{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:14px}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
-.metric{background:#f6ecdd;border-radius:10px;padding:10px 14px}.metric b{display:block;font-size:1.28rem;color:#9a4416;font-variant-numeric:tabular-nums}
-.metric span{font-size:.83rem;color:var(--muted)}
-.verdict{margin-top:12px;padding:12px 16px;border-radius:10px;font-weight:700;background:#e9f2e4;border-left:6px solid #3f7d5a}
+canvas{width:100%;height:auto;background:#fffdf8;border:2px solid var(--line);border-radius:14px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:14px}
+.metric{background:#fdeed3;border:2px solid #f3cf9a;border-radius:14px;padding:12px 15px}.metric b{display:block;font-size:1.65rem;line-height:1.15;color:#9a4416;font-variant-numeric:tabular-nums}
+.metric span{font-size:.84rem;color:var(--muted);font-weight:700}
+.verdict{margin-top:12px;padding:13px 17px;border-radius:12px;font-weight:800;background:#e9f2e4;border-left:7px solid #3f7d5a}
 .verdict.warn{background:#fdf0d5;border-color:#b8860b}.verdict.bad{background:#fbe3dd;border-color:#b23a2a}
-.mis{background:#2b2622;color:#f5ead9;border-radius:12px;padding:14px 18px}.mis b{color:#f0a868}
-pre.prompt{white-space:pre-wrap;background:#f6ecdd;border:1px dashed var(--wood);border-radius:10px;padding:14px;font:inherit;font-size:.93rem}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.two{grid-template-columns:1fr}}
-ul{margin:.3em 0;padding-left:1.3em}footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
-.hint{color:var(--muted);font-size:.92rem}
+.mis{background:#2b1d12;color:#f5ead9;border-radius:14px;padding:13px 18px;margin:12px 0}.mis b{color:#f0a868}
+pre.prompt{white-space:pre-wrap;background:#f6ecdd;border:1.5px dashed var(--wood);border-radius:10px;padding:14px;font:inherit;font-size:.93rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.two{grid-template-columns:1fr}.hero{padding:24px 18px}.bignum b{font-size:2.4rem}}
+details.fold{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0}
+details.fold summary{cursor:pointer;font-weight:900;padding:10px 0;color:#9a4416;font-size:1.02rem}
+.smallcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.smallcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--amber);border-radius:14px;padding:14px 16px}
+.smallcard h3{margin:.1em 0 .4em}.smallcard ul,.smallcard ol{margin:.2em 0}
+ol.steps li{margin:.45em 0}
+ul{margin:.3em 0;padding-left:1.3em}footer{color:var(--muted);font-size:.88rem;border-top:2px solid var(--line);margin-top:40px;padding-top:16px}
+.hint{color:var(--muted);font-size:.94rem}
 """
 
 LABJS = r"""
@@ -1119,6 +1144,211 @@ function update(){var ev=v("evidence"),font=v("font"),talk=v("talk"),demo=v("dem
 }
 """)
 
+# ---------- 圖示（自畫 inline SVG，依分類） ----------
+def _svg(paths):
+    return ('<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>')
+ICONS={
+ "mech":_svg('<circle cx="22" cy="24" r="10"/><circle cx="44" cy="42" r="13"/><circle cx="22" cy="24" r="3" fill="currentColor"/><circle cx="44" cy="42" r="3" fill="currentColor"/><path d="M22 10v6M22 32v6M8 24h6M30 24h4M44 25v5M44 54v5M27 42h5M56 42h4"/>'),
+ "circuit":_svg('<path d="M14 32h10l4-12 8 24 4-12h10"/><circle cx="12" cy="32" r="3" fill="currentColor"/><circle cx="52" cy="32" r="3" fill="currentColor"/>'),
+ "control":_svg('<circle cx="32" cy="32" r="6"/><path d="M32 14a18 18 0 0 1 13 13M32 50a18 18 0 0 1-13-13M19 19a18 18 0 0 0 0 26M45 45a18 18 0 0 0 0-26"/>'),
+ "make":_svg('<path d="M14 50 42 14l8 8-28 28H14z"/><path d="M36 20l8 8M14 42l8 8"/>'),
+ "product":_svg('<circle cx="32" cy="20" r="9"/><path d="M14 54c3-11 10-16 18-16s15 5 18 16"/>'),
+ "project":_svg('<path d="M32 10l6 13 14 2-10 10 2 14-12-7-12 7 2-14L12 25l14-2z"/>'),
+ "wear":_svg('<path d="M22 12h20l8 12-8 4v24H22V28l-8-4z"/><circle cx="32" cy="38" r="5"/>'),
+ "paper":_svg('<path d="M16 8h24l10 12v36H16z"/><path d="M40 8v12h10M23 32h18M23 42h18"/>'),
+ "game":_svg('<rect x="10" y="18" width="44" height="30" rx="14"/><path d="M22 28v10M17 33h10"/><circle cx="42" cy="29" r="2.5" fill="currentColor"/><circle cx="48" cy="37" r="2.5" fill="currentColor"/>'),
+ "home":_svg('<path d="M12 30 32 12l20 18"/><path d="M18 27v25h28V27"/><path d="M27 52V40h10v12"/>'),
+ "outdoor":_svg('<circle cx="20" cy="44" r="10"/><circle cx="46" cy="44" r="10"/><path d="M20 44 30 26h10l6 18M30 26 42 44M24 20h9l-3 6"/>'),
+ "music":_svg('<path d="M24 46V16l24-5v28"/><circle cx="18" cy="47" r="7"/><circle cx="42" cy="40" r="7"/>'),
+}
+
+# ---------- 天馬行空專題牆（原創，台灣教室版；分類靈感來自 MAKE: Magazine） ----------
+# 靈感連結經 browser.search 查證：wearables / paper-crafts / fun-games / home / music 分類頁存在；
+# 戶外移動查無確切分類頁，依規則連 MAKE: 首頁並註明靈感來源。
+PCATS=[
+ ("wear","穿戴服裝","#ea580c","https://makezine.com/projects?_sft_category=wearables"),
+ ("paper","道具紙藝","#d97706","https://makezine.com/projects?_sft_category=paper-crafts"),
+ ("game","好玩遊戲","#dc2626","https://makezine.com/projects?_sft_category=fun-games"),
+ ("home","家裡小幫手","#0f766e","https://makezine.com/projects?_sft_category=home"),
+ ("outdoor","戶外移動","#0369a1","https://makezine.com/"),
+ ("music","音樂互動","#7c3aed","https://makezine.com/category/craft/?post_type=projects&category_name=music"),
+]
+PCATNAME={c[0]:c[1] for c in PCATS}; PCATCOLOR={c[0]:c[2] for c in PCATS}; PCATLINK={c[0]:c[3] for c in PCATS}
+PROJECTS=[]
+def proj(**kw): PROJECTS.append(kw)
+
+proj(slug="glow-backpack",cat="wear",title="發光書包",sell="天黑走路，書包自己亮給車子看。",
+ why="安全又帥，縫幾顆 LED 就有成就感，同學一定問你怎麼做。",diff="入門",budget="NT$150–350",time="1–2 小時",
+ labs=["led-resistor","series-parallel","battery-runtime"],
+ mat=["舊書包（不用買新的）","LED 燈條或散裝 LED＋220Ω 電阻（光華商場／蝦皮）","電池盒＋3 號電池（五金行）","導電線或一般電線、針線（文具店）"],
+ steps=["先在紙上畫燈的位置，避開肩帶受力處","LED 串電阻接電池盒，先在桌上點亮測試","把燈縫或用魔鬼氈固定在書包外側，線走內襯","電池盒放側袋，開關露出來方便按","暗處拍照檢查亮度，調整燈距"],
+ safe="電池盒要防水套袋；線不要勒住脖子肩帶；下雨天先關電。",
+ variants=["加光敏電阻，天黑自動亮","換成方向箭頭燈，轉彎前手動切換"])
+proj(slug="led-denim-jacket",cat="wear",title="LED 牛仔外套",sell="背後一整片星空，派對全場焦點。",
+ why="牛仔布夠厚好縫，燈點陣列排出來超有科技感。",diff="進階",budget="NT$400–900",time="3–5 小時",
+ labs=["led-resistor","pwm-dimming","bom-cost"],
+ mat=["舊牛仔外套","可剪 LED 燈條 5V（蝦皮）","USB 行動電源（家裡現有）","魔鬼氈、針線（文具店）"],
+ steps=["在背後用粉筆畫圖案與走線","燈條先接行動電源測試每段都亮","沿圖案縫固定，轉彎處留鬆一點","電源線從內側口袋穿出接行動電源","穿上走動測試，確認不拉扯"],
+ safe="燈條剪裁點要看標示；行動電源不要壓在口袋受力處；洗外套前先拆燈。",
+ variants=["加 PWM 控制器做呼吸燈","只做袖口一圈，低調版"])
+proj(slug="heartbeat-bracelet",cat="wear",title="心跳燈手環",sell="LED 跟著你的脈搏一起閃。",
+ why="把身體訊號變成光，第一次看到會哇一聲。",diff="進階",budget="NT$350–800",time="2–3 小時",
+ labs=["voltage-divider-sensor","threshold-hysteresis","led-resistor"],
+ mat=["脈搏感測模組（蝦皮／光華商場）","Arduino Nano 或 micro:bit（學校借用可）","LED＋電阻、魔鬼氈手環帶（文具店）"],
+ steps=["感測器貼指尖，先在序列埠看到波形","設定門檻，波峰時點亮 LED","加遲滯避免一跳一跳亂閃","全部縮進手環，電池固定好","跑跳前後各測一次心率變化"],
+ safe="這是教學玩具不是醫療器材，讀值不能當健康判斷；皮膚過敏就停戴。",
+ variants=["心率太快時換顏色提醒休息","兩人手環互傳心跳（藍牙版）"])
+proj(slug="color-umbrella",cat="wear",title="變色雨傘",sell="雨越大，傘面顏色越繽紛。",
+ why="下雨天最無聊，傘亮起來整條街都看你。",diff="入門",budget="NT$200–450",time="1.5–2.5 小時",
+ labs=["led-resistor","battery-runtime","short-circuit-protection"],
+ mat=["透明雨傘（便利商店／五金行）","防水 LED 燈串（蝦皮）","電池盒＋夾鏈袋防水","束線帶（五金行）"],
+ steps=["燈串沿傘骨繞，避開開合關節","電池盒夾鏈袋密封，綁在傘柄","開合十次確認不卡線","淋浴間模擬小雨測試防水"],
+ safe="電路不防水就不要淋雨用；雷雨天不要在空曠處撐傘玩燈。",
+ variants=["雨滴感測器自動開燈","傘面貼反光貼紙雙保險"])
+proj(slug="cardboard-spaceship-panel",cat="paper",title="紙箱太空艙控制面板",sell="大紙箱＋一堆開關，假裝發射火箭。",
+ why="按鈕、燈、蜂鳴器全上，角色扮演玩不膩。",diff="入門",budget="NT$100–300",time="2–3 小時",
+ labs=["series-parallel","box-net-design","project-showcase"],
+ mat=["大紙箱（超商／回收）","LED、開關、蜂鳴器（光華商場）","電池盒、鋁箔紙（五金行）","彩色筆、膠帶（文具店）"],
+ steps=["紙箱開窗當駕駛艙，邊緣貼膠帶防割","面板挖孔裝開關與 LED","每顆開關控制一顆燈或蜂鳴器","畫儀表與標籤，寫發射倒數流程","全班輪流當太空人測試"],
+ safe="紙箱邊緣割手先包邊；不要把頭卡進小開口；蜂鳴器不要貼耳朵。",
+ variants=["加倒數計時顯示器","兩人座艙：駕駛＋副駕駛分工"])
+proj(slug="cardboard-guitar",cat="paper",title="紙板吉他",sell="橡皮筋就是弦，真的能彈出音階。",
+ why="便宜到不行，卻能學弦長與音高。",diff="入門",budget="NT$50–150",time="1 小時",
+ labs=["material-selection","box-net-design","prototype-ab"],
+ mat=["厚紙板（回收紙箱）","橡皮筋不同粗細（文具店）","冰棒棍、熱熔膠（文具店）"],
+ steps=["紙板剪吉他外形，中間挖音孔","琴橋用冰棒棍墊高，橡皮筋拉成弦","量弦長，貼音階位置貼紙","錄音比較不同粗細橡皮筋音高"],
+ safe="橡皮筋拉太緊會彈臉，拉的時候臉不要正對；熱熔膠小心燙。",
+ variants=["加壓電片接喇叭變電吉他","做成烏克麗麗尺寸給低年級"])
+proj(slug="sensor-paper-lantern",cat="paper",title="感應紙燈籠",sell="手靠近，燈籠自己亮起來。",
+ why="元宵提燈升級版，感測器藏在紙裡超神祕。",diff="進階",budget="NT$250–550",time="2 小時",
+ labs=["ultrasonic-blind-zone","voltage-divider-sensor","pwm-dimming"],
+ mat=["紙燈籠或描圖紙（文具店）","超音波或紅外線感測模組（蝦皮）","LED 燈串、電池盒"],
+ steps=["燈籠骨架先組好，預留感測器小窗","感測器朝外，手靠近觸發亮燈","PWM 做漸亮漸暗，不要瞬間全亮","提著走動測試誤觸發距離"],
+ safe="紙燈籠只用 LED，絕對不要放蠟燭；電池不要貼紙面發熱處。",
+ variants=["吹氣感測變色","一排燈籠接力亮起"])
+proj(slug="cardboard-robot-costume",cat="paper",title="紙箱機器人裝",sell="穿上紙箱，你就是機器人。",
+ why="萬聖節、成果展都用得上，關節怎麼做最有學問。",diff="入門",budget="NT$100–250",time="2–4 小時",
+ labs=["ergonomics-size","box-net-design","scrap-reuse"],
+ mat=["大小紙箱各一（回收）","鋁箔紙、瓶蓋（家裡）","鬆緊帶、膠帶（文具店）"],
+ steps=["量身高胸圍，紙箱開頭手洞","邊緣包膠帶，內側加鬆緊帶固定","瓶蓋當旋鈕、鋁箔當裝飾","走路、坐下、舉手測試活動範圍","拍照記錄，修太卡的地方"],
+ safe="視線孔要夠大；不要穿著上下樓梯；天熱注意通風補水。",
+ variants=["胸口加 LED 心臟燈","手臂紙筒關節可彎曲版"])
+proj(slug="scare-candy-box",cat="game",title="嚇人糖果盒",sell="伸手拿糖，盒子突然跳起來嚇你。",
+ why="惡作劇的快樂，加上機構觸發的成就感。",diff="進階",budget="NT$200–450",time="2–3 小時",
+ labs=["spring-launcher","threshold-hysteresis","poka-yoke"],
+ mat=["餅乾盒或紙盒（家裡）","彈簧或橡皮筋（五金行）","布偶或紙板鬼臉、糖果"],
+ steps=["盒蓋用彈簧頂住，卡榫扣住","伸手壓到踏板或拉線就釋放卡榫","布偶彈出高度先用軟物測試","調整嚇人程度，不要太暴力"],
+ safe="只嚇願意玩的人；彈出物用軟的；不要對心臟不好或很小的孩子用。",
+ variants=["光感測觸發版","嚇人後自動播音效"])
+proj(slug="useless-machine",cat="game",title="無用機器",sell="你開開關，它伸手把自己關掉。",
+ why="完全沒用，但每個人都會玩十次。",diff="進階",budget="NT$300–650",time="2–3 小時",
+ labs=["servo-angle","h-bridge-motor","open-vs-closed-loop"],
+ mat=["小木盒或紙盒","伺服馬達 SG90（蝦皮／光華商場）","撥動開關、Arduino 或 micro:bit"],
+ steps=["開關裝盒面，伺服藏盒內","程式：偵測開關開啟就轉臂撥回去","調整角度與速度，慢一點更欠揍","盒子裝飾成小怪獸"],
+ safe="伺服堵轉會發熱，角度不要硬頂；手指不要伸進盒內夾點。",
+ variants=["兩顆開關，機器更忙","關掉前先探頭看你一眼"])
+proj(slug="rube-goldberg",cat="game",title="魯布戈德堡連鎖裝置",sell="彈珠滾、骨牌倒、最後成功倒一杯水。",
+ why="失敗一百次，成功一次全班尖叫。",diff="挑戰",budget="NT$100–400",time="4–8 小時",
+ labs=["four-bar-linkage","pulley-system","prototype-ab"],
+ mat=["彈珠、骨牌或積木（文具店）","紙板軌道、冰棒棍、繩子","回收瓶罐、漏斗（五金行）"],
+ steps=["先定最後動作，倒著設計每一步","每段機關分開測試到穩定","串起來，失敗點加導引牆","錄影記錄成功全程"],
+ safe="不要用玻璃瓶當落下物；高處機關固定好防倒塌砸人。",
+ variants=["全班接力，一人負責一段","限時挑戰：材料只能用回收物"])
+proj(slug="pinball-scorer",cat="game",title="彈珠台計分器",sell="彈珠打中靶心，螢幕自動加分。",
+ why="夜市彈珠台自己做，計分最有成就感。",diff="進階",budget="NT$350–750",time="3–4 小時",
+ labs=["spring-launcher","threshold-hysteresis","user-testing"],
+ mat=["木板或厚紙板斜台","彈簧發射器、彈珠（五金行）","微動開關或光感測、七段顯示（光華商場）"],
+ steps=["斜台與擋牆先做，彈珠滾順暢","靶區裝感測器，不同區不同分","顯示器計分，歸零按鈕","邀同學試玩，調整難度"],
+ safe="彈珠不要對人彈射；小零件防幼兒誤食，收好。",
+ variants=["雙人對戰計分","連續命中加倍分"])
+proj(slug="talking-plant",cat="home",title="會說話的植物",sell="土太乾，盆栽開口提醒你澆水。",
+ why="植物不會說話，那就幫它裝一張嘴。",diff="進階",budget="NT$300–700",time="2–3 小時",
+ labs=["auto-watering","voltage-divider-sensor","threshold-hysteresis"],
+ mat=["盆栽（花市）","土壤濕度感測模組（蝦皮）","蜂鳴器或語音模組、Arduino"],
+ steps=["感測器插土裡，記錄乾濕讀值","設定門檻，太乾就發聲提醒","遲滯避免剛澆水還一直叫","觀察一週，調整門檻"],
+ safe="感測器金屬片久了會鏽，定期檢查；水不要淋到電路板。",
+ variants=["加 LED 表情臉","自動澆水進階版"])
+proj(slug="pet-feeder",cat="home",title="寵物自動餵食器",sell="時間到，飼料自己掉下來。",
+ why="出門一天不用擔心毛孩餓肚子。",diff="挑戰",budget="NT$500–1,200",time="4–6 小時",
+ labs=["servo-angle","bom-cost","repairable-design"],
+ mat=["大寶特瓶或密封罐（家裡）","伺服馬達、Arduino（蝦皮）","紙板或壓克力做閘門"],
+ steps=["瓶身倒置，底部做旋轉閘門","伺服定時開閘，量每次出料克數","卡料測試：大顆飼料會不會堵","連續跑三天記錄可靠性"],
+ safe="這是輔助裝置，不能取代照顧；出遠門仍要有人查看寵物；飼料防潮防蟻。",
+ variants=["按鈕手動加餐","餘量不足亮燈提醒"])
+proj(slug="key-finder",cat="home",title="鑰匙遺失提醒器",sell="鑰匙離你太遠，蜂鳴器就叫。",
+ why="全家最常找的東西就是鑰匙。",diff="進階",budget="NT$350–800",time="2–3 小時",
+ labs=["battery-runtime","voltage-divider-sensor","accessible-switch"],
+ mat=["藍牙模組或無線門鈴改裝（蝦皮）","蜂鳴器、鈕扣電池盒","鑰匙圈外殼（文具店）"],
+ steps=["發射端掛鑰匙，接收端放玄關","測試不同距離訊號強度","太遠或按鈕尋找時蜂鳴","外殼做小做輕，電池好換"],
+ safe="鈕扣電池防幼兒誤食，蓋子要鎖緊；不要改裝市電門鈴電路。",
+ variants=["手機藍牙尋找版","錢包、遙控器通用版"])
+proj(slug="fridge-alarm",cat="home",title="冰箱門警報",sell="門沒關好，三十秒後提醒你。",
+ why="省電又救食物，爸媽會誇你。",diff="入門",budget="NT$150–400",time="1–2 小時",
+ labs=["threshold-hysteresis","short-circuit-protection","poka-yoke"],
+ mat=["磁簧開關＋磁鐵（光華商場／蝦皮）","蜂鳴器、電池盒","魔鬼氈固定（文具店）"],
+ steps=["磁簧開關貼門框，磁鐵貼門上","門開超過設定秒數才叫","短暫開門拿東西不誤報","音量調到聽得到但不刺耳"],
+ safe="不要鑽冰箱門，用黏貼固定；蜂鳴器不要貼耳測試。",
+ variants=["加 LED 閃爍給聽障家人","記錄開門次數統計"])
+proj(slug="solar-car",cat="outdoor",title="太陽能小車",sell="曬太陽就會跑，陰天就罷工。",
+ why="能源轉換看得見，跑起來超療癒。",diff="入門",budget="NT$250–600",time="2 小時",
+ labs=["desktop-car","gear-ratio-torque","tiny-house-energy"],
+ mat=["太陽能板小片（蝦皮／光華商場）","直流小馬達、瓶蓋輪子","紙板車身、竹籤車軸"],
+ steps=["車身輕量化，輪子對齊","馬達接太陽能板，測正午電壓","齒輪減速或直驅比較速度","戶外賽道計時比賽"],
+ safe="太陽能板邊角利，包邊；戶外注意防曬補水，不要在馬路玩。",
+ variants=["加電容儲能衝刺","可調角度追日版"])
+proj(slug="wind-lantern",cat="outdoor",title="風力小屋燈",sell="風吹葉片轉，晚上小屋亮燈。",
+ why="陽台小屋自己發電，浪漫又學能源。",diff="進階",budget="NT$300–700",time="3 小時",
+ labs=["tiny-house-energy","battery-runtime","truss-load"],
+ mat=["紙板或木片小屋","小馬達當發電機、風扇葉片（蝦皮）","LED、充電電池"],
+ steps=["葉片裝馬達軸，風吹測電壓","整流後充電池，晚上點 LED","小屋結構防風固定","記錄有風無風亮燈時間"],
+ safe="只用低壓小馬達發電，不要接市電；陽台固定防掉落砸人。",
+ variants=["太陽能＋風力雙供電","風速計顯示版"])
+proj(slug="paper-plane-launcher",cat="outdoor",title="紙飛機發射器",sell="橡皮筋彈射，紙飛機飛超遠。",
+ why="手丟不穩，發射器讓每架飛機公平比賽。",diff="入門",budget="NT$80–200",time="1 小時",
+ labs=["spring-launcher","prototype-ab","material-selection"],
+ mat=["紙板或木條軌道（五金行）","橡皮筋、迴紋針","A4 紙折飛機（文具店）"],
+ steps=["軌道做滑槽，橡皮筋拉力可調","飛機底部加迴紋針勾住","固定拉距，量飛行距離","改飛機翼形再比一次"],
+ safe="只朝空曠處發射，不對人；橡皮筋老化就換，避免斷裂彈傷。",
+ variants=["雙軌道競賽版","加角度調整台"])
+proj(slug="bike-signal-vest",cat="outdoor",title="自行車方向燈背心",sell="背後箭頭亮起，告訴後車你要轉彎。",
+ why="騎車安全自己做，帥氣又實用。",diff="進階",budget="NT$300–650",time="2–3 小時",
+ labs=["led-resistor","accessible-switch","ergonomics-size"],
+ mat=["反光背心（五金行）","LED 燈條、電池盒（蝦皮）","把手開關、魔鬼氈"],
+ steps=["箭頭圖案縫在背心背後","開關固定把手，線沿車架走","左右箭頭分開控制測試","夜間空地試騎，請朋友看清楚度"],
+ safe="這是輔助警示，不能取代手勢與交通規則；線不要纏進輪子；雨天斷電。",
+ variants=["煞車自動亮紅燈","自動感應轉彎（陀螺儀）"])
+proj(slug="fruit-piano",cat="music",title="水果鋼琴",sell="摸香蕉就發聲，水果變琴鍵。",
+ why="第一次摸水果出聲音，全班都想玩。",diff="入門",budget="NT$200–500",time="1.5 小時",
+ labs=["voltage-divider-sensor","accessible-switch","threshold-hysteresis"],
+ mat=["香蕉、蘋果等水果（市場）","電容觸控模組或 Makey Makey 類板（蝦皮）","喇叭或電腦"],
+ steps=["每顆水果接一條感測線","觸摸觸發不同音高","排成音階，彈小星星","換不同水果比靈敏度"],
+ safe="玩過的水果不要吃；手濕先擦乾；只用低壓 USB 供電。",
+ variants=["蔬菜鼓組","全班一人一顆水果合奏"])
+proj(slug="light-harp",cat="music",title="感光雷射豎琴",sell="手遮住光束，就彈出一個音。",
+ why="像電影裡的雷射琴，但我們用安全光源做。",
+ diff="挑戰",budget="NT$450–1,000",time="3–5 小時",
+ labs=["voltage-divider-sensor","pwm-dimming","threshold-hysteresis"],
+ mat=["光敏電阻 x6–8（光華商場）","低功率 LED 光源或弱光束模組（蝦皮，勿買高功率雷射）","Arduino、喇叭、木框（五金行）"],
+ steps=["木框上下對齊光源與光敏電阻","每道光束對一個音高","手遮光，讀值變化觸發音符","調門檻避免環境光誤觸","關燈演奏，錄影分享"],
+ safe="本設計只用低功率 LED／弱光源加光敏電阻，不用高功率雷射；任何光源都不直視、不照眼睛；若改用雷射模組，必須低功率、固定朝向感測器、教師監督。",
+ variants=["八音全音階版","光束變色燈光秀"])
+proj(slug="drum-pad",cat="music",title="敲擊鼓墊",sell="敲紙板，喇叭發出真鼓聲。",
+ why="不用買鼓，桌子就是你的鼓組。",diff="進階",budget="NT$300–700",time="2–3 小時",
+ labs=["voltage-divider-sensor","threshold-hysteresis","user-testing"],
+ mat=["壓電片 x4（光華商場／蝦皮）","厚紙板或泡棉墊（文具店）","Arduino、喇叭"],
+ steps=["壓電片貼墊子背面","敲擊強度對應音量","四塊墊子不同鼓聲","錄一段節奏給同學猜歌"],
+ safe="敲擊不要太用力傷手腕；音量控制，鄰居也要休息。",
+ variants=["腳踏大鼓版","燈光跟節奏閃"])
+proj(slug="voice-lamp",cat="music",title="聲控檯燈",sell="拍手兩下，檯燈自己開關。",
+ why="躺床上不用起身關燈，懶人神器。",diff="進階",budget="NT$300–650",time="2 小時",
+ labs=["threshold-hysteresis","pwm-dimming","open-vs-closed-loop"],
+ mat=["聲音感測模組（蝦皮）","LED 燈條、Arduino","紙燈罩（文具店）"],
+ steps=["感測器讀拍手音量峰值","兩下拍手切換開關，防誤觸","PWM 做漸亮漸暗","測試電視聲會不會誤觸發"],
+ safe="只控制低壓 LED 燈，不要改裝市電檯燈電路；要接市電請找專業電工。",
+ variants=["吹氣調亮度","說關鍵字開燈（語音模組）"])
+
+
 # ---------- 產生器 ----------
 SISTERS = [("STEAM Playground","https://cavedunissin.github.io/cavedu-steam-playground/"),
  ("Physical AI Playground","https://cavedunissin.github.io/cavedu-physical-ai-playground/"),
@@ -1149,6 +1379,8 @@ def prompt_text(L):
             f'請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；'
             f'(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。')
 
+def short_title(t): return t.split("：")[0]
+
 def lab_page(L):
     color=CATCOLOR[L["cat"]]; cat=CATNAME[L["cat"]]
     ctrls="\n".join(control_html(c) for c in L["controls"])
@@ -1161,26 +1393,28 @@ def lab_page(L):
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
 <nav>{sisters}</nav></div></header>
 <main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
-<span class="tag" style="background:{color}">{esc(cat)}</span>
-<h1>{esc(L['title'])}</h1>
-<p class="lede"><strong>學習目標：</strong>{esc(L['goal'])}<br>
-<strong>建議時間：</strong>{esc(L['time'])}　<strong>教師提問：</strong>{esc(L['q'])}</p>
-<div class="mis"><b>要打破的誤解：</b>{esc(L['mis'])}</div>
-<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
+<div class="labhero" style="background:{color}">
+<span class="tag" style="background:rgba(0,0,0,.28)">{esc(cat)}</span>
+<h1>{esc(short_title(L['title']))}</h1>
+<p>{esc(L['goal'])}</p>
+<div class="chips"><span class="chip">建議 {esc(L['time'])}</span></div></div>
+<div class="mis"><b>先打破誤解：</b>{esc(L['mis'])}</div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">{esc(L['hint'])}</p>
 <div class="controls">{ctrls}</div>
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
-<pre class="prompt" id="prompttext">{esc(prompt_text(L))}</pre>
-<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
-<div class="two">
-<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>{esc(L['mat'])}</p></section>
-<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>{esc(L['safe'])}</p></section>
-</div>
 <p><strong>{esc(L['close'])}</strong></p>
+<details class="fold"><summary>教師提問</summary><p>{esc(L['q'])}</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">{esc(prompt_text(L))}</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>{esc(L['mat'])}</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>{esc(L['safe'])}</p></section>
+</div>
 <p><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
@@ -1190,8 +1424,9 @@ def lab_page(L):
 """
 
 def index_page():
-    data=[{"slug":L["slug"],"title":L["title"],"cat":L["cat"],"catName":CATNAME[L["cat"]],
-           "color":CATCOLOR[L["cat"]],"goal":L["goal"]} for L in LABS]
+    data=[{"slug":L["slug"],"title":short_title(L["title"]),"full":L["title"],"cat":L["cat"],
+           "catName":CATNAME[L["cat"]],"color":CATCOLOR[L["cat"]],"goal":L["goal"],
+           "icon":ICONS[L["cat"]]} for L in LABS]
     cats=[{"id":c[0],"name":c[1],"color":c[2]} for c in CATS]
     sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
     return f"""<!DOCTYPE html>
@@ -1202,14 +1437,21 @@ def index_page():
 <header class="top"><div class="wrap"><a class="brand" href="index.html">CAVEDU Maker Playground</a>
 <nav>{sisters}</nav></div></header>
 <main>
+<section class="hero">
+<div class="kicker">CAVEDU MAKER PLAYGROUND</div>
 <h1>東西怎麼設計、做得出來、用得久、修得好？</h1>
-<p class="lede">Maker Playground 把機構、電路、感測控制、設計製造、產品人因與專題整合做成瀏覽器裡就能玩的模擬 lab：
-每個 lab 都有真控制項、量化回饋、一個要打破的誤解，以及真的動手做時的材料與安全提醒。對象：國小高年級以上、教師、Maker 入門。</p>
-<div class="stats">
-<div class="stat"><b id="stat-total">–</b><span>可玩 labs（自動計算）</span></div>
-<div class="stat"><b id="stat-cats">–</b><span>主題分類</span></div>
-<div class="stat"><b id="stat-showing">–</b><span>目前顯示</span></div>
-</div>
+<p class="one">先在瀏覽器裡調參數看結果，再真的動手做。</p>
+<div class="bignums">
+<div class="bignum"><b id="stat-total">–</b><span>互動 labs</span><small>機構・電路・控制・製造</small></div>
+<div class="bignum"><b>{len(PROJECTS)}</b><span>天馬行空專題</span><small>穿戴・紙藝・遊戲・音樂</small></div>
+<div class="bignum"><b id="stat-cats">–</b><span>主題分類</span><small>國小高年級以上</small></div>
+</div></section>
+<a class="wallentry" href="projects.html">
+<div class="big">{len(PROJECTS)}</div>
+<div><h2>天馬行空專題牆</h2><p>發光書包、無用機器、水果鋼琴……挑一個真的做，材料台灣都買得到。</p></div>
+<span class="go">去逛專題牆 →</span></a>
+<h2>互動 labs</h2>
+<div class="stats"><div class="stat"><b id="stat-showing">–</b><span>目前顯示 labs</span></div></div>
 <div class="filters" id="filters" role="group" aria-label="分類篩選"></div>
 <input id="search" type="search" placeholder="搜尋 lab（例如：齒輪、電池、公差）" aria-label="搜尋 lab">
 <div class="grid" id="grid"></div>
@@ -1231,7 +1473,7 @@ CATS.forEach(function(c){makeBtn(c.id,c.name+"（"+LABS.filter(function(l){retur
 document.getElementById("search").addEventListener("input",function(e){keyword=e.target.value.trim();render()});
 function filterLabs(){return LABS.filter(function(l){
  var okCat=currentCat==="all"||l.cat===currentCat;
- var okKw=!keyword||(l.title+l.goal+l.catName).indexOf(keyword)>=0;
+ var okKw=!keyword||(l.title+l.full+l.goal+l.catName).indexOf(keyword)>=0;
  return okCat&&okKw})}
 function render(){
  filtersEl.querySelectorAll("button").forEach(function(b){b.className=b.dataset.cat===currentCat?"on":""});
@@ -1239,19 +1481,124 @@ function render(){
  document.getElementById("stat-showing").textContent=list.length;
  document.getElementById("empty").hidden=list.length>0;
  document.getElementById("grid").innerHTML=list.map(function(l){
-  return '<a class="card" href="labs/'+l.slug+'.html"><span class="tag" style="background:'+l.color+'">'+l.catName+'</span>'+
-  '<h3>'+l.title+'</h3><p>'+l.goal+'</p></a>'}).join("");
+  return '<a class="card" href="labs/'+l.slug+'.html"><div class="cardhead" style="background:'+l.color+'">'+l.icon+'</div>'+
+  '<div class="cardbody"><h3>'+l.title+'</h3><p>'+l.goal+'</p>'+
+  '<div class="chips"><span class="chip">'+l.catName+'</span></div></div></a>'}).join("");
 }
 render();
-</script>'''.replace("__DATA__",json.dumps(data,ensure_ascii=False)).replace("__CATS__",json.dumps(cats,ensure_ascii=False))) + f"""
+</script>'''.replace("__DATA__",json.dumps(data,ensure_ascii=False)).replace("__CATS__",json.dumps(cats,ensure_ascii=False))) + """
+</body></html>
+"""
+
+def projects_page():
+    data=[{"slug":P["slug"],"title":P["title"],"cat":P["cat"],"catName":PCATNAME[P["cat"]],
+           "color":PCATCOLOR[P["cat"]],"sell":P["sell"],"diff":P["diff"],
+           "budget":P["budget"],"time":P["time"],"icon":ICONS[P["cat"]]} for P in PROJECTS]
+    cats=[{"id":c[0],"name":c[1],"color":c[2]} for c in PCATS]
+    sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天馬行空專題牆｜CAVEDU Maker Playground</title>
+<link rel="stylesheet" href="assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">CAVEDU Maker Playground</a>
+<nav>{sisters}</nav></div></header>
+<main>
+<p><a href="index.html">← 回首頁（{len(LABS)} labs）</a></p>
+<section class="hero">
+<div class="kicker">天馬行空專題牆</div>
+<h1>挑一個，真的做起來！</h1>
+<p class="one">原創台灣教室版專題，材料在五金行、文具店、蝦皮、光華商場都買得到。</p>
+<div class="bignums"><div class="bignum"><b id="p-total">–</b><span>個專題</span><small>六大分類，每類 4 個</small></div>
+<div class="bignum"><b id="p-showing">–</b><span>目前顯示</span><small>用分類或搜尋挑</small></div></div>
+</section>
+<div class="filters" id="pfilters" role="group" aria-label="專題分類篩選"></div>
+<input id="psearch" type="search" placeholder="搜尋專題（例如：燈、紙箱、音樂）" aria-label="搜尋專題">
+<div class="grid" id="pgrid"></div>
+<p class="hint" id="pempty" hidden>找不到符合的專題，換個關鍵字或分類試試。</p>
+<footer>分類靈感來源：MAKE: Magazine（makezine.com）的作品導向分類；專題內容為 CAVEDU 原創台灣教室版，未搬用 MAKE: 圖文。</footer>
+</main>
+""" + (r'''<script>
+var PROJECTS=__DATA__;
+var PCATS=__CATS__;
+var currentCat="all",keyword="";
+document.getElementById("p-total").textContent=PROJECTS.length;
+var filtersEl=document.getElementById("pfilters");
+function makeBtn(id,name){var b=document.createElement("button");b.textContent=name;b.dataset.cat=id;
+ if(id===currentCat)b.className="on";
+ b.addEventListener("click",function(){currentCat=id;render()});filtersEl.appendChild(b)}
+makeBtn("all","全部");
+PCATS.forEach(function(c){makeBtn(c.id,c.name+"（"+PROJECTS.filter(function(p){return p.cat===c.id}).length+"）")});
+document.getElementById("psearch").addEventListener("input",function(e){keyword=e.target.value.trim();render()});
+function filterProjects(){return PROJECTS.filter(function(p){
+ var okCat=currentCat==="all"||p.cat===currentCat;
+ var okKw=!keyword||(p.title+p.sell+p.catName).indexOf(keyword)>=0;
+ return okCat&&okKw})}
+function render(){
+ filtersEl.querySelectorAll("button").forEach(function(b){b.className=b.dataset.cat===currentCat?"on":""});
+ var list=filterProjects();
+ document.getElementById("p-showing").textContent=list.length;
+ document.getElementById("pempty").hidden=list.length>0;
+ document.getElementById("pgrid").innerHTML=list.map(function(p){
+  return '<a class="card" href="projects/'+p.slug+'.html"><div class="cardhead" style="background:'+p.color+'">'+p.icon+'</div>'+
+  '<div class="cardbody"><h3>'+p.title+'</h3><p>'+p.sell+'</p>'+
+  '<div class="chips"><span class="chip">'+p.catName+'</span><span class="chip">'+p.diff+'</span>'+
+  '<span class="chip">'+p.budget+'</span><span class="chip">'+p.time+'</span></div></div></a>'}).join("");
+}
+render();
+</script>'''.replace("__DATA__",json.dumps(data,ensure_ascii=False)).replace("__CATS__",json.dumps(cats,ensure_ascii=False))) + """
+</body></html>
+"""
+
+def project_page(P):
+    color=PCATCOLOR[P["cat"]]; cat=PCATNAME[P["cat"]]
+    sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
+    labmap={L["slug"]:L for L in LABS}
+    lablinks="".join(
+        f'<a class="card" href="../labs/{s}.html"><div class="cardhead" style="background:{CATCOLOR[labmap[s]["cat"]]}">{ICONS[labmap[s]["cat"]]}</div>'
+        f'<div class="cardbody"><h3>{esc(short_title(labmap[s]["title"]))}</h3><p>{esc(labmap[s]["goal"])}</p></div></a>'
+        for s in P["labs"])
+    mat="".join(f"<li>{esc(m)}</li>" for m in P["mat"])
+    steps="".join(f"<li>{esc(s)}</li>" for s in P["steps"])
+    variants="".join(f"<li>{esc(v)}</li>" for v in P["variants"])
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(P['title'])}｜天馬行空專題牆</title>
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
+<nav>{sisters}</nav></div></header>
+<main>
+<p><a href="../projects.html">← 回專題牆</a>　<a href="../index.html">回首頁（{len(LABS)} labs）</a></p>
+<div class="labhero" style="background:{color}">
+<span class="tag" style="background:rgba(0,0,0,.28)">{esc(cat)}</span>
+<h1>{esc(P['title'])}</h1><p>{esc(P['sell'])}</p>
+<div class="chips"><span class="chip">難度 {esc(P['diff'])}</span><span class="chip">預算 {esc(P['budget'])}</span><span class="chip">時間 {esc(P['time'])}</span></div></div>
+<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>{esc(P['why'])}</p></section>
+<h2>先玩這幾個 lab</h2>
+<div class="grid">{lablinks}</div>
+<div class="smallcards">
+<section class="smallcard"><h3>材料清單（台灣買得到）</h3><ul>{mat}</ul>
+<p class="hint">預算 {esc(P['budget'])} 為估計區間，依現有材料與購買通路增減。</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>{esc(P['safe'])}</p></section>
+</div>
+<section class="panel"><h2 style="margin-top:0">做法大綱</h2><ol class="steps">{steps}</ol></section>
+<section class="panel"><h2 style="margin-top:0">變體想法</h2><ul>{variants}</ul></section>
+<p class="hint">靈感來源：MAKE: Magazine 的「{esc(cat)}」類作品分類 — <a href="{PCATLINK[P['cat']]}" rel="noopener">{PCATLINK[P['cat']]}</a>。本專題為 CAVEDU 原創台灣教室版，未搬用 MAKE: 圖文。</p>
+<p><a href="../projects.html">← 回專題牆看其他專題</a></p>
+<footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
+</main>
 </body></html>
 """
 
 def readme():
     lines=["# CAVEDU Maker Playground","",
-     "設計得出來、做得出來、用得久、修得好。把機構、電路、感測控制、設計製造、產品人因與專題整合，",
-     "做成瀏覽器裡就能玩的模擬 lab：每 lab 至少 2 個真控制項、即時量化回饋、一個要打破的誤解、",
-     "教師提問、可複製 AI prompt（點名該頁真實控制項）、真的動手做的材料清單與安全提醒。",
+     "設計得出來、做得出來、用得久、修得好。暖橘／琥珀＋牛皮紙工坊風。",
+     f"**{len(LABS)} 個互動 labs**（機構、電路、感測控制、設計製造、產品人因、專題整合，每類 6 個）",
+     f"＋ **{len(PROJECTS)} 個天馬行空專題**（穿戴服裝、道具紙藝、好玩遊戲、家裡小幫手、戶外移動、音樂互動，每類 4 個）。",
+     "每 lab 至少 2 個真控制項、即時量化回饋、一個要打破的誤解、教師提問、可複製 AI prompt、材料與安全提醒。",
+     "專題為原創台灣教室版：賣點、對應 labs、難度／預算 NT$／時間、台灣買得到的材料、做法大綱、安全與變體。",
+     "分類靈感來源：MAKE: Magazine（makezine.com）作品導向分類，未搬用其圖文。",
      "對象：國小高年級以上、教師、Maker 入門。純 HTML/CSS/JS、無 build、無 API Key、零外部 CDN，離線可跑。","",
      "姊妹站：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)｜"
      "[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)｜"
@@ -1264,9 +1611,18 @@ def readme():
         for L in LABS:
             if L["cat"]==cid: lines.append(f"- {L['title']} — `labs/{L['slug']}.html`")
         lines.append("")
-    lines += ["## 結構","","- `index.html`：首頁，lab 數字由 JS 清單自動計算，含分類篩選與搜尋",
-              "- `labs/<slug>.html`：每 lab 獨立頁","- `assets/lab.css`、`assets/lab.js`：共用樣式與繪圖/控制項 helper",
-              "- `generate.py`：產生器（lab 資料與各 lab 計算邏輯都在裡面）",""]
+    lines.append(f"## 天馬行空專題牆（共 {len(PROJECTS)} 個，入口 `projects.html`）");lines.append("")
+    for cid,cname,_,link in PCATS:
+        lines.append(f"### {cname}（靈感：{link}）");lines.append("")
+        for P in PROJECTS:
+            if P["cat"]==cid:
+                lines.append(f"- {P['title']} — `projects/{P['slug']}.html`（{P['diff']}／{P['budget']}／{P['time']}）")
+        lines.append("")
+    lines += ["## 結構","","- `index.html`：首頁 Hero 大數字（labs 與專題分開標示）、專題牆入口、lab 分類篩選與搜尋",
+              "- `labs/<slug>.html`：每 lab 獨立頁（互動 panel 與大數字 metrics 在前，教師提問／AI prompt 摺疊）",
+              "- `projects.html`：專題牆卡片＋分類篩選＋搜尋","- `projects/<slug>.html`：每專題獨立頁",
+              "- `assets/lab.css`、`assets/lab.js`：共用樣式與繪圖/控制項 helper",
+              "- `generate.py`：產生器（lab／專題資料與計算邏輯都在裡面）",""]
     return "\n".join(lines)
 
 def main():
@@ -1275,14 +1631,27 @@ def main():
     for cid,_,_ in CATS:
         n=sum(1 for L in LABS if L["cat"]==cid); assert n==6,(cid,n)
     for L in LABS: assert len(L["controls"])>=2, L["slug"]
+    assert len(PROJECTS)==24, len(PROJECTS)
+    pslugs=[P["slug"] for P in PROJECTS]; assert len(set(pslugs))==24
+    for cid,_,_,_ in PCATS:
+        n=sum(1 for P in PROJECTS if P["cat"]==cid); assert n==4,(cid,n)
+    labset=set(slugs)
+    for P in PROJECTS:
+        assert 2<=len(P["labs"])<=3, P["slug"]
+        assert all(x in labset for x in P["labs"]), (P["slug"],P["labs"])
+        assert 4<=len(P["steps"])<=6 and len(P["variants"])==2, P["slug"]
     os.makedirs(os.path.join(ROOT,"labs"),exist_ok=True)
+    os.makedirs(os.path.join(ROOT,"projects"),exist_ok=True)
     os.makedirs(os.path.join(ROOT,"assets"),exist_ok=True)
     with open(os.path.join(ROOT,"assets","lab.css"),"w",encoding="utf-8") as f: f.write(CSS)
     with open(os.path.join(ROOT,"assets","lab.js"),"w",encoding="utf-8") as f: f.write(LABJS)
     with open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8") as f: f.write(index_page())
     for L in LABS:
         with open(os.path.join(ROOT,"labs",L["slug"]+".html"),"w",encoding="utf-8") as f: f.write(lab_page(L))
+    with open(os.path.join(ROOT,"projects.html"),"w",encoding="utf-8") as f: f.write(projects_page())
+    for P in PROJECTS:
+        with open(os.path.join(ROOT,"projects",P["slug"]+".html"),"w",encoding="utf-8") as f: f.write(project_page(P))
     with open(os.path.join(ROOT,"README.md"),"w",encoding="utf-8") as f: f.write(readme())
-    print(f"generated index + {len(LABS)} labs + assets + README")
+    print(f"generated index + {len(LABS)} labs + projects.html + {len(PROJECTS)} projects + assets + README")
 
 if __name__=="__main__": main()

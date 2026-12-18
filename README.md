@@ -1,8 +1,11 @@
 # CAVEDU Maker Playground
 
-設計得出來、做得出來、用得久、修得好。把機構、電路、感測控制、設計製造、產品人因與專題整合，
-做成瀏覽器裡就能玩的模擬 lab：每 lab 至少 2 個真控制項、即時量化回饋、一個要打破的誤解、
-教師提問、可複製 AI prompt（點名該頁真實控制項）、真的動手做的材料清單與安全提醒。
+設計得出來、做得出來、用得久、修得好。暖橘／琥珀＋牛皮紙工坊風。
+**36 個互動 labs**（機構、電路、感測控制、設計製造、產品人因、專題整合，每類 6 個）
+＋ **24 個天馬行空專題**（穿戴服裝、道具紙藝、好玩遊戲、家裡小幫手、戶外移動、音樂互動，每類 4 個）。
+每 lab 至少 2 個真控制項、即時量化回饋、一個要打破的誤解、教師提問、可複製 AI prompt、材料與安全提醒。
+專題為原創台灣教室版：賣點、對應 labs、難度／預算 NT$／時間、台灣買得到的材料、做法大綱、安全與變體。
+分類靈感來源：MAKE: Magazine（makezine.com）作品導向分類，未搬用其圖文。
 對象：國小高年級以上、教師、Maker 入門。純 HTML/CSS/JS、無 build、無 API Key、零外部 CDN，離線可跑。
 
 姊妹站：[STEAM](https://cavedunissin.github.io/cavedu-steam-playground/)｜[Physical AI](https://cavedunissin.github.io/cavedu-physical-ai-playground/)｜[AI 素養](https://cavedunissin.github.io/cavedu-ai-literacy-playground/)
@@ -72,9 +75,55 @@ python3 -m http.server 8000
 - 廢料再利用配對：廢料是放錯位置的材料 — `labs/scrap-reuse.html`
 - 專題展示檢查：好作品也要講得好 — `labs/project-showcase.html`
 
+## 天馬行空專題牆（共 24 個，入口 `projects.html`）
+
+### 穿戴服裝（靈感：https://makezine.com/projects?_sft_category=wearables）
+
+- 發光書包 — `projects/glow-backpack.html`（入門／NT$150–350／1–2 小時）
+- LED 牛仔外套 — `projects/led-denim-jacket.html`（進階／NT$400–900／3–5 小時）
+- 心跳燈手環 — `projects/heartbeat-bracelet.html`（進階／NT$350–800／2–3 小時）
+- 變色雨傘 — `projects/color-umbrella.html`（入門／NT$200–450／1.5–2.5 小時）
+
+### 道具紙藝（靈感：https://makezine.com/projects?_sft_category=paper-crafts）
+
+- 紙箱太空艙控制面板 — `projects/cardboard-spaceship-panel.html`（入門／NT$100–300／2–3 小時）
+- 紙板吉他 — `projects/cardboard-guitar.html`（入門／NT$50–150／1 小時）
+- 感應紙燈籠 — `projects/sensor-paper-lantern.html`（進階／NT$250–550／2 小時）
+- 紙箱機器人裝 — `projects/cardboard-robot-costume.html`（入門／NT$100–250／2–4 小時）
+
+### 好玩遊戲（靈感：https://makezine.com/projects?_sft_category=fun-games）
+
+- 嚇人糖果盒 — `projects/scare-candy-box.html`（進階／NT$200–450／2–3 小時）
+- 無用機器 — `projects/useless-machine.html`（進階／NT$300–650／2–3 小時）
+- 魯布戈德堡連鎖裝置 — `projects/rube-goldberg.html`（挑戰／NT$100–400／4–8 小時）
+- 彈珠台計分器 — `projects/pinball-scorer.html`（進階／NT$350–750／3–4 小時）
+
+### 家裡小幫手（靈感：https://makezine.com/projects?_sft_category=home）
+
+- 會說話的植物 — `projects/talking-plant.html`（進階／NT$300–700／2–3 小時）
+- 寵物自動餵食器 — `projects/pet-feeder.html`（挑戰／NT$500–1,200／4–6 小時）
+- 鑰匙遺失提醒器 — `projects/key-finder.html`（進階／NT$350–800／2–3 小時）
+- 冰箱門警報 — `projects/fridge-alarm.html`（入門／NT$150–400／1–2 小時）
+
+### 戶外移動（靈感：https://makezine.com/）
+
+- 太陽能小車 — `projects/solar-car.html`（入門／NT$250–600／2 小時）
+- 風力小屋燈 — `projects/wind-lantern.html`（進階／NT$300–700／3 小時）
+- 紙飛機發射器 — `projects/paper-plane-launcher.html`（入門／NT$80–200／1 小時）
+- 自行車方向燈背心 — `projects/bike-signal-vest.html`（進階／NT$300–650／2–3 小時）
+
+### 音樂互動（靈感：https://makezine.com/category/craft/?post_type=projects&category_name=music）
+
+- 水果鋼琴 — `projects/fruit-piano.html`（入門／NT$200–500／1.5 小時）
+- 感光雷射豎琴 — `projects/light-harp.html`（挑戰／NT$450–1,000／3–5 小時）
+- 敲擊鼓墊 — `projects/drum-pad.html`（進階／NT$300–700／2–3 小時）
+- 聲控檯燈 — `projects/voice-lamp.html`（進階／NT$300–650／2 小時）
+
 ## 結構
 
-- `index.html`：首頁，lab 數字由 JS 清單自動計算，含分類篩選與搜尋
-- `labs/<slug>.html`：每 lab 獨立頁
+- `index.html`：首頁 Hero 大數字（labs 與專題分開標示）、專題牆入口、lab 分類篩選與搜尋
+- `labs/<slug>.html`：每 lab 獨立頁（互動 panel 與大數字 metrics 在前，教師提問／AI prompt 摺疊）
+- `projects.html`：專題牆卡片＋分類篩選＋搜尋
+- `projects/<slug>.html`：每專題獨立頁
 - `assets/lab.css`、`assets/lab.js`：共用樣式與繪圖/控制項 helper
-- `generate.py`：產生器（lab 資料與各 lab 計算邏輯都在裡面）
+- `generate.py`：產生器（lab／專題資料與計算邏輯都在裡面）

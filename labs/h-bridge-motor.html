@@ -6,13 +6,14 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
 <nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
 <main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
-<span class="tag" style="background:#3f7d5a">感測與控制</span>
-<h1>H 橋與馬達方向：四個開關的邏輯</h1>
-<p class="lede"><strong>學習目標：</strong>用 IN1/IN2 與 PWM 理解馬達正轉、反轉、煞車與滑行。<br>
-<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>煞車和滑行差在哪？下坡小車該用哪個？</p>
-<div class="mis"><b>要打破的誤解：</b>馬達反接就好，方向控制不用電路。</div>
-<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
+<div class="labhero" style="background:#3f7d5a">
+<span class="tag" style="background:rgba(0,0,0,.28)">感測與控制</span>
+<h1>H 橋與馬達方向</h1>
+<p>用 IN1/IN2 與 PWM 理解馬達正轉、反轉、煞車與滑行。</p>
+<div class="chips"><span class="chip">建議 25 分鐘</span></div></div>
+<div class="mis"><b>先打破誤解：</b>馬達反接就好，方向控制不用電路。</div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">切換 IN1、IN2、PWM 與電壓，看馬達狀態、轉速與電流。</p>
 <div class="controls"><div class="ctl"><label for="in1">IN1</label><select id="in1"><option value="1" selected>HIGH（1）</option><option value="0">LOW（0）</option></select></div>
 <div class="ctl"><label for="in2">IN2</label><select id="in2"><option value="0" selected>LOW（0）</option><option value="1">HIGH（1）</option></select></div>
@@ -21,14 +22,15 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「H 橋與馬達方向：四個開關的邏輯」這個 lab。頁面上有這些控制項：「IN1」選單（HIGH（1）／LOW（0））、「IN2」選單（LOW（0）／HIGH（1））、「ENA PWM duty」滑桿（0–100 %）、「馬達電源」滑桿（3–12 V），調整後畫面與量化結果會即時更新。學習目標是：用 IN1/IN2 與 PWM 理解馬達正轉、反轉、煞車與滑行。要打破的誤解是：馬達反接就好，方向控制不用電路。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
-<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
-<div class="two">
-<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>L298N 或 TB6612 驅動板、直流馬達、電池</p></section>
-<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>馬達電源與邏輯電源分開供電並共地；不要帶電改線。</p></section>
-</div>
 <p><strong>H 橋用四個開關決定電流方向，程式才能控制正反轉。</strong></p>
+<details class="fold"><summary>教師提問</summary><p>煞車和滑行差在哪？下坡小車該用哪個？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「H 橋與馬達方向：四個開關的邏輯」這個 lab。頁面上有這些控制項：「IN1」選單（HIGH（1）／LOW（0））、「IN2」選單（LOW（0）／HIGH（1））、「ENA PWM duty」滑桿（0–100 %）、「馬達電源」滑桿（3–12 V），調整後畫面與量化結果會即時更新。學習目標是：用 IN1/IN2 與 PWM 理解馬達正轉、反轉、煞車與滑行。要打破的誤解是：馬達反接就好，方向控制不用電路。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>L298N 或 TB6612 驅動板、直流馬達、電池</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>馬達電源與邏輯電源分開供電並共地；不要帶電改線。</p></section>
+</div>
 <p><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>

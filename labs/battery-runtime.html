@@ -6,13 +6,14 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
 <nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
 <main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
-<span class="tag" style="background:#b8860b">電路與電子</span>
-<h1>電池容量與續航：mAh 不是全部</h1>
-<p class="lede"><strong>學習目標：</strong>用 Wh 算續航，並把電池重量一起納入選型。<br>
-<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>3.7V 10000mAh 和 12V 3000mAh，哪顆能量比較多？</p>
-<div class="mis"><b>要打破的誤解：</b>mAh 越大越好，買最大顆就對了。</div>
-<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
+<div class="labhero" style="background:#b8860b">
+<span class="tag" style="background:rgba(0,0,0,.28)">電路與電子</span>
+<h1>電池容量與續航</h1>
+<p>用 Wh 算續航，並把電池重量一起納入選型。</p>
+<div class="chips"><span class="chip">建議 20 分鐘</span></div></div>
+<div class="mis"><b>先打破誤解：</b>mAh 越大越好，買最大顆就對了。</div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">選電池化學與電壓、調容量與負載功率，看續航、重量與放電倍率。</p>
 <div class="controls"><div class="ctl"><label for="mah">容量<output id="mah-val"></output></label><input type="range" id="mah" min="500" max="20000" step="100" value="5000" data-unit=" mAh"></div>
 <div class="ctl"><label for="volt">電池電壓</label><select id="volt"><option value="3.7" selected>3.7 V（單顆鋰電）</option><option value="7.4">7.4 V（2S 鋰電）</option><option value="12">12 V（鉛酸／3S）</option></select></div>
@@ -21,14 +22,15 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「電池容量與續航：mAh 不是全部」這個 lab。頁面上有這些控制項：「容量」滑桿（500–20000 mAh）、「電池電壓」選單（3.7 V（單顆鋰電）／7.4 V（2S 鋰電）／12 V（鉛酸／3S））、「負載功率」滑桿（0.5–50 W）、「電池種類」選單（鋰離子（200 Wh/kg）／鎳氫（80 Wh/kg）／鉛酸（35 Wh/kg）），調整後畫面與量化結果會即時更新。學習目標是：用 Wh 算續航，並把電池重量一起納入選型。要打破的誤解是：mAh 越大越好，買最大顆就對了。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
-<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
-<div class="two">
-<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>行動電源、USB 電流計、秤、各種電池標籤照片</p></section>
-<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>鋰電池不要刺穿、不要短路；膨脹的電池立刻停用並回收。</p></section>
-</div>
 <p><strong>比電池要比 Wh 與重量，mAh 單獨看會騙人。</strong></p>
+<details class="fold"><summary>教師提問</summary><p>3.7V 10000mAh 和 12V 3000mAh，哪顆能量比較多？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「電池容量與續航：mAh 不是全部」這個 lab。頁面上有這些控制項：「容量」滑桿（500–20000 mAh）、「電池電壓」選單（3.7 V（單顆鋰電）／7.4 V（2S 鋰電）／12 V（鉛酸／3S））、「負載功率」滑桿（0.5–50 W）、「電池種類」選單（鋰離子（200 Wh/kg）／鎳氫（80 Wh/kg）／鉛酸（35 Wh/kg）），調整後畫面與量化結果會即時更新。學習目標是：用 Wh 算續航，並把電池重量一起納入選型。要打破的誤解是：mAh 越大越好，買最大顆就對了。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>行動電源、USB 電流計、秤、各種電池標籤照片</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>鋰電池不要刺穿、不要短路；膨脹的電池立刻停用並回收。</p></section>
+</div>
 <p><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>

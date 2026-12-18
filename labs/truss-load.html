@@ -6,13 +6,14 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
 <nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
 <main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
-<span class="tag" style="background:#c75b26">機構與運動</span>
-<h1>桁架結構載重：斜撐才是主角</h1>
-<p class="lede"><strong>學習目標：</strong>比較斜撐數量與桿件粗細對桁架載重與變形的影響。<br>
-<strong>建議時間：</strong>30 分鐘　<strong>教師提問：</strong>同樣多的材料，為什麼三角形比四邊形穩？</p>
-<div class="mis"><b>要打破的誤解：</b>材料越多越堅固，堆滿就對了。</div>
-<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
+<div class="labhero" style="background:#c75b26">
+<span class="tag" style="background:rgba(0,0,0,.28)">機構與運動</span>
+<h1>桁架結構載重</h1>
+<p>比較斜撐數量與桿件粗細對桁架載重與變形的影響。</p>
+<div class="chips"><span class="chip">建議 30 分鐘</span></div></div>
+<div class="mis"><b>先打破誤解：</b>材料越多越堅固，堆滿就對了。</div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">加減斜撐、換桿件粗細、加重載重，看承載上限、變形與安全係數。</p>
 <div class="controls"><div class="ctl"><label for="diag">斜撐數量<output id="diag-val"></output></label><input type="range" id="diag" min="0" max="10" step="1" value="4" data-unit=" 支"></div>
 <div class="ctl"><label for="thick">桿件厚度<output id="thick-val"></output></label><input type="range" id="thick" min="3" max="12" step="0.5" value="6" data-unit=" mm"></div>
@@ -21,14 +22,15 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「桁架結構載重：斜撐才是主角」這個 lab。頁面上有這些控制項：「斜撐數量」滑桿（0–10 支）、「桿件厚度」滑桿（3–12 mm）、「載重」滑桿（1–60 kg）、「跨距」滑桿（40–160 cm），調整後畫面與量化結果會即時更新。學習目標是：比較斜撐數量與桿件粗細對桁架載重與變形的影響。要打破的誤解是：材料越多越堅固，堆滿就對了。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
-<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
-<div class="two">
-<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>竹籤或冰棒棍、熱熔膠、砝碼或水瓶、秤</p></section>
-<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>熱熔膠小心燙；載重測試時手不要伸到結構下方。</p></section>
-</div>
 <p><strong>結構的強度來自形狀與力路徑，不是材料總量。</strong></p>
+<details class="fold"><summary>教師提問</summary><p>同樣多的材料，為什麼三角形比四邊形穩？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「桁架結構載重：斜撐才是主角」這個 lab。頁面上有這些控制項：「斜撐數量」滑桿（0–10 支）、「桿件厚度」滑桿（3–12 mm）、「載重」滑桿（1–60 kg）、「跨距」滑桿（40–160 cm），調整後畫面與量化結果會即時更新。學習目標是：比較斜撐數量與桿件粗細對桁架載重與變形的影響。要打破的誤解是：材料越多越堅固，堆滿就對了。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>竹籤或冰棒棍、熱熔膠、砝碼或水瓶、秤</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>熱熔膠小心燙；載重測試時手不要伸到結構下方。</p></section>
+</div>
 <p><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>

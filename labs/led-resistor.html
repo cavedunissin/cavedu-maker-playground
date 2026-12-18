@@ -6,13 +6,14 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
 <nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
 <main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
-<span class="tag" style="background:#b8860b">電路與電子</span>
-<h1>LED 電阻計算：歐姆定律保命</h1>
-<p class="lede"><strong>學習目標：</strong>用歐姆定律選出 LED 限流電阻，看電流與亮度。<br>
-<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>5V 接紅光 LED 不加電阻，為什麼一下就燒？</p>
-<div class="mis"><b>要打破的誤解：</b>LED 直接接電池就好，亮就代表沒問題。</div>
-<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
+<div class="labhero" style="background:#b8860b">
+<span class="tag" style="background:rgba(0,0,0,.28)">電路與電子</span>
+<h1>LED 電阻計算</h1>
+<p>用歐姆定律選出 LED 限流電阻，看電流與亮度。</p>
+<div class="chips"><span class="chip">建議 20 分鐘</span></div></div>
+<div class="mis"><b>先打破誤解：</b>LED 直接接電池就好，亮就代表沒問題。</div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">調電源、LED 顏色、目標電流與實際選用的標準電阻，看真實電流。</p>
 <div class="controls"><div class="ctl"><label for="vs">電源電壓<output id="vs-val"></output></label><input type="range" id="vs" min="3" max="12" step="0.5" value="5" data-unit=" V"></div>
 <div class="ctl"><label for="color">LED 顏色（順向電壓）</label><select id="color"><option value="2.0" selected>紅光 Vf=2.0V</option><option value="2.2">綠光 Vf=2.2V</option><option value="3.2">藍光 Vf=3.2V</option><option value="3.2">白光 Vf=3.2V</option></select></div>
@@ -21,14 +22,15 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「LED 電阻計算：歐姆定律保命」這個 lab。頁面上有這些控制項：「電源電壓」滑桿（3–12 V）、「LED 顏色（順向電壓）」選單（紅光 Vf=2.0V／綠光 Vf=2.2V／藍光 Vf=3.2V／白光 Vf=3.2V）、「目標電流」滑桿（5–30 mA）、「實際選用電阻」選單（47 Ω／100 Ω／150 Ω／220 Ω／330 Ω／470 Ω／1 kΩ），調整後畫面與量化結果會即時更新。學習目標是：用歐姆定律選出 LED 限流電阻，看電流與亮度。要打破的誤解是：LED 直接接電池就好，亮就代表沒問題。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
-<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
-<div class="two">
-<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>LED、電阻包、電池盒或 USB 5V、麵包板、三用電表</p></section>
-<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>先斷電再改線；LED 燒掉前會發燙，聞到味道立刻斷電。</p></section>
-</div>
 <p><strong>電阻不是配角，它決定 LED 的電流與壽命。</strong></p>
+<details class="fold"><summary>教師提問</summary><p>5V 接紅光 LED 不加電阻，為什麼一下就燒？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「LED 電阻計算：歐姆定律保命」這個 lab。頁面上有這些控制項：「電源電壓」滑桿（3–12 V）、「LED 顏色（順向電壓）」選單（紅光 Vf=2.0V／綠光 Vf=2.2V／藍光 Vf=3.2V／白光 Vf=3.2V）、「目標電流」滑桿（5–30 mA）、「實際選用電阻」選單（47 Ω／100 Ω／150 Ω／220 Ω／330 Ω／470 Ω／1 kΩ），調整後畫面與量化結果會即時更新。學習目標是：用歐姆定律選出 LED 限流電阻，看電流與亮度。要打破的誤解是：LED 直接接電池就好，亮就代表沒問題。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>LED、電阻包、電池盒或 USB 5V、麵包板、三用電表</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>先斷電再改線；LED 燒掉前會發燙，聞到味道立刻斷電。</p></section>
+</div>
 <p><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>

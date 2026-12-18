@@ -6,13 +6,14 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
 <nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
 <main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
-<span class="tag" style="background:#3f7d5a">感測與控制</span>
-<h1>伺服馬達角度：脈寬與扭力</h1>
-<p class="lede"><strong>學習目標：</strong>把 PWM 脈寬對應到角度，並檢查負載扭力夠不夠。<br>
-<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>手臂伸長兩倍，同樣重量為什麼伺服就撐不住？</p>
-<div class="mis"><b>要打破的誤解：</b>伺服想轉幾度就幾度，扭力不用管。</div>
-<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
+<div class="labhero" style="background:#3f7d5a">
+<span class="tag" style="background:rgba(0,0,0,.28)">感測與控制</span>
+<h1>伺服馬達角度</h1>
+<p>把 PWM 脈寬對應到角度，並檢查負載扭力夠不夠。</p>
+<div class="chips"><span class="chip">建議 20 分鐘</span></div></div>
+<div class="mis"><b>先打破誤解：</b>伺服想轉幾度就幾度，扭力不用管。</div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">調脈寬、負載與臂長，換伺服型號，看角度與扭力餘裕。</p>
 <div class="controls"><div class="ctl"><label for="pulse">控制脈寬<output id="pulse-val"></output></label><input type="range" id="pulse" min="400" max="2600" step="10" value="1500" data-unit=" µs"></div>
 <div class="ctl"><label for="load">臂端負載<output id="load-val"></output></label><input type="range" id="load" min="10" max="1000" step="10" value="200" data-unit=" g"></div>
@@ -21,14 +22,15 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「伺服馬達角度：脈寬與扭力」這個 lab。頁面上有這些控制項：「控制脈寬」滑桿（400–2600 µs）、「臂端負載」滑桿（10–1000 g）、「手臂長度」滑桿（2–20 cm）、「伺服型號」選單（SG90（1.8 kg·cm）／MG996R（9.4 kg·cm）／DS3218（20 kg·cm）），調整後畫面與量化結果會即時更新。學習目標是：把 PWM 脈寬對應到角度，並檢查負載扭力夠不夠。要打破的誤解是：伺服想轉幾度就幾度，扭力不用管。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
-<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
-<div class="two">
-<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>SG90 或 MG996R 伺服、Arduino、冰棒棍手臂、砝碼</p></section>
-<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>伺服堵轉會發熱耗電，發現卡住立刻斷電。</p></section>
-</div>
 <p><strong>角度由脈寬決定，能不能撐住由扭力決定。</strong></p>
+<details class="fold"><summary>教師提問</summary><p>手臂伸長兩倍，同樣重量為什麼伺服就撐不住？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「伺服馬達角度：脈寬與扭力」這個 lab。頁面上有這些控制項：「控制脈寬」滑桿（400–2600 µs）、「臂端負載」滑桿（10–1000 g）、「手臂長度」滑桿（2–20 cm）、「伺服型號」選單（SG90（1.8 kg·cm）／MG996R（9.4 kg·cm）／DS3218（20 kg·cm）），調整後畫面與量化結果會即時更新。學習目標是：把 PWM 脈寬對應到角度，並檢查負載扭力夠不夠。要打破的誤解是：伺服想轉幾度就幾度，扭力不用管。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>SG90 或 MG996R 伺服、Arduino、冰棒棍手臂、砝碼</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>伺服堵轉會發熱耗電，發現卡住立刻斷電。</p></section>
+</div>
 <p><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>

@@ -6,13 +6,14 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
 <nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
 <main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
-<span class="tag" style="background:#b8860b">電路與電子</span>
-<h1>PWM 調光調速：用開關騙眼睛</h1>
-<p class="lede"><strong>學習目標：</strong>理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。<br>
-<strong>建議時間：</strong>20 分鐘　<strong>教師提問：</strong>PWM 調暗的 LED，用手機慢動作拍會看到什麼？</p>
-<div class="mis"><b>要打破的誤解：</b>調光就是把電壓調小，跟水龍頭一樣。</div>
-<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
+<div class="labhero" style="background:#b8860b">
+<span class="tag" style="background:rgba(0,0,0,.28)">電路與電子</span>
+<h1>PWM 調光調速</h1>
+<p>理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。</p>
+<div class="chips"><span class="chip">建議 20 分鐘</span></div></div>
+<div class="mis"><b>先打破誤解：</b>調光就是把電壓調小，跟水龍頭一樣。</div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">調 duty cycle 與頻率，看波形、平均電壓、閃爍感與馬達轉速。</p>
 <div class="controls"><div class="ctl"><label for="duty">Duty cycle<output id="duty-val"></output></label><input type="range" id="duty" min="0" max="100" step="1" value="50" data-unit=" %"></div>
 <div class="ctl"><label for="freq">PWM 頻率<output id="freq-val"></output></label><input type="range" id="freq" min="10" max="5000" step="10" value="490" data-unit=" Hz"></div>
@@ -21,14 +22,15 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「PWM 調光調速：用開關騙眼睛」這個 lab。頁面上有這些控制項：「Duty cycle」滑桿（0–100 %）、「PWM 頻率」滑桿（10–5000 Hz）、「電源電壓」滑桿（3–12 V）、「負載」選單（LED 調光／直流馬達調速），調整後畫面與量化結果會即時更新。學習目標是：理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。要打破的誤解是：調光就是把電壓調小，跟水龍頭一樣。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
-<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
-<div class="two">
-<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>Arduino／micro:bit、LED、直流馬達、手機慢動作攝影</p></section>
-<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>馬達不要直接接微控制器腳位，要用驅動板；注意電源極性。</p></section>
-</div>
 <p><strong>PWM 不調電壓大小，它調「開的時間比例」，平均效果才是你要的。</strong></p>
+<details class="fold"><summary>教師提問</summary><p>PWM 調暗的 LED，用手機慢動作拍會看到什麼？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「PWM 調光調速：用開關騙眼睛」這個 lab。頁面上有這些控制項：「Duty cycle」滑桿（0–100 %）、「PWM 頻率」滑桿（10–5000 Hz）、「電源電壓」滑桿（3–12 V）、「負載」選單（LED 調光／直流馬達調速），調整後畫面與量化結果會即時更新。學習目標是：理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。要打破的誤解是：調光就是把電壓調小，跟水龍頭一樣。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>Arduino／micro:bit、LED、直流馬達、手機慢動作攝影</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>馬達不要直接接微控制器腳位，要用驅動板；注意電源極性。</p></section>
+</div>
 <p><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>

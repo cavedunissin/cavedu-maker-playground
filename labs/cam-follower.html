@@ -6,13 +6,14 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
 <nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
 <main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
-<span class="tag" style="background:#c75b26">機構與運動</span>
-<h1>凸輪與從動件：旋轉變升降</h1>
-<p class="lede"><strong>學習目標：</strong>看懂凸輪輪廓如何決定從動件的升程曲線與速度。<br>
-<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>哪種凸輪會讓從動件「慢慢升、突然掉」？用在哪裡？</p>
-<div class="mis"><b>要打破的誤解：</b>旋轉只能變旋轉，要升降就得用馬達正反轉。</div>
-<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
+<div class="labhero" style="background:#c75b26">
+<span class="tag" style="background:rgba(0,0,0,.28)">機構與運動</span>
+<h1>凸輪與從動件</h1>
+<p>看懂凸輪輪廓如何決定從動件的升程曲線與速度。</p>
+<div class="chips"><span class="chip">建議 25 分鐘</span></div></div>
+<div class="mis"><b>先打破誤解：</b>旋轉只能變旋轉，要升降就得用馬達正反轉。</div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">選凸輪型式、調升程與轉速，看輪廓（左）與升程曲線（右）一起變。</p>
 <div class="controls"><div class="ctl"><label for="type">凸輪型式</label><select id="type"><option value="ecc" selected>偏心圓（平滑升降）</option><option value="snail">蝸牛凸輪（慢升快降）</option><option value="lobe3">三葉凸輪（一圈升降三次）</option></select></div>
 <div class="ctl"><label for="lift">最大升程<output id="lift-val"></output></label><input type="range" id="lift" min="5" max="40" step="1" value="24" data-unit=" mm"></div>
@@ -21,14 +22,15 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「凸輪與從動件：旋轉變升降」這個 lab。頁面上有這些控制項：「凸輪型式」選單（偏心圓（平滑升降）／蝸牛凸輪（慢升快降）／三葉凸輪（一圈升降三次））、「最大升程」滑桿（5–40 mm）、「基圓半徑」滑桿（30–70 mm）、「轉速」滑桿（10–240 rpm），調整後畫面與量化結果會即時更新。學習目標是：看懂凸輪輪廓如何決定從動件的升程曲線與速度。要打破的誤解是：旋轉只能變旋轉，要升降就得用馬達正反轉。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
-<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
-<div class="two">
-<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>厚紙板或木片、竹籤軸、吸管從動件、剪刀</p></section>
-<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>剪厚紙板用力方向朝外；軸端磨平防刺。</p></section>
-</div>
 <p><strong>凸輪把「時間順序」刻進形狀裡，轉一圈就是一套動作程式。</strong></p>
+<details class="fold"><summary>教師提問</summary><p>哪種凸輪會讓從動件「慢慢升、突然掉」？用在哪裡？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「凸輪與從動件：旋轉變升降」這個 lab。頁面上有這些控制項：「凸輪型式」選單（偏心圓（平滑升降）／蝸牛凸輪（慢升快降）／三葉凸輪（一圈升降三次））、「最大升程」滑桿（5–40 mm）、「基圓半徑」滑桿（30–70 mm）、「轉速」滑桿（10–240 rpm），調整後畫面與量化結果會即時更新。學習目標是：看懂凸輪輪廓如何決定從動件的升程曲線與速度。要打破的誤解是：旋轉只能變旋轉，要升降就得用馬達正反轉。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>厚紙板或木片、竹籤軸、吸管從動件、剪刀</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>剪厚紙板用力方向朝外；軸端磨平防刺。</p></section>
+</div>
 <p><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>

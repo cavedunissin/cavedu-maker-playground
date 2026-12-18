@@ -6,13 +6,14 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html">CAVEDU Maker Playground</a>
 <nav><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground（姊妹站）</a></nav></div></header>
 <main>
-<p><a href="../index.html">← 回首頁（全部 labs）</a></p>
-<span class="tag" style="background:#2f6f8f">產品與使用者</span>
-<h1>使用者測試：觀察勝過詢問</h1>
-<p class="lede"><strong>學習目標：</strong>估算測試人數與方法對問題發現率的影響。<br>
-<strong>建議時間：</strong>25 分鐘　<strong>教師提問：</strong>測 5 個人能找到多少問題？測 30 人呢？</p>
-<div class="mis"><b>要打破的誤解：</b>問「你喜歡嗎」就是使用者測試。</div>
-<section class="panel"><h2 style="margin-top:0">動手調調看</h2>
+<p><a href="../index.html">← 回首頁（全部 labs）</a>　<a href="../projects.html">天馬行空專題牆 →</a></p>
+<div class="labhero" style="background:#2f6f8f">
+<span class="tag" style="background:rgba(0,0,0,.28)">產品與使用者</span>
+<h1>使用者測試</h1>
+<p>估算測試人數與方法對問題發現率的影響。</p>
+<div class="chips"><span class="chip">建議 25 分鐘</span></div></div>
+<div class="mis"><b>先打破誤解：</b>問「你喜歡嗎」就是使用者測試。</div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <p class="hint">調受測人數、方法與任務難度，看預估問題發現率與成本。</p>
 <div class="controls"><div class="ctl"><label for="n">受測人數<output id="n-val"></output></label><input type="range" id="n" min="1" max="30" step="1" value="5" data-unit=" 人"></div>
 <div class="ctl"><label for="method">測試方法</label><select id="method"><option value="observe" selected>觀察任務操作</option><option value="think">放聲思考法</option><option value="ask">問卷問喜好</option></select></div>
@@ -20,14 +21,15 @@
 <canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
-<section class="panel"><h2 style="margin-top:0">用 AI 延伸學習</h2>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「使用者測試：觀察勝過詢問」這個 lab。頁面上有這些控制項：「受測人數」滑桿（1–30 人）、「測試方法」選單（觀察任務操作／放聲思考法／問卷問喜好）、「每人測試時間」滑桿（5–60 分鐘），調整後畫面與量化結果會即時更新。學習目標是：估算測試人數與方法對問題發現率的影響。要打破的誤解是：問「你喜歡嗎」就是使用者測試。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
-<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></section>
-<div class="two">
-<section class="panel"><h2 style="margin-top:0">真的要做：材料清單</h2><p>原型、任務卡、觀察紀錄表、計時器</p></section>
-<section class="panel"><h2 style="margin-top:0">安全提醒</h2><p>先取得同意再記錄；不引導、不責怪受測者。</p></section>
-</div>
 <p><strong>看使用者怎麼做，比聽他說喜歡什麼更接近真相。</strong></p>
+<details class="fold"><summary>教師提問</summary><p>測 5 個人能找到多少問題？測 30 人呢？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「使用者測試：觀察勝過詢問」這個 lab。頁面上有這些控制項：「受測人數」滑桿（1–30 人）、「測試方法」選單（觀察任務操作／放聲思考法／問卷問喜好）、「每人測試時間」滑桿（5–60 分鐘），調整後畫面與量化結果會即時更新。學習目標是：估算測試人數與方法對問題發現率的影響。要打破的誤解是：問「你喜歡嗎」就是使用者測試。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>原型、任務卡、觀察紀錄表、計時器</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>先取得同意再記錄；不引導、不責怪受測者。</p></section>
+</div>
 <p><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>

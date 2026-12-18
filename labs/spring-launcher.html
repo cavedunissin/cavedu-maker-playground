@@ -36,21 +36,68 @@
 </main>
 <script src="../assets/lab.js"></script>
 <script>
-function update(){var k=v("k"),x=v("x")/100,m=v("m")/1000,th=v("ang")*Math.PI/180;var eta=0.8;
- var E=0.5*k*x*x,vel=Math.sqrt(2*E*eta/m),range=vel*vel*Math.sin(2*th)/9.8,hmax=Math.pow(vel*Math.sin(th),2)/(2*9.8);
- var force=k*x,safe=range*1.5+2;
- var pts=[];for(var i=0;i<=60;i++){var t=i/60;pts.push(range*t)} // x positions
- clear();var Lx=70,B=300,Rx=680,T=50;var maxR=Math.max(10,range*1.15),maxH=Math.max(3,hmax*1.3);
- line(Lx,B,Rx,B,"#8a5a33",3);ctx.strokeStyle="#c75b26";ctx.lineWidth=3;ctx.beginPath();
+function playBtn(label,cb){var b=document.createElement("button");b.type="button";b.className="copybtn";b.textContent=label;
+ b.style.cssText="font-size:1.05rem;padding:10px 22px;margin:6px 0";b.onclick=function(){cb(b)};
+ document.querySelector(".controls").appendChild(b);return b}
+
+var state="ready",tAnim=0,lastT=0,mkey="";
+playBtn("🚀 發射！",function(b){if(state!=="fly"){state="compress";tAnim=0;b.textContent="🚀 發射！"}});
+function springCoil(x1,y1,x2,y2,coils,amp,color){ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();
+ var dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy,py=ux;
+ for(var i=0;i<=coils*8;i++){var t=i/(coils*8),off=(i===0||i===coils*8)?0:Math.sin(t*coils*2*Math.PI)*amp;
+  var x=x1+dx*t+px*off,y=y1+dy*t+py*off;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+function update(){var k=v("k"),x=v("x")/100,m=v("m")/1000,ang=v("ang"),th=ang*Math.PI/180;var eta=0.8;
+ var E=0.5*k*x*x,vel=Math.sqrt(2*E*eta/m),range=vel*vel*Math.sin(2*th)/9.8;
+ var hmax=Math.pow(vel*Math.sin(th),2)/(2*9.8),force=k*x,safe=range*1.5+2;
+ clear();var Lx=92,B=302,Rx=684,T=46;
+ var maxR=Math.max(10,safe*1.05),maxH=Math.max(3,hmax*1.35);
+ function SX(px){return Lx+(Rx-Lx)*px/maxR} function SY(py){return B-(B-T)*py/maxH}
+ // 安全區
+ rect(SX(range),B-6,SX(safe)-SX(range),6,"#f2b134");
+ txt("安全距離 "+fmt(safe,1)+" m 內不站人",SX((range+safe)/2),B+26,"#9a4416","center",13);
+ line(Lx,B,Rx,B,"#8a5a33",4);
+ for(var gx=0;gx<=maxR;gx+=2){line(SX(gx),B,SX(gx),B+7,"#8a5a33",2);txt(gx+"m",SX(gx),B+22,"#6f6259","center",11)}
+ // 預測軌跡（虛線）
+ ctx.strokeStyle="rgba(214,60,20,.5)";ctx.lineWidth=2.5;ctx.setLineDash([7,6]);ctx.beginPath();
  for(var j=0;j<=60;j++){var px=range*j/60,py=px*Math.tan(th)-9.8*px*px/(2*vel*vel*Math.cos(th)*Math.cos(th));
-  var X=Lx+(Rx-Lx)*px/maxR,Y=B-(B-T)*Math.max(0,py)/maxH;j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();
- circ(Lx,B,8,"#2b2622");txt("發射器",Lx-10,B+26);var landX=Lx+(Rx-Lx)*range/maxR;
- line(landX,B-16,landX,B,"#b23a2a",3);txt("落點 "+fmt(range,1)+" m",landX-30,B+26,"#b23a2a");
- txt("最高點 "+fmt(hmax,1)+" m",360,T+6,"#2f6f8f","center");
- metrics([["彈簧位能 ½kx²",fmt(E,2)+" J"],["初速（效率 80%）",fmt(vel,1)+" m/s"],
-  ["射程",fmt(range,1)+" m"],["拉力（壓到底）",fmt(force,0)+" N"],["建議安全距離",fmt(safe,1)+" m"]]);
- verdict(force>120?"壓到底要 "+fmt(force,0)+" N（約 "+fmt(force/9.8,0)+" kg），手拉不動也危險——換軟一點的彈簧或加槓桿。":
-  "射程約 "+fmt(range,1)+" m，場地至少留 "+fmt(safe,1)+" m；壓縮量加倍，能量變 4 倍。",force>120?"bad":"");
+  var X=SX(px),Y=SY(Math.max(0,py));j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();ctx.setLineDash([]);
+ // 發射器：底座+斜管+彈簧
+ var comp=state==="compress"?Math.min(1,tAnim/0.7):state==="ready"?0.55:0;
+ var tubeLen=64,tx=Lx+Math.cos(th)*tubeLen,ty=B-Math.sin(th)*tubeLen;
+ line(Lx-26,B,Lx+30,B,"#6f6259",8);
+ ctx.strokeStyle="#1668b4";ctx.lineWidth=15;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(Lx,B);ctx.lineTo(tx,ty);ctx.stroke();ctx.lineCap="butt";
+ var back=comp*x*220; // 壓縮位移 px（示意）
+ var bx=tx-Math.cos(th)*(8+back),by=ty+Math.sin(th)*(8+back);
+ springCoil(Lx+Math.cos(th)*8,B-Math.sin(th)*8,bx,by,7,9,"#1e8a4c");
+ txt("彈簧 k="+fmt(k,0),Lx-6,B-58,"#1e8a4c","left",13);
+ txt(ang+"°",Lx+44,B-8,"#1668b4","left",14);
+ // 球：待發 / 飛行
+ var ballX,ballY;
+ if(state==="fly"){var t=tAnim,px2=vel*Math.cos(th)*t,py2=vel*Math.sin(th)*t-4.9*t*t;
+  if(py2<=0&&t>0.1){state="landed";tAnim=0;px2=range;py2=0}
+  ballX=SX(px2);ballY=SY(Math.max(0,py2));
+  // 尾跡
+  ctx.strokeStyle="#d63c14";ctx.lineWidth=3;ctx.beginPath();
+  for(var s2=0;s2<=20;s2++){var tt=t*s2/20,qx=vel*Math.cos(th)*tt,qy=Math.max(0,vel*Math.sin(th)*tt-4.9*tt*tt);
+   s2?ctx.lineTo(SX(qx),SY(qy)):ctx.moveTo(SX(qx),SY(qy))}ctx.stroke();
+  txt(fmt(px2,1)+" m",ballX,ballY-22,"#d63c14","center",14);
+ }else{ballX=bx+Math.cos(th)*12;ballY=by-Math.sin(th)*12;
+  if(state==="landed"){ballX=SX(range);ballY=B-11;txt("落點 "+fmt(range,1)+" m 🎯",ballX,B-30,"#d63c14","center",15)}}
+ circ(ballX,ballY,11,"#d63c14","#7a1f0d");circ(ballX-3,ballY-3,3.5,"#ffb59d");
+ txt(state==="compress"?"壓縮中…儲能 ½kx²":state==="fly"?"飛行中！初速 "+fmt(vel,1)+" m/s":
+     state==="landed"?"落地！再按發射玩一次":"調好參數，按「發射！」",360,34,"#9a4416","center",16);
+ var key=[k,x,m,ang].join(",");
+ if(key!==mkey){mkey=key;
+  metrics([["彈簧位能 ½kx²",fmt(E,2)+" J"],["初速（效率 80%）",fmt(vel,1)+" m/s"],
+   ["射程",fmt(range,1)+" m"],["最高點",fmt(hmax,1)+" m"],["壓到底拉力",fmt(force,0)+" N"]]);
+  verdict(force>120?"壓到底要 "+fmt(force,0)+" N（約 "+fmt(force/9.8,0)+" kg），手拉不動也危險——換軟彈簧或加槓桿。":
+   "射程約 "+fmt(range,1)+" m，場地留 "+fmt(safe,1)+" m；壓縮量加倍，能量變 4 倍，射程約變 4 倍。",force>120?"bad":"");}
 }
+function frame(ts){var dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;tAnim+=dt;
+ if(state==="compress"&&tAnim>=0.7){state="fly";tAnim=0}
+ if(state==="landed"&&tAnim>2.2){state="ready";tAnim=0}
+ update();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 </script>
 </body></html>

@@ -36,19 +36,59 @@
 </main>
 <script src="../assets/lab.js"></script>
 <script>
-function update(){var kg=v("kg"),n=v("n"),h=v("h"),eff=v("eff")/100;var W=kg*9.8;
- var effTotal=Math.pow(eff,Math.ceil(n/2));var pull=W/(n*effTotal);var rope=h*n;
- var workOut=W*h,workIn=pull*rope;
- clear();var topY=56;rect(120,34,480,14,"#8a5a33");txt("固定樑",600,46,"#8a5a33");
- var loadY=270,x0=200,dx=320/Math.max(1,n);
- for(var i=0;i<n;i++){var x=x0+i*dx;line(x,topY,x,loadY-26,i%2?"#b8860b":"#c75b26",2.5)}
- circ(x0+(n-1)*dx/2,loadY-26,17,"#f6ecdd","#2b2622");
- rect(x0+(n-1)*dx/2-52,loadY,104,52,"#c75b26");txt(kg+" kg",x0+(n-1)*dx/2,loadY+33,"#fff","center",17);
- line(x0+(n-1)*dx,topY,640,120,"#3f7d5a",2.5);txt("拉力 "+fmt(pull,0)+" N",648,116,"#3f7d5a");
- txt("支撐繩 "+n+" 段",x0,topY-8,"#c75b26");
- metrics([["載重重量",fmt(W,0)+" N"],["需要拉力",fmt(pull,1)+" N（約 "+fmt(pull/9.8,1)+" kg）"],
-  ["要拉的繩長",fmt(rope,1)+" m"],["做功 輸入 vs 輸出",fmt(workIn,0)+" J vs "+fmt(workOut,0)+" J"]]);
- verdict("拉力省到 1/"+n+" 左右，但繩子要拉 "+n+" 倍長；輸入功還比輸出多 "+fmt(workIn-workOut,0)+" J，摩擦吃掉的。",n===1?"warn":"");
+function playBtn(label,cb){var b=document.createElement("button");b.type="button";b.className="copybtn";b.textContent=label;
+ b.style.cssText="font-size:1.05rem;padding:10px 22px;margin:6px 0";b.onclick=function(){cb(b)};
+ document.querySelector(".controls").appendChild(b);return b}
+
+var playing=true,prog=0,dir=1,lastT=0,mkey="";
+playBtn("⏸ 暫停拉繩",function(b){playing=!playing;b.textContent=playing?"⏸ 暫停拉繩":"▶ 開始拉繩"});
+function wheel(x,y,r,ang,color){circ(x,y,r,"#f6ecdd",color);ctx.lineWidth=4;ctx.strokeStyle=color;
+ ctx.beginPath();ctx.arc(x,y,r-4,0,7);ctx.stroke();
+ for(var i=0;i<4;i++){var a=ang+i*Math.PI/2;line(x,y,x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5),color,3)}
+ circ(x,y,5,"#2b1d12")}
+function update(){var kg=v("kg"),n=Math.round(v("n")),h=v("h"),eff=v("eff")/100;var W=kg*9.8;
+ var pulleys=Math.ceil(n/2),effTotal=Math.pow(eff,pulleys);
+ var pull=W/(n*effTotal),rope=h*n,workOut=W*h,workIn=pull*rope;
+ clear();
+ // 天花板樑
+ rect(60,26,600,18,"#8a5a33");for(var hx=80;hx<650;hx+=36)line(hx,26,hx-12,10,"#c9a876",3);
+ txt("固定樑（天花板）",360,20,"#8a5a33","center",13);
+ var liftPx=prog*86; // 動畫吊起高度 px
+ var topY=78,botY=252-liftPx;
+ var cx=300,spread=Math.min(46,300/Math.max(2,n)),x0=cx-spread*(n-1)/2;
+ var xs=[];for(var i=0;i<n;i++)xs.push(x0+i*spread);
+ // 繩索：段段相連，虛線流動表示拉繩
+ ctx.strokeStyle="#b8860b";ctx.lineWidth=3.5;ctx.setLineDash([9,6]);ctx.lineDashOffset=-prog*260;
+ ctx.beginPath();ctx.moveTo(xs[0],44);
+ for(var i2=0;i2<n;i2++){ctx.lineTo(xs[i2],botY-24);if(i2<n-1)ctx.lineTo(xs[i2+1],topY)}
+ ctx.lineTo(612,150);ctx.stroke();ctx.setLineDash([]);
+ // 定滑輪（上排）與動滑輪（下排，隨載重升降）
+ for(var i3=0;i3<n;i3+=2)wheel(xs[i3],topY,19,prog*4,"#1668b4");
+ for(var i4=1;i4<n;i4+=2)wheel(xs[i4],botY-24,19,-prog*4,"#d63c14");
+ if(n===1)wheel(xs[0],topY,19,prog*4,"#1668b4");
+ txt("藍＝定滑輪（只改方向）",86,84,"#1668b4","left",14);
+ txt("紅＝動滑輪（跟著載重走，省力）",86,108,"#d63c14","left",14);
+ // 載重
+ var loadY=n===1?botY-10:botY+6;
+ rect(cx-58,loadY,116,56,"#c75b26");rect(cx-58,loadY,116,12,"#9a4416");
+ txt(kg+" kg",cx,loadY+38,"#fff","center",19);
+ line(cx,loadY-14,cx,loadY,"#2b2622",4);
+ // 拉力端
+ txt("👋 拉力 "+fmt(pull,0)+" N",612,140,"#1e8a4c","center",16);
+ txt("（約 "+fmt(pull/9.8,1)+" kg 的力）",612,162,"#1e8a4c","center",13);
+ txt("支撐繩 "+n+" 段 → 拉力約 1/"+n,360,338,"#9a4416","center",16);
+ // 高度標尺
+ line(120,loadY+56,120,308,"#6f6259",2);txt("已吊起 "+fmt(prog*h,2)+" / "+fmt(h,1)+" m",126,(loadY+308)/2,"#6f6259","left",13);
+ var key=[kg,n,h,eff].join(",");
+ if(key!==mkey){mkey=key;
+  metrics([["載重重量",fmt(W,0)+" N"],["需要拉力",fmt(pull,1)+" N"],
+   ["要拉的繩長",fmt(rope,1)+" m"],["做功 輸入 vs 輸出",fmt(workIn,0)+" J vs "+fmt(workOut,0)+" J"]]);
+  verdict(n===1?"只有定滑輪：拉力不省（還多摩擦），好處是往下拉比較順手。加動滑輪才省力。":
+   "支撐繩 "+n+" 段，拉力省到約 1/"+n+"；代價是繩子要拉 "+n+" 倍長，功一點沒省，摩擦還多吃 "+fmt(workIn-workOut,0)+" J。",n===1?"warn":"");}
 }
+function frame(ts){var dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;
+ if(playing){prog+=dir*dt*0.22;if(prog>1){prog=1;dir=-1}if(prog<0){prog=0;dir=1}}
+ update();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 </script>
 </body></html>

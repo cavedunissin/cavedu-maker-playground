@@ -143,28 +143,56 @@ lab(slug="four-bar-linkage",cat="mech",title="四連桿機構：桿長決定軌�
  hint="拖動四支桿長與曲柄角度，看連桿點（紅點）掃出的軌跡與死點。",
  controls=[R("a","曲柄 a",20,90,1,40," mm"),R("b","連桿 b",60,180,1,120," mm"),R("c","搖桿 c",40,140,1,90," mm"),R("d","機架 d（兩固定軸距離）",80,180,1,130," mm"),R("ang","曲柄角度",0,360,1,40,"°")],
  js=r"""
+function playBtn(label,cb){var b=document.createElement("button");b.type="button";b.className="copybtn";b.textContent=label;
+ b.style.cssText="font-size:1.05rem;padding:10px 22px;margin:6px 0";b.onclick=function(){cb(b)};
+ document.querySelector(".controls").appendChild(b);return b}
+
+var playing=true,angState=40,lastT=0,mkey="";
+var COL={a:"#d63c14",b:"#1e8a4c",c:"#1668b4",d:"#7a4a21"};
+playBtn("⏸ 暫停運轉",function(b){playing=!playing;b.textContent=playing?"⏸ 暫停運轉":"▶ 開始運轉"});
 function solve(a,b,c,d,th){var ax=a*Math.cos(th),ay=a*Math.sin(th);var dx=d-ax,dy=-ay;var dist=Math.hypot(dx,dy);
  if(dist>b+c||dist<Math.abs(b-c)||dist===0)return null;var t=(b*b-c*c+dist*dist)/(2*dist);var h=Math.sqrt(Math.max(0,b*b-t*t));
  var ux=dx/dist,uy=dy/dist;return{ax:ax,ay:ay,bx:ax+t*ux-h*uy,by:ay+t*uy+h*ux}}
-function update(){var a=v("a"),b=v("b"),c=v("c"),d=v("d"),th=v("ang")*Math.PI/180;
+function bar(x1,y1,x2,y2,color,label){line(x1,y1,x2,y2,color,11);line(x1,y1,x2,y2,"rgba(255,255,255,.35)",3);
+ circ(x1,y1,8,"#fffdf8",color);circ(x2,y2,8,"#fffdf8",color);
+ var mx=(x1+x2)/2,my=(y1+y2)/2;circ(mx,my,13,color);txt(label,mx,my+6,"#fff","center",16)}
+function update(){var a=v("a"),b=v("b"),c=v("c"),d=v("d"),th=angState*Math.PI/180;
  var lens=[a,b,c,d].slice().sort(function(x,y){return x-y});var grashof=lens[0]+lens[3]<=lens[1]+lens[2];
- var ok=0,rock=[];for(var i=0;i<360;i++){var s=solve(a,b,c,d,i*Math.PI/180);if(s){ok++;rock.push(Math.atan2(s.by,s.bx-d)*180/Math.PI)}}
- var swing=rock.length?Math.max.apply(null,rock)-Math.min.apply(null,rock):0;
- clear();var ox=150,oy=210,sc=1.55;
- ctx.strokeStyle="#c75b26";ctx.lineWidth=2;ctx.beginPath();var started=false;
+ var ok=0;for(var i=0;i<360;i++)if(solve(a,b,c,d,i*Math.PI/180))ok++;
+ clear();var ox=150,oy=225,sc=1.5;
+ // 軌跡
+ ctx.strokeStyle="rgba(214,60,20,.55)";ctx.lineWidth=2.5;ctx.setLineDash([6,5]);ctx.beginPath();var started=false;
  for(var j=0;j<=360;j+=2){var s2=solve(a,b,c,d,j*Math.PI/180);if(!s2){started=false;continue}
-  var mx=ox+sc*(s2.ax+s2.bx)/2,my=oy-sc*(s2.ay+s2.by)/2;started?ctx.lineTo(mx,my):ctx.moveTo(mx,my);started=true}ctx.stroke();
+  var mx=ox+sc*(s2.ax+s2.bx)/2,my=oy-sc*(s2.ay+s2.by)/2;started?ctx.lineTo(mx,my):ctx.moveTo(mx,my);started=true}
+ ctx.stroke();ctx.setLineDash([]);
+ // 機架 d（地面）
+ rect(ox-34,oy+16,sc*d+68,12,"#c9a876");
+ bar(ox,oy,ox+sc*d,oy,COL.d,"d");
  var s=solve(a,b,c,d,th);
- circ(ox,oy,7,"#2b2622");circ(ox+sc*d,oy,7,"#2b2622");txt("固定軸",ox,oy+30);txt("固定軸",ox+sc*d-20,oy+30);
- if(s){line(ox,oy,ox+sc*s.ax,oy-sc*s.ay,"#b8860b",6);line(ox+sc*s.ax,oy-sc*s.ay,ox+sc*s.bx,oy-sc*s.by,"#3f7d5a",6);
-  line(ox+sc*s.bx,oy-sc*s.by,ox+sc*d,oy,"#2f6f8f",6);circ(ox+sc*(s.ax+s.bx)/2,oy-sc*(s.ay+s.by)/2,7,"#b23a2a");
-  txt("連桿中點軌跡（橘線）",430,40,"#c75b26")}else txt("此角度組裝不起來（死點／無解）",300,60,"#b23a2a","center",17);
- metrics([["Grashof 條件 s+l ≤ p+q",(lens[0]+lens[3])+" ≤ "+(lens[1]+lens[2])+(grashof?" 成立":" 不成立")],
-  ["曲柄可達角度比例",fmt(ok/3.6,0)+" %"],["搖桿擺角範圍",fmt(swing,1)+"°"],
-  ["最短桿",fmt(lens[0],0)+" mm（"+(lens[0]===a?"曲柄":lens[0]===d?"機架":"其他桿")+"）"]]);
- verdict(grashof&&ok>350?"Grashof 成立且最短桿可整圈轉：這是曲柄搖桿機構，馬達可以直接帶。":
-  ok<360?"有些角度組裝不起來——這就是死點，實作時會卡住或需要飛輪／彈簧幫忙過點。":"可動，但搖桿只擺不轉，適合雨刷、搖頭風扇這類往復運動。",ok<300?"bad":ok<360?"warn":"");
+ if(s){
+  bar(ox+sc*s.bx,oy-sc*s.by,ox+sc*d,oy,COL.c,"c");
+  bar(ox+sc*s.ax,oy-sc*s.ay,ox+sc*s.bx,oy-sc*s.by,COL.b,"b");
+  bar(ox,oy,ox+sc*s.ax,oy-sc*s.ay,COL.a,"a");
+  circ(ox+sc*(s.ax+s.bx)/2,oy-sc*(s.ay+s.by)/2,7,"#d63c14","#fff");
+ }else txt("此角度組裝不起來（死點）",360,70,"#b23a2a","center",18);
+ // 圖例：顏色對應
+ var names=[["a","曲柄 a "+a+" mm"],["b","連桿 b "+b+" mm"],["c","搖桿 c "+c+" mm"],["d","機架 d "+d+" mm"]];
+ names.forEach(function(n,i){var x=470,y=44+i*30;circ(x,y-5,11,COL[n[0]]);txt(n[0],x,y+1,"#fff","center",13);
+  txt(n[1],x+20,y+1,COL[n[0]],"left",15)});
+ txt("紅點＝連桿中點，虛線＝它的軌跡",470,44+4*30+6,"#6f6259","left",13);
+ var key=[a,b,c,d].join(",");
+ if(key!==mkey){mkey=key;
+  metrics([["Grashof s+l ≤ p+q",(lens[0]+lens[3])+" ≤ "+(lens[1]+lens[2])+(grashof?" 成立":" 不成立")],
+   ["曲柄可達角度",fmt(ok/3.6,0)+" %"],["目前曲柄角度",fmt(angState,0)+"°"]]);
+  verdict(grashof&&ok>350?"四根桿顏色對照圖例看：紅色曲柄 a 整圈轉，藍色搖桿 c 來回擺——雨刷、搖頭風扇就是它。":
+   ok<360?"有些角度組裝不起來（死點），動畫會卡住——實作要飛輪或彈簧幫忙過點。":"可動，但搖桿只擺不轉。",ok<300?"bad":ok<360?"warn":"");}
 }
+function frame(ts){var dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;
+ if(playing){angState=(angState+dt*70)%360;var el=document.getElementById("ang");
+  if(el){el.value=angState;var o=document.getElementById("ang-val");if(o)o.textContent=Math.round(angState)+"°"}}
+ update();requestAnimationFrame(frame)}
+document.addEventListener("input",function(e){if(e.target.id==="ang")angState=parseFloat(e.target.value)});
+requestAnimationFrame(frame);
 """)
 
 lab(slug="gear-ratio-torque",cat="mech",title="齒輪比與扭力：快與力只能換",
@@ -175,18 +203,58 @@ lab(slug="gear-ratio-torque",cat="mech",title="齒輪比與扭力：快與力只
  hint="換主動／從動齒數，看輸出轉速與扭力如何此消彼長（含 92% 傳動效率）。",
  controls=[R("z1","主動齒輪齒數",8,40,1,12," 齒"),R("z2","從動齒輪齒數",8,60,1,36," 齒"),R("rpm","馬達轉速",60,600,10,300," rpm"),R("tq","馬達扭力",0.1,2,0.1,0.5," N·m")],
  js=r"""
-function gear(x,y,r,teeth,color,phase){circ(x,y,r,color+"33",color);for(var i=0;i<teeth;i++){var t=phase+i/teeth*2*Math.PI;
- line(x+Math.cos(t)*(r-4),y+Math.sin(t)*(r-4),x+Math.cos(t)*(r+7),y+Math.sin(t)*(r+7),color,3)}circ(x,y,7,color)}
-function update(){var z1=v("z1"),z2=v("z2"),rpm=v("rpm"),tq=v("tq");var ratio=z2/z1,eff=0.92;
- var outRpm=rpm/ratio,outTq=tq*ratio*eff,pIn=tq*rpm*2*Math.PI/60,pOut=outTq*outRpm*2*Math.PI/60;
- clear();var r1=28+z1*1.5,r2=28+z2*1.5;gear(190,180,r1,z1,"#b8860b",0.3);gear(190+r1+r2+12,180,r2,z2,"#c75b26",-0.3/ratio);
- txt("主動 "+z1+" 齒",190,180+r1+34,"#2b2622","center");txt("從動 "+z2+" 齒",190+r1+r2+12,180+r2+34,"#2b2622","center");
- txt("↻",190,60,"#b8860b","center",30);txt("↺",190+r1+r2+12,60,"#c75b26","center",30);
- metrics([["減速比（從動/主動）",fmt(ratio,2)+" : 1"],["輸出轉速",fmt(outRpm,0)+" rpm"],
-  ["輸出扭力（含效率 92%）",fmt(outTq,2)+" N·m"],["功率 輸入→輸出",fmt(pIn,1)+" W → "+fmt(pOut,1)+" W"]]);
- verdict(ratio>1?"減速增扭：轉速變慢 "+fmt(ratio,1)+" 倍，扭力約變大 "+fmt(ratio*eff,1)+" 倍，適合爬坡、載重。":
-  ratio<1?"增速減扭：轉得快但沒力，適合風扇、競速，負載太重會堵轉。":"1:1 只改變方向，速度扭力都不變。",ratio<0.5?"warn":"");
+function playBtn(label,cb){var b=document.createElement("button");b.type="button";b.className="copybtn";b.textContent=label;
+ b.style.cssText="font-size:1.05rem;padding:10px 22px;margin:6px 0";b.onclick=function(){cb(b)};
+ document.querySelector(".controls").appendChild(b);return b}
+
+var playing=true,phase=0,lastT=0,mkey="";
+playBtn("⏸ 暫停轉動",function(b){playing=!playing;b.textContent=playing?"⏸ 暫停轉動":"▶ 開始轉動"});
+function gearDraw(x,y,r,teeth,color,ang,label){
+ ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+ var ro=r+Math.max(5,r*0.14),ri=r-Math.max(4,r*0.11),step=2*Math.PI/teeth;
+ ctx.beginPath();
+ for(var i=0;i<teeth;i++){var a=i*step;
+  var pts=[[ri,a],[ro,a+step*0.18],[ro,a+step*0.42],[ri,a+step*0.6]];
+  pts.forEach(function(q,j){var px=Math.cos(q[1])*q[0],py=Math.sin(q[1])*q[0];(i===0&&j===0)?ctx.moveTo(px,py):ctx.lineTo(px,py)});}
+ ctx.closePath();var g=ctx.createRadialGradient(-r*0.3,-r*0.3,r*0.1,0,0,ro);
+ g.addColorStop(0,"#fff3d6");g.addColorStop(0.55,color);g.addColorStop(1,"#7a3c14");
+ ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="#5b3418";ctx.lineWidth=2;ctx.stroke();
+ circ(0,0,r*0.72,"rgba(255,253,248,.35)","rgba(91,52,24,.5)");
+ for(var k=0;k<5;k++){var sa=k/5*2*Math.PI;circ(Math.cos(sa)*r*0.45,Math.sin(sa)*r*0.45,Math.max(4,r*0.13),"#fffdf8","rgba(91,52,24,.6)")}
+ circ(0,0,Math.max(7,r*0.2),"#8a5a33","#4a2c14");circ(0,0,3.5,"#2b1d12");
+ line(0,0,r*0.68,0,"#b23a2a",4);circ(r*0.68,0,4,"#b23a2a");
+ ctx.restore();
+ // 軸承座
+ ctx.fillStyle="#6f6259";ctx.fillRect(x-16,y+ro+2,32,10);ctx.fillRect(x-4,y+ro+12,8,26);
+ txt(label,x,y+ro+58,"#2b2622","center",14);
 }
+function update(){var z1=v("z1"),z2=v("z2"),rpm=v("rpm"),tq=v("tq");
+ var z3=12,z4=36,ratio1=z2/z1,ratio2=z4/z3,ratio=ratio1*ratio2,eff=Math.pow(0.92,2);
+ var outRpm=rpm/ratio,outTq=tq*ratio*eff;
+ clear();
+ var sc=Math.min(1.25,560/(z1+z2+z3+z4)); // px per tooth-ish
+ var r1=z1*sc,r2=z2*sc,r3=z3*sc,r4=z4*sc,y=168;
+ var x1=96,x2=x1+r1+r2,x3=x2+r3+r4;
+ // 底座
+ rect(40,300,640,14,"#8a5a33");txt("三根軸、兩級減速（概念示範）",360,42,"#9a4416","center",16);
+ gearDraw(x2,y,r2,z2,"#e08a3c",-phase/ratio1+Math.PI/z2,"軸2 中間 "+z2+" 齒");
+ gearDraw(x2,y,r3,z3,"#3f7d5a",-phase/ratio1,""); // 同軸小齒輪（前層）
+ gearDraw(x1,y,r1,z1,"#f2b134",phase,"軸1 馬達 "+z1+" 齒");
+ gearDraw(x3,y,r4,z4,"#2f6f8f",phase/ratio,"軸3 輸出 "+z4+" 齒");
+ txt("同軸小齒輪 "+z3+" 齒",x2,86,"#3f7d5a","center",13);
+ txt("↻ "+fmt(rpm,0)+" rpm",x1,64,"#b8860b","center",15);
+ txt("↻ "+fmt(outRpm,0)+" rpm",x3,64,"#2f6f8f","center",15);
+ var key=[z1,z2,rpm,tq].join(",");
+ if(key!==mkey){mkey=key;
+  metrics([["第一級減速",fmt(ratio1,2)+" : 1"],["第二級減速",fmt(ratio2,2)+" : 1"],
+   ["總減速比",fmt(ratio,1)+" : 1"],["輸出轉速",fmt(outRpm,0)+" rpm"],
+   ["輸出扭力（兩級效率 85%）",fmt(outTq,2)+" N·m"]]);
+  verdict("馬達轉 "+fmt(ratio,1)+" 圈，輸出軸才轉 1 圈；扭力約放大 "+fmt(ratio*eff,1)+" 倍。齒輪箱就是這樣一級一級疊出來的——爬坡車要大減速比，競速車反過來。",ratio<2?"warn":"");}
+}
+function frame(ts){var dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;
+ if(playing)phase+=dt*v("rpm")*2*Math.PI/60*0.35; // 放慢看得清嚙合
+ update();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 """)
 
 lab(slug="cam-follower",cat="mech",title="凸輪與從動件：旋轉變升降",
@@ -198,27 +266,63 @@ lab(slug="cam-follower",cat="mech",title="凸輪與從動件：旋轉變升降",
  controls=[S("type","凸輪型式",[["ecc","偏心圓（平滑升降）"],["snail","蝸牛凸輪（慢升快降）"],["lobe3","三葉凸輪（一圈升降三次）"]]),
   R("lift","最大升程",5,40,1,24," mm"),R("base","基圓半徑",30,70,1,45," mm"),R("rpm","轉速",10,240,5,60," rpm")],
  js=r"""
+function playBtn(label,cb){var b=document.createElement("button");b.type="button";b.className="copybtn";b.textContent=label;
+ b.style.cssText="font-size:1.05rem;padding:10px 22px;margin:6px 0";b.onclick=function(){cb(b)};
+ document.querySelector(".controls").appendChild(b);return b}
+
+var playing=true,phase=0,lastT=0,mkey="";
+playBtn("⏸ 暫停轉動",function(b){playing=!playing;b.textContent=playing?"⏸ 暫停轉動":"▶ 按下去轉起來"});
 function liftAt(type,th,L){th=((th%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
  if(type==="ecc")return L*(1-Math.cos(th))/2;
  if(type==="lobe3")return L*(1-Math.cos(3*th))/2;
  return th<5.6?L*th/5.6:L*(1-(th-5.6)/(2*Math.PI-5.6))}
 function update(){var type=sv("type"),L=v("lift"),base=v("base"),rpm=v("rpm");var om=rpm*2*Math.PI/60;
- var vmax=0;for(var i=0;i<720;i++){var d=(liftAt(type,(i+1)/720*2*Math.PI,L)-liftAt(type,i/720*2*Math.PI,L))/(2*Math.PI/720);vmax=Math.max(vmax,Math.abs(d)*om)}
- clear();var cx=180,cy=185,sc=1.5;ctx.strokeStyle="#c75b26";ctx.lineWidth=3;ctx.beginPath();
- for(var j=0;j<=360;j++){var th=j*Math.PI/180,r=(base+liftAt(type,th,L))*sc;var x=cx+Math.cos(th)*r,y=cy-Math.sin(th)*r;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}
- ctx.closePath();ctx.fillStyle="#f6ecdd";ctx.fill();ctx.stroke();circ(cx,cy,7,"#2b2622");
- var topY=cy-(base+L)*sc;line(cx,topY-46,cx,topY,"#3f7d5a",7);circ(cx,topY,9,"#3f7d5a");txt("從動件",cx+16,topY-30,"#3f7d5a");
- var pts=[];for(var k=0;k<=120;k++)pts.push(liftAt(type,k/120*2*Math.PI,L));
- ctx.save();ctx.translate(360,0);ctx.restore();
- var Lx=420,Rx=695,T=50,B=300;line(Lx,T,Lx,B,"#8a5a33",2);line(Lx,B,Rx,B,"#8a5a33",2);
- ctx.strokeStyle="#2f6f8f";ctx.lineWidth=2.5;ctx.beginPath();
- pts.forEach(function(p,i){var x=Lx+(Rx-Lx)*i/120,y=B-(B-T)*p/45;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
- txt("升程曲線（轉一圈）",Lx,T-14,"#2f6f8f");txt("0°",Lx,B+22);txt("360°",Rx-36,B+22);
- metrics([["最大升程",fmt(L,0)+" mm"],["從動件最高速度",fmt(vmax,0)+" mm/s"],
-  ["每分鐘升降次數",fmt(rpm*(type==="lobe3"?3:1),0)+" 次"],["基圓半徑",fmt(base,0)+" mm"]]);
- verdict(type==="snail"?"蝸牛凸輪慢升快降：玩具敲擊、縫紉機送布都是這種節奏，但快降段衝擊大、磨耗快。":
-  vmax>400?"升程速度很高，從動件可能跳離凸輪面（需要彈簧壓緊）。":"升降平滑，適合自動機台的定時推桿。",vmax>400?"warn":"");
+ var lift=liftAt(type,phase,L);
+ var vmax=0;for(var i=0;i<360;i++){var dd=(liftAt(type,(i+1)/360*2*Math.PI,L)-liftAt(type,i/360*2*Math.PI,L))/(2*Math.PI/360);vmax=Math.max(vmax,Math.abs(dd)*om)}
+ clear();var cx=185,cy=205,sc=1.45;
+ // 凸輪（旋轉中）
+ ctx.beginPath();
+ for(var j=0;j<=180;j++){var a=j/180*2*Math.PI,r=(base+liftAt(type,a-Math.PI/2+phase,L))*sc;
+  var x=cx+Math.cos(a)*r,y=cy-Math.sin(a)*r;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ ctx.closePath();var g=ctx.createRadialGradient(cx-30,cy-30,10,cx,cy,(base+L)*sc);
+ g.addColorStop(0,"#ffd9a8");g.addColorStop(1,"#c75b26");ctx.fillStyle=g;ctx.fill();
+ ctx.strokeStyle="#7a3c14";ctx.lineWidth=3;ctx.stroke();
+ // 標記點看得出在轉
+ var ma=phase;circ(cx+Math.cos(ma)*base*sc*0.62,cy-Math.sin(ma)*base*sc*0.62,7,"#b23a2a","#fff");
+ circ(cx,cy,10,"#8a5a33","#4a2c14");txt("軸",cx,cy+34,"#2b2622","center",13);
+ txt(playing?"↻ 轉動中 "+fmt(rpm,0)+" rpm":"已暫停",cx,36,playing?"#1e8a4c":"#b23a2a","center",16);
+ // 從動件：滾子+桿+彈簧+導座
+ var contactY=cy-(base+lift)*sc,rollerY=contactY-11;
+ circ(cx,rollerY,11,"#1668b4","#0d3d68");circ(cx,rollerY,4,"#fff");
+ line(cx,rollerY-11,cx,rollerY-96,"#1668b4",9);
+ rect(cx-30,rollerY-118,60,22,"#1668b4");txt("從動件",cx,rollerY-102,"#fff","center",13);
+ // 彈簧（壓縮量隨升程）
+ ctx.strokeStyle="#1e8a4c";ctx.lineWidth=3;ctx.beginPath();
+ var sy0=52,sy1=rollerY-118;for(var k2=0;k2<=24;k2++){var yy=sy0+(sy1-sy0)*k2/24;
+  var xx=cx+(k2%2?16:-16)*(k2===0||k2===24?0:1);k2?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke();
+ rect(cx-42,40,84,12,"#6f6259");txt("導座",cx+52,52,"#6f6259","left",13);
+ // 升程箭頭
+ line(cx+95,cy-base*sc,cx+95,contactY,"#d63c14",3);
+ txt("升程 "+fmt(lift,1)+" mm",cx+104,(cy-base*sc+contactY)/2+5,"#d63c14","left",14);
+ // 升程曲線＋目前點
+ var Lx=430,Rx=695,T=60,B=300;line(Lx,T,Lx,B,"#8a5a33",2);line(Lx,B,Rx,B,"#8a5a33",2);
+ ctx.strokeStyle="#1668b4";ctx.lineWidth=2.5;ctx.beginPath();
+ for(var k=0;k<=120;k++){var p=liftAt(type,k/120*2*Math.PI,L);
+  var X=Lx+(Rx-Lx)*k/120,Y=B-(B-T)*p/45;k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();
+ var cur=((phase%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+ circ(Lx+(Rx-Lx)*cur/(2*Math.PI),B-(B-T)*lift/45,6,"#d63c14","#fff");
+ txt("升程曲線（轉一圈）",Lx,T-14,"#1668b4");txt("0°",Lx,B+22);txt("360°",Rx-36,B+22);
+ var key=[type,L,base,rpm].join(",");
+ if(key!==mkey){mkey=key;
+  metrics([["最大升程",fmt(L,0)+" mm"],["從動件最高速度",fmt(vmax,0)+" mm/s"],
+   ["每分鐘升降",fmt(rpm*(type==="lobe3"?3:1),0)+" 次"]]);
+  verdict(type==="snail"?"蝸牛凸輪慢升快降：看從動件慢慢爬上去、突然掉下來，玩具敲擊就是這種節奏。":
+   vmax>400?"升程速度很高，從動件可能跳離凸輪面（靠彈簧壓緊）。":"旋轉變升降：凸輪轉一圈，從動件照輪廓升降一次。",vmax>400?"warn":"");}
 }
+function frame(ts){var dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;
+ if(playing)phase+=dt*v("rpm")*2*Math.PI/60;
+ update();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 """)
 
 lab(slug="pulley-system",cat="mech",title="滑輪組省力：省力不省功",
@@ -229,20 +333,60 @@ lab(slug="pulley-system",cat="mech",title="滑輪組省力：省力不省功",
  hint="加動滑輪、調載重與高度，看拉力下降但繩長等比例增加。",
  controls=[R("kg","載重",5,100,1,40," kg"),R("n","支撐繩段數",1,8,1,4," 段"),R("h","吊起高度",1,5,0.5,2," m"),R("eff","每顆滑輪效率",80,99,1,95," %")],
  js=r"""
-function update(){var kg=v("kg"),n=v("n"),h=v("h"),eff=v("eff")/100;var W=kg*9.8;
- var effTotal=Math.pow(eff,Math.ceil(n/2));var pull=W/(n*effTotal);var rope=h*n;
- var workOut=W*h,workIn=pull*rope;
- clear();var topY=56;rect(120,34,480,14,"#8a5a33");txt("固定樑",600,46,"#8a5a33");
- var loadY=270,x0=200,dx=320/Math.max(1,n);
- for(var i=0;i<n;i++){var x=x0+i*dx;line(x,topY,x,loadY-26,i%2?"#b8860b":"#c75b26",2.5)}
- circ(x0+(n-1)*dx/2,loadY-26,17,"#f6ecdd","#2b2622");
- rect(x0+(n-1)*dx/2-52,loadY,104,52,"#c75b26");txt(kg+" kg",x0+(n-1)*dx/2,loadY+33,"#fff","center",17);
- line(x0+(n-1)*dx,topY,640,120,"#3f7d5a",2.5);txt("拉力 "+fmt(pull,0)+" N",648,116,"#3f7d5a");
- txt("支撐繩 "+n+" 段",x0,topY-8,"#c75b26");
- metrics([["載重重量",fmt(W,0)+" N"],["需要拉力",fmt(pull,1)+" N（約 "+fmt(pull/9.8,1)+" kg）"],
-  ["要拉的繩長",fmt(rope,1)+" m"],["做功 輸入 vs 輸出",fmt(workIn,0)+" J vs "+fmt(workOut,0)+" J"]]);
- verdict("拉力省到 1/"+n+" 左右，但繩子要拉 "+n+" 倍長；輸入功還比輸出多 "+fmt(workIn-workOut,0)+" J，摩擦吃掉的。",n===1?"warn":"");
+function playBtn(label,cb){var b=document.createElement("button");b.type="button";b.className="copybtn";b.textContent=label;
+ b.style.cssText="font-size:1.05rem;padding:10px 22px;margin:6px 0";b.onclick=function(){cb(b)};
+ document.querySelector(".controls").appendChild(b);return b}
+
+var playing=true,prog=0,dir=1,lastT=0,mkey="";
+playBtn("⏸ 暫停拉繩",function(b){playing=!playing;b.textContent=playing?"⏸ 暫停拉繩":"▶ 開始拉繩"});
+function wheel(x,y,r,ang,color){circ(x,y,r,"#f6ecdd",color);ctx.lineWidth=4;ctx.strokeStyle=color;
+ ctx.beginPath();ctx.arc(x,y,r-4,0,7);ctx.stroke();
+ for(var i=0;i<4;i++){var a=ang+i*Math.PI/2;line(x,y,x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5),color,3)}
+ circ(x,y,5,"#2b1d12")}
+function update(){var kg=v("kg"),n=Math.round(v("n")),h=v("h"),eff=v("eff")/100;var W=kg*9.8;
+ var pulleys=Math.ceil(n/2),effTotal=Math.pow(eff,pulleys);
+ var pull=W/(n*effTotal),rope=h*n,workOut=W*h,workIn=pull*rope;
+ clear();
+ // 天花板樑
+ rect(60,26,600,18,"#8a5a33");for(var hx=80;hx<650;hx+=36)line(hx,26,hx-12,10,"#c9a876",3);
+ txt("固定樑（天花板）",360,20,"#8a5a33","center",13);
+ var liftPx=prog*86; // 動畫吊起高度 px
+ var topY=78,botY=252-liftPx;
+ var cx=300,spread=Math.min(46,300/Math.max(2,n)),x0=cx-spread*(n-1)/2;
+ var xs=[];for(var i=0;i<n;i++)xs.push(x0+i*spread);
+ // 繩索：段段相連，虛線流動表示拉繩
+ ctx.strokeStyle="#b8860b";ctx.lineWidth=3.5;ctx.setLineDash([9,6]);ctx.lineDashOffset=-prog*260;
+ ctx.beginPath();ctx.moveTo(xs[0],44);
+ for(var i2=0;i2<n;i2++){ctx.lineTo(xs[i2],botY-24);if(i2<n-1)ctx.lineTo(xs[i2+1],topY)}
+ ctx.lineTo(612,150);ctx.stroke();ctx.setLineDash([]);
+ // 定滑輪（上排）與動滑輪（下排，隨載重升降）
+ for(var i3=0;i3<n;i3+=2)wheel(xs[i3],topY,19,prog*4,"#1668b4");
+ for(var i4=1;i4<n;i4+=2)wheel(xs[i4],botY-24,19,-prog*4,"#d63c14");
+ if(n===1)wheel(xs[0],topY,19,prog*4,"#1668b4");
+ txt("藍＝定滑輪（只改方向）",86,84,"#1668b4","left",14);
+ txt("紅＝動滑輪（跟著載重走，省力）",86,108,"#d63c14","left",14);
+ // 載重
+ var loadY=n===1?botY-10:botY+6;
+ rect(cx-58,loadY,116,56,"#c75b26");rect(cx-58,loadY,116,12,"#9a4416");
+ txt(kg+" kg",cx,loadY+38,"#fff","center",19);
+ line(cx,loadY-14,cx,loadY,"#2b2622",4);
+ // 拉力端
+ txt("👋 拉力 "+fmt(pull,0)+" N",612,140,"#1e8a4c","center",16);
+ txt("（約 "+fmt(pull/9.8,1)+" kg 的力）",612,162,"#1e8a4c","center",13);
+ txt("支撐繩 "+n+" 段 → 拉力約 1/"+n,360,338,"#9a4416","center",16);
+ // 高度標尺
+ line(120,loadY+56,120,308,"#6f6259",2);txt("已吊起 "+fmt(prog*h,2)+" / "+fmt(h,1)+" m",126,(loadY+308)/2,"#6f6259","left",13);
+ var key=[kg,n,h,eff].join(",");
+ if(key!==mkey){mkey=key;
+  metrics([["載重重量",fmt(W,0)+" N"],["需要拉力",fmt(pull,1)+" N"],
+   ["要拉的繩長",fmt(rope,1)+" m"],["做功 輸入 vs 輸出",fmt(workIn,0)+" J vs "+fmt(workOut,0)+" J"]]);
+  verdict(n===1?"只有定滑輪：拉力不省（還多摩擦），好處是往下拉比較順手。加動滑輪才省力。":
+   "支撐繩 "+n+" 段，拉力省到約 1/"+n+"；代價是繩子要拉 "+n+" 倍長，功一點沒省，摩擦還多吃 "+fmt(workIn-workOut,0)+" J。",n===1?"warn":"");}
 }
+function frame(ts){var dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;
+ if(playing){prog+=dir*dt*0.22;if(prog>1){prog=1;dir=-1}if(prog<0){prog=0;dir=1}}
+ update();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 """)
 
 lab(slug="spring-launcher",cat="mech",title="彈簧儲能發射：射程與安全距離",
@@ -253,22 +397,69 @@ lab(slug="spring-launcher",cat="mech",title="彈簧儲能發射：射程與安�
  hint="調彈簧常數、壓縮量、球重與角度，看初速、射程與建議安全距離。",
  controls=[R("k","彈簧常數 k",50,1000,10,300," N/m"),R("x","壓縮量",2,20,0.5,10," cm"),R("m","球質量",20,500,10,100," g"),R("ang","發射角度",15,75,1,45,"°")],
  js=r"""
-function update(){var k=v("k"),x=v("x")/100,m=v("m")/1000,th=v("ang")*Math.PI/180;var eta=0.8;
- var E=0.5*k*x*x,vel=Math.sqrt(2*E*eta/m),range=vel*vel*Math.sin(2*th)/9.8,hmax=Math.pow(vel*Math.sin(th),2)/(2*9.8);
- var force=k*x,safe=range*1.5+2;
- var pts=[];for(var i=0;i<=60;i++){var t=i/60;pts.push(range*t)} // x positions
- clear();var Lx=70,B=300,Rx=680,T=50;var maxR=Math.max(10,range*1.15),maxH=Math.max(3,hmax*1.3);
- line(Lx,B,Rx,B,"#8a5a33",3);ctx.strokeStyle="#c75b26";ctx.lineWidth=3;ctx.beginPath();
+function playBtn(label,cb){var b=document.createElement("button");b.type="button";b.className="copybtn";b.textContent=label;
+ b.style.cssText="font-size:1.05rem;padding:10px 22px;margin:6px 0";b.onclick=function(){cb(b)};
+ document.querySelector(".controls").appendChild(b);return b}
+
+var state="ready",tAnim=0,lastT=0,mkey="";
+playBtn("🚀 發射！",function(b){if(state!=="fly"){state="compress";tAnim=0;b.textContent="🚀 發射！"}});
+function springCoil(x1,y1,x2,y2,coils,amp,color){ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();
+ var dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,px=-uy,py=ux;
+ for(var i=0;i<=coils*8;i++){var t=i/(coils*8),off=(i===0||i===coils*8)?0:Math.sin(t*coils*2*Math.PI)*amp;
+  var x=x1+dx*t+px*off,y=y1+dy*t+py*off;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+function update(){var k=v("k"),x=v("x")/100,m=v("m")/1000,ang=v("ang"),th=ang*Math.PI/180;var eta=0.8;
+ var E=0.5*k*x*x,vel=Math.sqrt(2*E*eta/m),range=vel*vel*Math.sin(2*th)/9.8;
+ var hmax=Math.pow(vel*Math.sin(th),2)/(2*9.8),force=k*x,safe=range*1.5+2;
+ clear();var Lx=92,B=302,Rx=684,T=46;
+ var maxR=Math.max(10,safe*1.05),maxH=Math.max(3,hmax*1.35);
+ function SX(px){return Lx+(Rx-Lx)*px/maxR} function SY(py){return B-(B-T)*py/maxH}
+ // 安全區
+ rect(SX(range),B-6,SX(safe)-SX(range),6,"#f2b134");
+ txt("安全距離 "+fmt(safe,1)+" m 內不站人",SX((range+safe)/2),B+26,"#9a4416","center",13);
+ line(Lx,B,Rx,B,"#8a5a33",4);
+ for(var gx=0;gx<=maxR;gx+=2){line(SX(gx),B,SX(gx),B+7,"#8a5a33",2);txt(gx+"m",SX(gx),B+22,"#6f6259","center",11)}
+ // 預測軌跡（虛線）
+ ctx.strokeStyle="rgba(214,60,20,.5)";ctx.lineWidth=2.5;ctx.setLineDash([7,6]);ctx.beginPath();
  for(var j=0;j<=60;j++){var px=range*j/60,py=px*Math.tan(th)-9.8*px*px/(2*vel*vel*Math.cos(th)*Math.cos(th));
-  var X=Lx+(Rx-Lx)*px/maxR,Y=B-(B-T)*Math.max(0,py)/maxH;j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();
- circ(Lx,B,8,"#2b2622");txt("發射器",Lx-10,B+26);var landX=Lx+(Rx-Lx)*range/maxR;
- line(landX,B-16,landX,B,"#b23a2a",3);txt("落點 "+fmt(range,1)+" m",landX-30,B+26,"#b23a2a");
- txt("最高點 "+fmt(hmax,1)+" m",360,T+6,"#2f6f8f","center");
- metrics([["彈簧位能 ½kx²",fmt(E,2)+" J"],["初速（效率 80%）",fmt(vel,1)+" m/s"],
-  ["射程",fmt(range,1)+" m"],["拉力（壓到底）",fmt(force,0)+" N"],["建議安全距離",fmt(safe,1)+" m"]]);
- verdict(force>120?"壓到底要 "+fmt(force,0)+" N（約 "+fmt(force/9.8,0)+" kg），手拉不動也危險——換軟一點的彈簧或加槓桿。":
-  "射程約 "+fmt(range,1)+" m，場地至少留 "+fmt(safe,1)+" m；壓縮量加倍，能量變 4 倍。",force>120?"bad":"");
+  var X=SX(px),Y=SY(Math.max(0,py));j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();ctx.setLineDash([]);
+ // 發射器：底座+斜管+彈簧
+ var comp=state==="compress"?Math.min(1,tAnim/0.7):state==="ready"?0.55:0;
+ var tubeLen=64,tx=Lx+Math.cos(th)*tubeLen,ty=B-Math.sin(th)*tubeLen;
+ line(Lx-26,B,Lx+30,B,"#6f6259",8);
+ ctx.strokeStyle="#1668b4";ctx.lineWidth=15;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(Lx,B);ctx.lineTo(tx,ty);ctx.stroke();ctx.lineCap="butt";
+ var back=comp*x*220; // 壓縮位移 px（示意）
+ var bx=tx-Math.cos(th)*(8+back),by=ty+Math.sin(th)*(8+back);
+ springCoil(Lx+Math.cos(th)*8,B-Math.sin(th)*8,bx,by,7,9,"#1e8a4c");
+ txt("彈簧 k="+fmt(k,0),Lx-6,B-58,"#1e8a4c","left",13);
+ txt(ang+"°",Lx+44,B-8,"#1668b4","left",14);
+ // 球：待發 / 飛行
+ var ballX,ballY;
+ if(state==="fly"){var t=tAnim,px2=vel*Math.cos(th)*t,py2=vel*Math.sin(th)*t-4.9*t*t;
+  if(py2<=0&&t>0.1){state="landed";tAnim=0;px2=range;py2=0}
+  ballX=SX(px2);ballY=SY(Math.max(0,py2));
+  // 尾跡
+  ctx.strokeStyle="#d63c14";ctx.lineWidth=3;ctx.beginPath();
+  for(var s2=0;s2<=20;s2++){var tt=t*s2/20,qx=vel*Math.cos(th)*tt,qy=Math.max(0,vel*Math.sin(th)*tt-4.9*tt*tt);
+   s2?ctx.lineTo(SX(qx),SY(qy)):ctx.moveTo(SX(qx),SY(qy))}ctx.stroke();
+  txt(fmt(px2,1)+" m",ballX,ballY-22,"#d63c14","center",14);
+ }else{ballX=bx+Math.cos(th)*12;ballY=by-Math.sin(th)*12;
+  if(state==="landed"){ballX=SX(range);ballY=B-11;txt("落點 "+fmt(range,1)+" m 🎯",ballX,B-30,"#d63c14","center",15)}}
+ circ(ballX,ballY,11,"#d63c14","#7a1f0d");circ(ballX-3,ballY-3,3.5,"#ffb59d");
+ txt(state==="compress"?"壓縮中…儲能 ½kx²":state==="fly"?"飛行中！初速 "+fmt(vel,1)+" m/s":
+     state==="landed"?"落地！再按發射玩一次":"調好參數，按「發射！」",360,34,"#9a4416","center",16);
+ var key=[k,x,m,ang].join(",");
+ if(key!==mkey){mkey=key;
+  metrics([["彈簧位能 ½kx²",fmt(E,2)+" J"],["初速（效率 80%）",fmt(vel,1)+" m/s"],
+   ["射程",fmt(range,1)+" m"],["最高點",fmt(hmax,1)+" m"],["壓到底拉力",fmt(force,0)+" N"]]);
+  verdict(force>120?"壓到底要 "+fmt(force,0)+" N（約 "+fmt(force/9.8,0)+" kg），手拉不動也危險——換軟彈簧或加槓桿。":
+   "射程約 "+fmt(range,1)+" m，場地留 "+fmt(safe,1)+" m；壓縮量加倍，能量變 4 倍，射程約變 4 倍。",force>120?"bad":"");}
 }
+function frame(ts){var dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;tAnim+=dt;
+ if(state==="compress"&&tAnim>=0.7){state="fly";tAnim=0}
+ if(state==="landed"&&tAnim>2.2){state="ready";tAnim=0}
+ update();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 """)
 
 lab(slug="truss-load",cat="mech",title="桁架結構載重：斜撐才是主角",

@@ -37,27 +37,55 @@
 </main>
 <script src="../assets/lab.js"></script>
 <script>
+function playBtn(label,cb){var b=document.createElement("button");b.type="button";b.className="copybtn";b.textContent=label;
+ b.style.cssText="font-size:1.05rem;padding:10px 22px;margin:6px 0";b.onclick=function(){cb(b)};
+ document.querySelector(".controls").appendChild(b);return b}
+
+var playing=true,angState=40,lastT=0,mkey="";
+var COL={a:"#d63c14",b:"#1e8a4c",c:"#1668b4",d:"#7a4a21"};
+playBtn("⏸ 暫停運轉",function(b){playing=!playing;b.textContent=playing?"⏸ 暫停運轉":"▶ 開始運轉"});
 function solve(a,b,c,d,th){var ax=a*Math.cos(th),ay=a*Math.sin(th);var dx=d-ax,dy=-ay;var dist=Math.hypot(dx,dy);
  if(dist>b+c||dist<Math.abs(b-c)||dist===0)return null;var t=(b*b-c*c+dist*dist)/(2*dist);var h=Math.sqrt(Math.max(0,b*b-t*t));
  var ux=dx/dist,uy=dy/dist;return{ax:ax,ay:ay,bx:ax+t*ux-h*uy,by:ay+t*uy+h*ux}}
-function update(){var a=v("a"),b=v("b"),c=v("c"),d=v("d"),th=v("ang")*Math.PI/180;
+function bar(x1,y1,x2,y2,color,label){line(x1,y1,x2,y2,color,11);line(x1,y1,x2,y2,"rgba(255,255,255,.35)",3);
+ circ(x1,y1,8,"#fffdf8",color);circ(x2,y2,8,"#fffdf8",color);
+ var mx=(x1+x2)/2,my=(y1+y2)/2;circ(mx,my,13,color);txt(label,mx,my+6,"#fff","center",16)}
+function update(){var a=v("a"),b=v("b"),c=v("c"),d=v("d"),th=angState*Math.PI/180;
  var lens=[a,b,c,d].slice().sort(function(x,y){return x-y});var grashof=lens[0]+lens[3]<=lens[1]+lens[2];
- var ok=0,rock=[];for(var i=0;i<360;i++){var s=solve(a,b,c,d,i*Math.PI/180);if(s){ok++;rock.push(Math.atan2(s.by,s.bx-d)*180/Math.PI)}}
- var swing=rock.length?Math.max.apply(null,rock)-Math.min.apply(null,rock):0;
- clear();var ox=150,oy=210,sc=1.55;
- ctx.strokeStyle="#c75b26";ctx.lineWidth=2;ctx.beginPath();var started=false;
+ var ok=0;for(var i=0;i<360;i++)if(solve(a,b,c,d,i*Math.PI/180))ok++;
+ clear();var ox=150,oy=225,sc=1.5;
+ // 軌跡
+ ctx.strokeStyle="rgba(214,60,20,.55)";ctx.lineWidth=2.5;ctx.setLineDash([6,5]);ctx.beginPath();var started=false;
  for(var j=0;j<=360;j+=2){var s2=solve(a,b,c,d,j*Math.PI/180);if(!s2){started=false;continue}
-  var mx=ox+sc*(s2.ax+s2.bx)/2,my=oy-sc*(s2.ay+s2.by)/2;started?ctx.lineTo(mx,my):ctx.moveTo(mx,my);started=true}ctx.stroke();
+  var mx=ox+sc*(s2.ax+s2.bx)/2,my=oy-sc*(s2.ay+s2.by)/2;started?ctx.lineTo(mx,my):ctx.moveTo(mx,my);started=true}
+ ctx.stroke();ctx.setLineDash([]);
+ // 機架 d（地面）
+ rect(ox-34,oy+16,sc*d+68,12,"#c9a876");
+ bar(ox,oy,ox+sc*d,oy,COL.d,"d");
  var s=solve(a,b,c,d,th);
- circ(ox,oy,7,"#2b2622");circ(ox+sc*d,oy,7,"#2b2622");txt("固定軸",ox,oy+30);txt("固定軸",ox+sc*d-20,oy+30);
- if(s){line(ox,oy,ox+sc*s.ax,oy-sc*s.ay,"#b8860b",6);line(ox+sc*s.ax,oy-sc*s.ay,ox+sc*s.bx,oy-sc*s.by,"#3f7d5a",6);
-  line(ox+sc*s.bx,oy-sc*s.by,ox+sc*d,oy,"#2f6f8f",6);circ(ox+sc*(s.ax+s.bx)/2,oy-sc*(s.ay+s.by)/2,7,"#b23a2a");
-  txt("連桿中點軌跡（橘線）",430,40,"#c75b26")}else txt("此角度組裝不起來（死點／無解）",300,60,"#b23a2a","center",17);
- metrics([["Grashof 條件 s+l ≤ p+q",(lens[0]+lens[3])+" ≤ "+(lens[1]+lens[2])+(grashof?" 成立":" 不成立")],
-  ["曲柄可達角度比例",fmt(ok/3.6,0)+" %"],["搖桿擺角範圍",fmt(swing,1)+"°"],
-  ["最短桿",fmt(lens[0],0)+" mm（"+(lens[0]===a?"曲柄":lens[0]===d?"機架":"其他桿")+"）"]]);
- verdict(grashof&&ok>350?"Grashof 成立且最短桿可整圈轉：這是曲柄搖桿機構，馬達可以直接帶。":
-  ok<360?"有些角度組裝不起來——這就是死點，實作時會卡住或需要飛輪／彈簧幫忙過點。":"可動，但搖桿只擺不轉，適合雨刷、搖頭風扇這類往復運動。",ok<300?"bad":ok<360?"warn":"");
+ if(s){
+  bar(ox+sc*s.bx,oy-sc*s.by,ox+sc*d,oy,COL.c,"c");
+  bar(ox+sc*s.ax,oy-sc*s.ay,ox+sc*s.bx,oy-sc*s.by,COL.b,"b");
+  bar(ox,oy,ox+sc*s.ax,oy-sc*s.ay,COL.a,"a");
+  circ(ox+sc*(s.ax+s.bx)/2,oy-sc*(s.ay+s.by)/2,7,"#d63c14","#fff");
+ }else txt("此角度組裝不起來（死點）",360,70,"#b23a2a","center",18);
+ // 圖例：顏色對應
+ var names=[["a","曲柄 a "+a+" mm"],["b","連桿 b "+b+" mm"],["c","搖桿 c "+c+" mm"],["d","機架 d "+d+" mm"]];
+ names.forEach(function(n,i){var x=470,y=44+i*30;circ(x,y-5,11,COL[n[0]]);txt(n[0],x,y+1,"#fff","center",13);
+  txt(n[1],x+20,y+1,COL[n[0]],"left",15)});
+ txt("紅點＝連桿中點，虛線＝它的軌跡",470,44+4*30+6,"#6f6259","left",13);
+ var key=[a,b,c,d].join(",");
+ if(key!==mkey){mkey=key;
+  metrics([["Grashof s+l ≤ p+q",(lens[0]+lens[3])+" ≤ "+(lens[1]+lens[2])+(grashof?" 成立":" 不成立")],
+   ["曲柄可達角度",fmt(ok/3.6,0)+" %"],["目前曲柄角度",fmt(angState,0)+"°"]]);
+  verdict(grashof&&ok>350?"四根桿顏色對照圖例看：紅色曲柄 a 整圈轉，藍色搖桿 c 來回擺——雨刷、搖頭風扇就是它。":
+   ok<360?"有些角度組裝不起來（死點），動畫會卡住——實作要飛輪或彈簧幫忙過點。":"可動，但搖桿只擺不轉。",ok<300?"bad":ok<360?"warn":"");}
 }
+function frame(ts){var dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;
+ if(playing){angState=(angState+dt*70)%360;var el=document.getElementById("ang");
+  if(el){el.value=angState;var o=document.getElementById("ang-val");if(o)o.textContent=Math.round(angState)+"°"}}
+ update();requestAnimationFrame(frame)}
+document.addEventListener("input",function(e){if(e.target.id==="ang")angState=parseFloat(e.target.value)});
+requestAnimationFrame(frame);
 </script>
 </body></html>

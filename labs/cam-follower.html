@@ -36,26 +36,62 @@
 </main>
 <script src="../assets/lab.js"></script>
 <script>
+function playBtn(label,cb){var b=document.createElement("button");b.type="button";b.className="copybtn";b.textContent=label;
+ b.style.cssText="font-size:1.05rem;padding:10px 22px;margin:6px 0";b.onclick=function(){cb(b)};
+ document.querySelector(".controls").appendChild(b);return b}
+
+var playing=true,phase=0,lastT=0,mkey="";
+playBtn("⏸ 暫停轉動",function(b){playing=!playing;b.textContent=playing?"⏸ 暫停轉動":"▶ 按下去轉起來"});
 function liftAt(type,th,L){th=((th%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
  if(type==="ecc")return L*(1-Math.cos(th))/2;
  if(type==="lobe3")return L*(1-Math.cos(3*th))/2;
  return th<5.6?L*th/5.6:L*(1-(th-5.6)/(2*Math.PI-5.6))}
 function update(){var type=sv("type"),L=v("lift"),base=v("base"),rpm=v("rpm");var om=rpm*2*Math.PI/60;
- var vmax=0;for(var i=0;i<720;i++){var d=(liftAt(type,(i+1)/720*2*Math.PI,L)-liftAt(type,i/720*2*Math.PI,L))/(2*Math.PI/720);vmax=Math.max(vmax,Math.abs(d)*om)}
- clear();var cx=180,cy=185,sc=1.5;ctx.strokeStyle="#c75b26";ctx.lineWidth=3;ctx.beginPath();
- for(var j=0;j<=360;j++){var th=j*Math.PI/180,r=(base+liftAt(type,th,L))*sc;var x=cx+Math.cos(th)*r,y=cy-Math.sin(th)*r;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}
- ctx.closePath();ctx.fillStyle="#f6ecdd";ctx.fill();ctx.stroke();circ(cx,cy,7,"#2b2622");
- var topY=cy-(base+L)*sc;line(cx,topY-46,cx,topY,"#3f7d5a",7);circ(cx,topY,9,"#3f7d5a");txt("從動件",cx+16,topY-30,"#3f7d5a");
- var pts=[];for(var k=0;k<=120;k++)pts.push(liftAt(type,k/120*2*Math.PI,L));
- ctx.save();ctx.translate(360,0);ctx.restore();
- var Lx=420,Rx=695,T=50,B=300;line(Lx,T,Lx,B,"#8a5a33",2);line(Lx,B,Rx,B,"#8a5a33",2);
- ctx.strokeStyle="#2f6f8f";ctx.lineWidth=2.5;ctx.beginPath();
- pts.forEach(function(p,i){var x=Lx+(Rx-Lx)*i/120,y=B-(B-T)*p/45;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
- txt("升程曲線（轉一圈）",Lx,T-14,"#2f6f8f");txt("0°",Lx,B+22);txt("360°",Rx-36,B+22);
- metrics([["最大升程",fmt(L,0)+" mm"],["從動件最高速度",fmt(vmax,0)+" mm/s"],
-  ["每分鐘升降次數",fmt(rpm*(type==="lobe3"?3:1),0)+" 次"],["基圓半徑",fmt(base,0)+" mm"]]);
- verdict(type==="snail"?"蝸牛凸輪慢升快降：玩具敲擊、縫紉機送布都是這種節奏，但快降段衝擊大、磨耗快。":
-  vmax>400?"升程速度很高，從動件可能跳離凸輪面（需要彈簧壓緊）。":"升降平滑，適合自動機台的定時推桿。",vmax>400?"warn":"");
+ var lift=liftAt(type,phase,L);
+ var vmax=0;for(var i=0;i<360;i++){var dd=(liftAt(type,(i+1)/360*2*Math.PI,L)-liftAt(type,i/360*2*Math.PI,L))/(2*Math.PI/360);vmax=Math.max(vmax,Math.abs(dd)*om)}
+ clear();var cx=185,cy=205,sc=1.45;
+ // 凸輪（旋轉中）
+ ctx.beginPath();
+ for(var j=0;j<=180;j++){var a=j/180*2*Math.PI,r=(base+liftAt(type,a-Math.PI/2+phase,L))*sc;
+  var x=cx+Math.cos(a)*r,y=cy-Math.sin(a)*r;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ ctx.closePath();var g=ctx.createRadialGradient(cx-30,cy-30,10,cx,cy,(base+L)*sc);
+ g.addColorStop(0,"#ffd9a8");g.addColorStop(1,"#c75b26");ctx.fillStyle=g;ctx.fill();
+ ctx.strokeStyle="#7a3c14";ctx.lineWidth=3;ctx.stroke();
+ // 標記點看得出在轉
+ var ma=phase;circ(cx+Math.cos(ma)*base*sc*0.62,cy-Math.sin(ma)*base*sc*0.62,7,"#b23a2a","#fff");
+ circ(cx,cy,10,"#8a5a33","#4a2c14");txt("軸",cx,cy+34,"#2b2622","center",13);
+ txt(playing?"↻ 轉動中 "+fmt(rpm,0)+" rpm":"已暫停",cx,36,playing?"#1e8a4c":"#b23a2a","center",16);
+ // 從動件：滾子+桿+彈簧+導座
+ var contactY=cy-(base+lift)*sc,rollerY=contactY-11;
+ circ(cx,rollerY,11,"#1668b4","#0d3d68");circ(cx,rollerY,4,"#fff");
+ line(cx,rollerY-11,cx,rollerY-96,"#1668b4",9);
+ rect(cx-30,rollerY-118,60,22,"#1668b4");txt("從動件",cx,rollerY-102,"#fff","center",13);
+ // 彈簧（壓縮量隨升程）
+ ctx.strokeStyle="#1e8a4c";ctx.lineWidth=3;ctx.beginPath();
+ var sy0=52,sy1=rollerY-118;for(var k2=0;k2<=24;k2++){var yy=sy0+(sy1-sy0)*k2/24;
+  var xx=cx+(k2%2?16:-16)*(k2===0||k2===24?0:1);k2?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke();
+ rect(cx-42,40,84,12,"#6f6259");txt("導座",cx+52,52,"#6f6259","left",13);
+ // 升程箭頭
+ line(cx+95,cy-base*sc,cx+95,contactY,"#d63c14",3);
+ txt("升程 "+fmt(lift,1)+" mm",cx+104,(cy-base*sc+contactY)/2+5,"#d63c14","left",14);
+ // 升程曲線＋目前點
+ var Lx=430,Rx=695,T=60,B=300;line(Lx,T,Lx,B,"#8a5a33",2);line(Lx,B,Rx,B,"#8a5a33",2);
+ ctx.strokeStyle="#1668b4";ctx.lineWidth=2.5;ctx.beginPath();
+ for(var k=0;k<=120;k++){var p=liftAt(type,k/120*2*Math.PI,L);
+  var X=Lx+(Rx-Lx)*k/120,Y=B-(B-T)*p/45;k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();
+ var cur=((phase%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+ circ(Lx+(Rx-Lx)*cur/(2*Math.PI),B-(B-T)*lift/45,6,"#d63c14","#fff");
+ txt("升程曲線（轉一圈）",Lx,T-14,"#1668b4");txt("0°",Lx,B+22);txt("360°",Rx-36,B+22);
+ var key=[type,L,base,rpm].join(",");
+ if(key!==mkey){mkey=key;
+  metrics([["最大升程",fmt(L,0)+" mm"],["從動件最高速度",fmt(vmax,0)+" mm/s"],
+   ["每分鐘升降",fmt(rpm*(type==="lobe3"?3:1),0)+" 次"]]);
+  verdict(type==="snail"?"蝸牛凸輪慢升快降：看從動件慢慢爬上去、突然掉下來，玩具敲擊就是這種節奏。":
+   vmax>400?"升程速度很高，從動件可能跳離凸輪面（靠彈簧壓緊）。":"旋轉變升降：凸輪轉一圈，從動件照輪廓升降一次。",vmax>400?"warn":"");}
 }
+function frame(ts){var dt=Math.min(0.05,(ts-lastT)/1000||0);lastT=ts;
+ if(playing)phase+=dt*v("rpm")*2*Math.PI/60;
+ update();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 </script>
 </body></html>

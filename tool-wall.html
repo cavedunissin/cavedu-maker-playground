@@ -7,4 +7,5 @@ body{margin:0;font-family:"Microsoft JhengHei",sans-serif;background:#fff7e8;col
 const tools=[["🔨","槌子","接受啦！哪次不接受！這是成長的養分。","敲歪的釘子不要拔，留著提醒自己：先量再敲。"],["🪛","螺絲起子","這個有現成語法不要自己硬幹","螺絲滑牙那天學到：工具對了，力氣省一半。"],["🔌","烙鐵","物理傷害沒有 ctrl Z","燙到手才懂，安全不是口號。"],["✂️","剪刀","不滿意的地方，就有價值去解決","剪壞的紙板最後變成專題的底座。"],["📏","尺","重要數值自行重算，不要只信 AI 的答案","量錯 1 公分，整台車跑偏。"],["🪚","鋸子","都要再修，只有更好，沒有最好","鋸歪的木條，磨一磨變造型。"],["🔋","電池","你，想要解決什麼問題？你，有多想要解決這個問題？","接反燒掉的板子，至今還掛在牆上。"],["🎨","顏料","先求有梗好玩，再談學習成效","塗壞的顏色，反而最受學生歡迎。"]];
 const wall=document.getElementById('wall'),panel=document.getElementById('panel');
 tools.forEach(([icon,name,quote,story])=>{const d=document.createElement('div');d.className='tool';d.innerHTML=icon+`<span>${name}</span>`;d.onclick=()=>{panel.style.display='block';panel.innerHTML=`<h2>${icon} ${name}</h2><p><b>腦波弱老闆說：</b>${quote}</p><p>${story}</p>`;panel.scrollIntoView({behavior:'smooth'})};wall.appendChild(d)});
-</script></body></html>
+</script><script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

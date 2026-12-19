@@ -213,7 +213,7 @@ footer{color:var(--muted);font-size:.88rem;border-top:1.5px solid var(--line);ma
  .hero{padding:16px 14px 14px;border-radius:16px}
  .hero h1{font-size:1.45rem;margin:.2em 0 .18em}
  .hero .one{font-size:.92rem;margin:0 0 10px}
- .bignums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .bignums{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
  .bignum{min-width:0;padding:8px 6px;border-radius:12px}
  .bignum b{font-size:1.45rem}
  .bignum span{font-size:.76rem}

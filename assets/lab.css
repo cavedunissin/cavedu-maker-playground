@@ -225,3 +225,8 @@ footer{color:var(--muted);font-size:.88rem;border-top:1.5px solid var(--line);ma
  .wallentry .go{margin-left:0;width:100%;text-align:center;padding:8px 16px}
  .two{grid-template-columns:1fr}
 }
+.formulabox{background:#fffdf7;border:1.5px solid #e6c690;border-left:6px solid #1668b4;border-radius:14px;padding:16px 20px;margin:16px 0;color:var(--ink)}
+.formulabox h2{margin:.1em 0 .5em;font-size:1.15rem}
+.formulabox .formula{font-size:1.18rem;font-weight:900;text-align:center;background:#eef5fb;border-radius:10px;padding:12px 10px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.formulabox ul{margin:.4em 0;line-height:1.7}
+.formulabox .worked{background:#f6ecdd;border-radius:10px;padding:10px 14px;margin-top:10px;line-height:1.7}

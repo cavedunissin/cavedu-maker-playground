@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：PWM 不調電壓大小，它調「開的時間比例」，平均效果才是你要的。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">Duty D = t開 ÷ T　，　V平均 = D × Vs　，　T = 1 ÷ f</div><ul><li>D = duty cycle，一個週期裡「開」的時間比例（0–1，或 %）</li><li>t開 = 每週期導通時間（s 或 ms）</li><li>T = 週期（s）</li><li>f = PWM 頻率（Hz）</li><li>Vs = 電源電壓（V）</li><li>V平均 = 負載感受到的平均電壓（V）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 D = 50%、f = 490 Hz、Vs = 5 V：V平均 = 0.5 × 5 = 2.5 V。週期 T = 1 ÷ 490 ≈ 2.04 ms，其中開 1.02 ms、關 1.02 ms。注意發熱看的是 RMS 電壓 5 × √0.5 ≈ 3.54 V，不是平均值 2.5 V，兩者不要混用。</div><p><b>原理與提出者：</b>PWM（脈波寬度調變）不改變電壓大小，而是快速開關、改變開的時間比例；眼睛的視覺暫留與馬達的轉動慣性會把快速變化平均掉，所以看起來像電壓被調小了。頻率太低時平均不掉，就會看到閃爍或聽到馬達抖動。</p></section>
 <details class="fold"><summary>教師提問</summary><p>PWM 調暗的 LED，用手機慢動作拍會看到什麼？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「PWM 調光調速：用開關騙眼睛」這個 lab。頁面上有這些控制項：「Duty cycle」滑桿（0–100 %）、「PWM 頻率」滑桿（10–5000 Hz）、「電源電壓」滑桿（3–12 V）、「負載」選單（LED 調光／直流馬達調速），調整後畫面與量化結果會即時更新。學習目標是：理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。要打破的誤解是：調光就是把電壓調小，跟水龍頭一樣。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

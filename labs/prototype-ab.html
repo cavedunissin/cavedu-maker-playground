@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：迭代不是失敗，是用小成本買到真資訊。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">SE = √[pA(1−pA)/n + pB(1−pB)/n]；z = (pB − pA) ÷ SE</div><ul><li>pA、pB = 兩版成功率（比例，0–1）；n = 每版測試人數（人）</li><li>SE = 差異的標準誤（比例，×100 換成百分點），代表抽樣造成的波動大小</li><li>|z| &gt; 1.96 約對應 95% 信心水準下差異顯著（常態近似）</li></ul><div class="worked"><b>代入本頁預設值：</b>pA = 0.70、pB = 0.85、n = 20，差異 15 個百分點；SE = √(0.70×0.30/20 + 0.85×0.15/20) ≈ 0.130（13.0 個百分點），z = 0.15 ÷ 0.130 ≈ 1.15，未達 1.96，證據不足。圖上誤差線是 95% 信賴區間（A 版約 48–85%、B 版約 64–95%），兩者大幅重疊。</div><p><b>原理與提出者：</b>成功率是抽樣估計，人數少時波動大，標準誤約以 1/√n 的速度隨人數增加而縮小。誤差線採用 Wilson score interval（Edwin B. Wilson，1927 年），在小樣本時比常態近似更可靠。</p></section>
 <details class="fold"><summary>教師提問</summary><p>A 版成功率 80%、B 版 90%，各測 10 人，能宣布 B 獲勝嗎？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「原型迭代 A/B：用數據選版本」這個 lab。頁面上有這些控制項：「A 版任務成功率」滑桿（30–100 %）、「B 版任務成功率」滑桿（30–100 %）、「每版測試人數」滑桿（5–100 人）、「B 版成本增加」滑桿（-30–100 %），調整後畫面與量化結果會即時更新。學習目標是：用成功率與信賴區間判斷哪一版設計真的比較好。要打破的誤解是：第一版就該完美，改版代表失敗。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

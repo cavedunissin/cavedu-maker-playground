@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：電阻不是配角，它決定 LED 的電流與壽命。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">R = (Vs − Vf) ÷ I　，　I = (Vs − Vf) ÷ R　，　P = I² × R</div><ul><li>R = 需要的限流電阻（Ω）</li><li>Vs = 電源電壓（V）</li><li>Vf = LED 順向電壓，亮起來時 LED 自己吃掉的電壓（V）</li><li>I = 流過 LED 的電流（A；1 A = 1000 mA）</li><li>P = 電阻消耗的功率、變成熱（W）</li></ul><div class="worked"><b>代入本頁預設值：</b>Vs = 5 V、紅光 Vf = 2.0 V、目標電流 15 mA = 0.015 A：R = (5 − 2.0) ÷ 0.015 = 200 Ω。實際選標準值 220 Ω 後，I = (5 − 2.0) ÷ 220 ≈ 0.0136 A = 13.6 mA，電阻發熱 P = 0.0136² × 220 ≈ 0.041 W = 41 mW，用一般 1/4 W 電阻很安全。</div><p><b>原理與提出者：</b>歐姆定律 V = I × R，由德國物理學家 Georg Simon Ohm 於 1827 年發表。LED 不是電阻、電壓幾乎固定在 Vf，所以要先扣掉 Vf，剩下的電壓才由電阻用歐姆定律決定電流。</p></section>
 <details class="fold"><summary>教師提問</summary><p>5V 接紅光 LED 不加電阻，為什麼一下就燒？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「LED 電阻計算：歐姆定律保命」這個 lab。頁面上有這些控制項：「電源電壓」滑桿（3–12 V）、「LED 顏色（順向電壓）」選單（紅光 Vf=2.0V／綠光 Vf=2.2V／藍光 Vf=3.2V／白光 Vf=3.2V）、「目標電流」滑桿（5–30 mA）、「實際選用電阻」選單（47 Ω／100 Ω／150 Ω／220 Ω／330 Ω／470 Ω／1 kΩ），調整後畫面與量化結果會即時更新。學習目標是：用歐姆定律選出 LED 限流電阻，看電流與亮度。要打破的誤解是：LED 直接接電池就好，亮就代表沒問題。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

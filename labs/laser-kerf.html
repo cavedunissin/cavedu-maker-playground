@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：雷射光束有寬度，設計時要先把切縫算進去。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">卡榫實際寬 = 設計寬 − kerf；槽實際寬 = 設計寬 + kerf（mm）</div><ul><li>kerf = 雷射切縫寬度（mm），光束沿圖面路徑中心走，兩邊各吃掉 kerf/2</li><li>間隙 = 槽實際寬 − 卡榫實際寬（mm，×1000 換成 µm）</li><li>每邊補償量 = kerf / 2（mm）：外輪廓往外擴、內輪廓（槽）往內縮</li></ul><div class="worked"><b>代入本頁預設值：</b>卡榫與槽都畫 3.00 mm、kerf = 0.15 mm，未補償時卡榫實際 3.00 − 0.15 = 2.85 mm、槽實際 3.00 + 0.15 = 3.15 mm，間隙 0.30 mm = 300 µm，所以鬆。若目標成品都是 3.00 mm，圖面卡榫要畫 3.15 mm、槽要畫 2.85 mm，也就是每邊補償 0.075 mm，且內外方向相反。</div><p><b>原理與提出者：</b>雷射光束有寬度，切割會移除材料：外形被切小、孔槽被切大，誤差在配合處加倍。實務上先切測試片量出自己機器的 kerf，再做補償。</p></section>
 <details class="fold"><summary>教師提問</summary><p>卡榫畫 3mm、槽也畫 3mm，為什麼組起來鬆鬆的？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「雷射切割 Kerf：切縫吃掉的尺寸」這個 lab。頁面上有這些控制項：「Kerf 切縫寬度」滑桿（0.05–0.4 mm）、「卡榫設計寬度」滑桿（2.6–3.4 mm）、「槽設計寬度」滑桿（2.6–3.4 mm）、「Kerf 補償」選單（不補償／已補償（圖面外擴 kerf/2）），調整後畫面與量化結果會即時更新。學習目標是：算出 kerf 對卡榫鬆緊的影響，學會補償設計尺寸。要打破的誤解是：圖上尺寸就是成品尺寸，畫多少切多少。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

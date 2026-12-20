@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：感測器先把物理量變電阻，分壓再把電阻變電壓，ADC 最後變數字。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">Vout = Vcc × Rf ÷ (Rs + Rf)　，　ADC 讀值 = Vout ÷ Vcc × 1023</div><ul><li>Vcc = 電源電壓（V）</li><li>Rs = 感測器電阻，會隨光或溫度改變（Ω）</li><li>Rf = 固定電阻（Ω）</li><li>Vout = 中間點輸出電壓，送進微控制器（V）</li><li>ADC 讀值 = 10-bit 類比轉數位結果（0–1023，無單位）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設光敏電阻、照度 300 lux、Rf = 10 kΩ、Vcc = 5 V。本頁模型算出 Rs ≈ 23.2 kΩ，Vout = 5 × 10 ÷ (23.2 + 10) ≈ 1.51 V，ADC 讀值 ≈ 1.51 ÷ 5 × 1023 ≈ 308。光越強 Rs 越小，Vout 就越接近 5 V。</div><p><b>原理與提出者：</b>分壓原理來自串聯電路：同一股電流流過 Rs 與 Rf，電壓依電阻比例分配（歐姆定律與克希荷夫電壓定律，1845 年）。感測器本身只改變電阻，沒有分壓就沒有可讀的電壓；頁面裡 Rs 隨照度的關係是近似模型，實物要查該顆感測器的規格表。</p></section>
 <details class="fold"><summary>教師提問</summary><p>為什麼光敏電阻要串一顆固定電阻，微控制器才讀得到？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「分壓與感測器：把世界變電壓」這個 lab。頁面上有這些控制項：「感測器」選單（光敏電阻（照度）／熱敏電阻 NTC（溫度））、「環境刺激（lux 或 °C）」滑桿（0–1000）、「固定電阻」滑桿（1–100 kΩ）、「電源電壓」選單（5 V／3.3 V），調整後畫面與量化結果會即時更新。學習目標是：用分壓電路把光／溫度變化轉成可讀的電壓與 ADC 數值。要打破的誤解是：感測器直接輸出「亮度」或「溫度」這種數字。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

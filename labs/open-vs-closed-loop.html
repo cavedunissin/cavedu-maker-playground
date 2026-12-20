@@ -28,6 +28,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：開迴路靠猜，閉迴路靠量；量了還要會修正才算控制。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">誤差 e = 目標 − 量測值　，　PWM閉迴路 = PWM基準 + 增益 × e × 0.35（本頁模型）</div><ul><li>e = 轉速誤差（rpm）</li><li>PWM基準 = 依目標算出的開迴路設定（%）</li><li>增益 = 修正力道（無單位）</li><li>0.35 = 本頁模型把誤差換成 PWM 修正量的係數（%／rpm）</li><li>擾動 = 載重或坡度造成的掉速比例（%）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設目標 180 rpm、擾動 30%、增益 1.2：PWM基準 = 180 ÷ 300 × 100 = 60%。擾動加入後開迴路掉到約 126 rpm（誤差 54 rpm）就不管了；閉迴路量到誤差、把 PWM 拉高到約 72%，轉速補回約 151 rpm（誤差約 29 rpm）。誤差還沒歸零，因為純比例修正需要「留一點誤差」才有修正量——這正是 PID 需要積分項的原因。</div><p><b>原理與提出者：</b>負回授（negative feedback）：量測輸出、算出誤差、反向修正。Harold S. Black 於 1927 年提出負回授放大器的概念，後來成為幾乎所有自動控制的基礎。開迴路只下命令不檢查結果，閉迴路則靠感測器把擾動與誤差即時補回來；增益太大又會修正過頭、來回震盪。</p></section>
 <details class="fold"><summary>教師提問</summary><p>閉迴路為什麼還需要調增益？增益太大會怎樣？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「開迴路 vs 閉迴路：擾動下見真章」這個 lab。頁面上有這些控制項：「目標轉速」滑桿（50–300 rpm）、「擾動強度（載重/坡度）」滑桿（0–60 %）、「閉迴路修正增益」滑桿（0–3），調整後畫面與量化結果會即時更新。學習目標是：在擾動下比較開迴路與閉迴路的速度控制誤差。要打破的誤解是：有感測器就自動準確，裝上就好。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

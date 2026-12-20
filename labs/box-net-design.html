@@ -30,6 +30,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：展開圖要算黏貼邊、排版與廢料，材料帳才會準。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">盒子表面積 = 2(LW + LH + WH)（cm²）</div><ul><li>L、W、H = 盒長、盒寬、盒高（cm）；tab = 黏貼邊寬（cm）</li><li>本頁展開外框：寬 = 2W + 2H + tab、高 = L + 2H（cm）</li><li>材料利用率 = 每張板個數 × 展開圖面積 ÷ 板材面積 × 100%（%）</li><li>容積 = L × W × H（cm³）</li></ul><div class="worked"><b>代入本頁預設值：</b>L = 12、W = 9、H = 7、tab = 1.5 cm，表面積 = 2(108 + 84 + 63) = 510 cm²；本頁以 1.5 × 26 × 0.8 ≈ 31 cm² 估算黏貼邊（0.8 是本頁的形狀估算係數，實作請依圖面量測），展開圖面積約 541 cm²。展開外框 33.5 × 26 cm，轉向排版後 60 × 40 cm 板材可做 2 個，利用率 = 2 × 541 ÷ 2400 ≈ 45%；容積 = 756 cm³。</div><p><b>原理與提出者：</b>展開（忽略板厚與折彎）不改變面積，所以六個面的面積是材料下限；但真正要買的材料還要加上黏貼邊與排版切剩的廢料，外框尺寸決定一張板排得下幾個。</p></section>
 <details class="fold"><summary>教師提問</summary><p>為什麼展開圖排版方式會影響一張板能做幾個盒子？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「展開圖設計：盒子不只是六個面」這個 lab。頁面上有這些控制項：「盒長」滑桿（4–30 cm）、「盒寬」滑桿（4–30 cm）、「盒高」滑桿（3–25 cm）、「黏貼邊寬」滑桿（0.5–3 cm）、「板材大小」選單（60×40 cm／90×60 cm／30×30 cm），調整後畫面與量化結果會即時更新。學習目標是：算出紙盒展開圖尺寸、材料用量與板材利用率。要打破的誤解是：盒子就是六個面，面積加起來就是材料。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

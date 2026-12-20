@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：操作方式要配合人的能力，不是要求人配合機器。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">MT = a + b × log₂(D / W + 1)（秒）</div><ul><li>MT = 移動到目標並按下的時間（秒）</li><li>D = 移動距離（cm）；W = 目標寬度（cm），D/W 無單位</li><li>a、b = 依裝置與使用者而定的常數（秒、秒/bit）；本頁示例值 a = 0.20、b = 0.15，不是固定常數</li><li>log₂(D/W + 1) = 難度指數（bits），距離越遠、目標越小，數值越大</li></ul><div class="worked"><b>代入本頁預設值：</b>D = 25 cm、W = 6 cm，難度指數 = log₂(25/6 + 1) ≈ 2.37 bits，MT = 0.20 + 0.15 × 2.37 ≈ 0.56 秒；頁面再除以配對適合度 0.95，得到約 0.58 秒。頁面顯示的成功率 95% 是本頁配對表的估算，不是 Fitts 定律本身算出來的。</div><p><b>原理與提出者：</b>Fitts 定律由 Paul Fitts 於 1954 年提出：操作時間隨距離增加、隨目標變大而減少，而且是對數關係。無障礙設計的直接做法就是加大目標、縮短距離，並選使用者真的能操作的輸入方式。</p></section>
 <details class="fold"><summary>教師提問</summary><p>只能吹氣的使用者，要怎麼「按」下開關？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「無障礙開關：讓每個人都能操作」這個 lab。頁面上有這些控制項：「使用者能力」選單（手指可精準按／手掌可推壓／頭部可移動／只能吹氣）、「開關型式」選單（大按鈕（手掌壓）／小按鈕（指尖）／搖桿／吹氣開關）、「目標大小」滑桿（1–12 cm）、「移動距離」滑桿（5–60 cm），調整後畫面與量化結果會即時更新。學習目標是：依使用者能力選開關型式，用 Fitts 定律估操作時間與成功率。要打破的誤解是：無障礙是附加功能，做完產品再補就好。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

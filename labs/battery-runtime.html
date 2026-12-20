@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：比電池要比 Wh 與重量，mAh 單獨看會騙人。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">能量 Wh = (mAh ÷ 1000) × V　，　續航（h）= 可用 Wh ÷ 負載功率（W）</div><ul><li>mAh = 容量，電荷量（毫安培小時；÷1000 換成 Ah）</li><li>V = 電池電壓（V）</li><li>Wh = 能量（瓦特小時），1 Wh = 用 1 W 供電 1 小時</li><li>可用 Wh = 總 Wh × 效率（本頁假設 85%）</li><li>重量（g）≈ Wh ÷ 能量密度（Wh/kg）× 1000</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 5000 mAh、3.7 V、負載 5 W、鋰離子 200 Wh/kg：能量 = 5 × 3.7 = 18.5 Wh，可用 18.5 × 0.85 ≈ 15.7 Wh，續航 = 15.7 ÷ 5 ≈ 3.1 小時；重量約 18.5 ÷ 200 × 1000 ≈ 93 g；放電電流 = 5 ÷ 3.7 ≈ 1.35 A，約 0.27C。</div><p><b>原理與提出者：</b>mAh 只講電荷、不講電壓，所以不同電壓的電池不能只比 mAh；乘上電壓得到 Wh 才是真正的能量（能量 = 功率 × 時間）。85% 是本頁假設的轉換與可用容量效率，實際續航還受溫度、放電電流與電池老化影響。</p></section>
 <details class="fold"><summary>教師提問</summary><p>3.7V 10000mAh 和 12V 3000mAh，哪顆能量比較多？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「電池容量與續航：mAh 不是全部」這個 lab。頁面上有這些控制項：「容量」滑桿（500–20000 mAh）、「電池電壓」選單（3.7 V（單顆鋰電）／7.4 V（2S 鋰電）／12 V（鉛酸／3S））、「負載功率」滑桿（0.5–50 W）、「電池種類」選單（鋰離子（200 Wh/kg）／鎳氫（80 Wh/kg）／鉛酸（35 Wh/kg）），調整後畫面與量化結果會即時更新。學習目標是：用 Wh 算續航，並把電池重量一起納入選型。要打破的誤解是：mAh 越大越好，買最大顆就對了。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

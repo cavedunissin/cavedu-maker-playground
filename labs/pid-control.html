@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：P 管力道、I 管補差、D 管煞車，三者分工明確。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">誤差 e = 目標 − 目前　，　輸出 u = Kp×e + Ki×∫e dt + Kd×(de÷dt)</div><ul><li>e = 誤差（°C）</li><li>u = 加熱功率輸出，本頁限制在 0–100（%）</li><li>Kp = 比例增益（%／°C），看現在差多少</li><li>Ki = 積分增益（%／(°C·s)），累積過去的誤差、消除穩態偏差</li><li>Kd = 微分增益（%·s／°C），看誤差變化速度、提前煞車</li><li>∫e dt = 誤差對時間的累積（°C·s）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 Kp = 2.5、Ki = 0.12、Kd = 0.4、目標 65 °C、起始 25 °C：起始誤差 e = 40 °C，P 項 = 2.5 × 40 = 100，光 P 項就把輸出推到上限 100% 全力加熱（此時 I 項還小、D 項約 0）。接近目標後 e 變小、P 項退場，I 項補掉殘差、D 項壓住衝過頭的趨勢；本頁模型跑完最高約 65.6 °C（超調約 0.6 °C）、最後停在約 65.0 °C。</div><p><b>原理與提出者：</b>三項控制的理論由 Nicolas Minorsky 於 1922 年研究美國海軍自動操舵時提出：好舵手同時看現在的航向誤差、累積的偏移與轉向速度。實用的調參法則由 John G. Ziegler 與 Nathaniel B. Nichols 於 1942 年發表（Ziegler–Nichols 法），至今仍是調 PID 的經典起點。</p></section>
 <details class="fold"><summary>教師提問</summary><p>只有 P 的時候，為什麼溫度永遠差目標一點點？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「PID 入門：調參不是玄學」這個 lab。頁面上有這些控制項：「Kp（比例）」滑桿（0–8）、「Ki（積分）」滑桿（0–1）、「Kd（微分）」滑桿（0–3）、「目標溫度」滑桿（40–90 °C），調整後畫面與量化結果會即時更新。學習目標是：親手調 P/I/D，看溫度控制曲線的上升、震盪與穩態誤差。要打破的誤解是：PID 調參是玄學，靠運氣轉旋鈕。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

@@ -30,6 +30,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：桿長不是裝飾，它直接決定機構能不能動、怎麼動。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">Grashof 條件：s + l ≤ p + q</div><ul><li>s = 四根桿中最短的一根（mm）；l = 最長的一根（mm）</li><li>p、q = 中間長度的兩根（mm）</li><li>成立時，最短桿有機會整圈旋轉（曲柄）；不成立時，每根桿都只能來回擺，不能整圈轉</li></ul><div class="worked"><b>代入本頁預設值：</b>a = 40 mm、b = 120 mm、c = 90 mm、d = 130 mm。由小到大排是 40、90、120、130，所以 s + l = 40 + 130 = 170 mm，p + q = 90 + 120 = 210 mm。170 ≤ 210，條件成立，而且最短的 a 正是曲柄，所以 a 能整圈轉、c 來回搖擺——雨刷與搖頭風扇就是這種曲柄搖桿機構。試著把 a 拉長到讓 s + l &gt; p + q，動畫就會開始卡。</div><p><b>原理與提出者：</b>這是四連桿能不能整圈轉的判準，由德國工程師法蘭茲・格拉蕭夫（Franz Grashof）在 19 世紀提出，所以叫 Grashof 條件。注意它只判斷「能不能轉整圈」，連桿上某點畫出什麼軌跡，還要看桿長比例與取點位置，本頁紅點軌跡就是這樣來的。</p></section>
 <details class="fold"><summary>教師提問</summary><p>把曲柄拉長到不能整圈轉時，機構會卡在哪裡？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「四連桿機構：桿長決定軌跡」這個 lab。頁面上有這些控制項：「曲柄 a」滑桿（20–90 mm）、「連桿 b」滑桿（60–180 mm）、「搖桿 c」滑桿（40–140 mm）、「機架 d（兩固定軸距離）」滑桿（80–180 mm）、「曲柄角度」滑桿（0–360°），調整後畫面與量化結果會即時更新。學習目標是：用四支桿的長度預測輸出桿會不會整圈轉、軌跡長什麼樣。要打破的誤解是：連桿只是把東西連起來，長短差不多就好。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

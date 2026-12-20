@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：每顆感測器都有盲區與條件，讀值前先問它量不量得到。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">距離 d = c × t回波 ÷ 2　，　聲速 c ≈ 331.3 + 0.606 × T（m/s）</div><ul><li>d = 障礙物距離（m）</li><li>c = 聲速（m/s）</li><li>t回波 = 聲波來回時間（s）</li><li>T = 氣溫（°C）</li><li>除以 2 是因為 t回波 包含去程加回程</li></ul><div class="worked"><b>代入本頁預設值：</b>預設距離 80 cm、氣溫 25 °C：c = 331.3 + 0.606 × 25 ≈ 346.5 m/s，回波時間 t = 2 × 0.80 ÷ 346.5 ≈ 0.00462 s = 4618 µs。若程式寫死假設 20 °C 的聲速，讀值會變成約 80.7 cm，差了 0.7 cm——溫度補償就是在修這個誤差。</div><p><b>原理與提出者：</b>回波測距（echo ranging）就是量聲波「去再回來」的時間、乘聲速再除以 2，聲納與蝙蝠用的都是同一招。距離小於約 2 cm 時，發射還沒結束回波就回來了，模組分不出來，這就是盲區；聲速隨溫度變，所以精密量測要補償溫度。</p></section>
 <details class="fold"><summary>教師提問</summary><p>障礙物貼太近時，超音波為什麼反而讀不到？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「超音波距離與盲區：量不到的地方」這個 lab。頁面上有這些控制項：「障礙物距離」滑桿（1–450 cm）、「偏離正前方角度」滑桿（0–40°）、「障礙物寬度」滑桿（2–60 cm）、「氣溫」滑桿（0–40 °C），調整後畫面與量化結果會即時更新。學習目標是：理解 HC-SR04 的盲區、波束角與溫度對測距的影響。要打破的誤解是：感測器什麼都量得到，數字出來就是真的。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

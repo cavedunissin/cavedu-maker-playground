@@ -29,6 +29,7 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div></section>
 <div class="takeaway">核心重點：H 橋用四個開關決定電流方向，程式才能控制正反轉。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">V馬達平均 ≈ 方向 × D × Vs　（方向：正轉 +1、反轉 −1、煞車／滑行 0）</div><ul><li>Vs = 馬達電源電壓（V）</li><li>D = PWM duty cycle（0–1）</li><li>V馬達平均 = 馬達兩端平均電壓，正負號代表極性（V）</li><li>IN1／IN2 = 決定四個開關誰導通、電流往哪流（HIGH／LOW）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 IN1 = HIGH、IN2 = LOW（正轉）、D = 70%、Vs = 7.4 V：V馬達平均 ≈ +1 × 0.7 × 7.4 ≈ +5.18 V（理想值，未扣驅動晶片壓降）。本頁簡化模型給出轉速約 126 rpm、電流約 0.75 A、功率約 5.5 W；真實轉速與電流還看馬達規格與負載。</div><p><b>原理與提出者：</b>H 橋用四個開關排成 H 形，馬達在中間橫槓；對角的一對導通就決定電流方向，換另一對就反轉。兩端接同電位時馬達被短接、靠發電機效應煞車；兩端都斷開則滑行。方向由 IN1／IN2 管、速度由 PWM 管，兩個維度分開控制。</p></section>
 <details class="fold"><summary>教師提問</summary><p>煞車和滑行差在哪？下坡小車該用哪個？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「H 橋與馬達方向：四個開關的邏輯」這個 lab。頁面上有這些控制項：「IN1」選單（HIGH（1）／LOW（0））、「IN2」選單（LOW（0）／HIGH（1））、「ENA PWM duty」滑桿（0–100 %）、「馬達電源」滑桿（3–12 V），調整後畫面與量化結果會即時更新。學習目標是：用 IN1/IN2 與 PWM 理解馬達正轉、反轉、煞車與滑行。要打破的誤解是：馬達反接就好，方向控制不用電路。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>

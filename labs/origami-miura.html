@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>摺紙工程與三浦摺疊：一拉就展開｜CAVEDU Maker Playground</title>
+<meta name="description" content="調展開程度與摺角，看三浦摺疊怎麼用一個動作把大平面收小、再拉開，認識衛星太陽能板與摺紙工程。">
+<meta property="og:title" content="摺紙工程與三浦摺疊：一拉就展開｜CAVEDU Maker Playground">
+<meta property="og:description" content="調展開程度與摺角，看三浦摺疊怎麼用一個動作把大平面收小、再拉開，認識衛星太陽能板與摺紙工程。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
+<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#b94a1c 0%,#23170e 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">機構與運動</span>
+<h1>摺紙工程與三浦摺疊</h1>
+<p>一張大平面怎麼塞進小火箭、到太空再自己展開？拉展開程度，看所有摺線怎麼一起動。</p>
+<div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="380" aria-label="三浦摺疊展開與收合示意模擬畫面"></canvas>
+<div class="controls">
+<div class="ctl"><label for="deploy">展開程度<output id="deploy-val"></output></label><input type="range" id="deploy" min="0" max="100" step="1" value="35" data-unit=" %"></div>
+<div class="ctl"><label for="gamma">平行四邊形銳角 γ<output id="gamma-val"></output></label><input type="range" id="gamma" min="30" max="75" step="1" value="55" data-unit="°"></div>
+<div class="ctl"><label for="cols">橫向格數<output id="cols-val"></output></label><input type="range" id="cols" min="3" max="10" step="1" value="6" data-unit=" 格"></div>
+<div class="ctl"><label for="rows">縱向格數<output id="rows-val"></output></label><input type="range" id="rows" min="2" max="8" step="1" value="4" data-unit=" 格"></div></div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">先把展開程度從 0 拉到 100：注意不是一格一格輪流開，而是整張一起動。再改 γ，看斜邊角度怎麼改變收合的形狀。本頁是幾何示意模型，不是真實材料模擬。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>摺紙只是美勞，工程上要展開大平面只能靠很多馬達和鉸鏈慢慢打開。</div>
+<div class="takeaway">核心重點：三浦摺疊把「展開順序」寫進摺痕幾何裡。整張只有一個自由度，拉對角兩端就全開、推回去就全收——馬達越少，重量與故障點越少。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">單格面積 A = a × b × sin γ　，　收納比 = 展開面積 ÷ 收合投影面積</div><ul>
+<li>a、b = 平行四邊形兩邊長（cm）；γ = 銳角（°），本頁滑桿可調 30–75°</li>
+<li>sin γ 決定格子「斜多少」：γ 越接近 90° 越像長方形，越小越扁斜</li>
+<li>自由度 = 1：所有摺線被幾何綁在一起，知道一個摺角就知道全部</li>
+<li>剛性摺紙（rigid origami）：每一面保持平坦不彎折，所以硬板加鉸鏈也能這樣摺</li>
+<li>本頁投影面積用示意模型估算（摺角越大、投影越小），真實收納比還受板厚與鉸鏈限制</li></ul>
+<div class="worked"><b>代入例子：</b>a = b = 10 cm、γ = 55°，單格面積 = 10 × 10 × sin55° ≈ 81.9 cm²。6 × 4 = 24 格，展開約 1,966 cm²，接近一張 44 × 44 cm 的板。若收合後投影只剩約 18%（本頁模型展開 0% 時），收納比約 5.5 倍——同樣面積，收起來占的平面位置小五倍多。</div>
+<p><b>原理與提出者：</b>三浦摺疊（Miura-ori）由日本宇宙工學者三浦公亮（Kōryō Miura）約 1970 年提出，原本研究太空可展開結構。1995 年發射的日本 Space Flyer Unit 衛星用它展開太陽能板陣列；同一摺法也用在可一拉全開的地圖。摺紙工程（origami engineering）後來擴展到醫療支架與導管、機器人夾爪與人工肌肉、建築遮陽與可展開屋頂、包裝與安全氣囊摺疊——共同問題都是「大東西怎麼先變小、到定位再變大」。</p></section>
+<section><h2>摺紙工程用在哪裡？</h2><div class="smallcards">
+<section class="smallcard"><h3>🛰️ 太空</h3><p>太陽能板、天線、遮陽罩要大，火箭整流罩卻很小。摺好發射、到軌道一拉展開，少用馬達。</p></section>
+<section class="smallcard"><h3>🩺 醫療</h3><p>支架、導管要從小切口或血管送進去，再在體內撐開；摺痕讓它先細後粗。</p></section>
+<section class="smallcard"><h3>🤖 機器人</h3><p>摺紙夾爪與人工肌肉用摺痕當鉸鏈與傳動，一片材料就同時是結構和機構。</p></section>
+<section class="smallcard"><h3>🏠 建築與包裝</h3><p>可展開遮陽、臨時 shelter、扁平運輸再立體成形的包裝，省的是運輸體積。</p></section>
+</div></section>
+<details class="fold"><summary>教師提問</summary><p>如果展開只要一個動作，為什麼太空任務還要小心？想想板厚、鉸鏈摩擦、溫度與「卡住一格」會發生什麼事。</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「摺紙工程與三浦摺疊：一拉就展開」這個 lab。頁面上有這些控制項：「展開程度」滑桿（0–100%）、「平行四邊形銳角 γ」滑桿（30–75°）、「橫向格數」滑桿（3–10 格）、「縱向格數」滑桿（2–8 格），調整後摺疊示意圖與收納比會即時更新。學習目標是：看懂三浦摺疊單一自由度、一拉全開的幾何，以及摺紙工程在太空、醫療、機器人與建築的應用。要打破的誤解是：摺紙只是美勞，工程展開只能靠很多馬達。請你：(1) 用國中生能懂的話解釋為什麼所有摺線會一起動；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個用 A4 紙真的摺三浦摺疊的延伸專題，列材料、摺痕畫法與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>A4 或 A3 紙、直尺、美工刀墊板、骨摺刀或沒水原子筆壓摺痕；進階用 PP 板＋膠帶鉸鏈做剛性版</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>壓摺痕用鈍器不用刀刃；紙邊會割手，快速拉開時別讓紙角掃到眼睛。</p></section>
+</div>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="box-net-design.html">展開圖設計</a></h3><p>同樣是平面變立體：盒子的展開圖怎麼算。</p></section>
+<section class="smallcard"><h3><a href="four-bar-linkage.html">四連桿機構</a></h3><p>摺痕是鉸鏈，連桿也是——自由度怎麼數。</p></section>
+<section class="smallcard"><h3><a href="truss-load.html">桁架結構載重</a></h3><p>展開之後還要撐得住：斜撐與三角形剛性。</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js?v=2"></script>
+<script>
+function update(){var dep=v("deploy")/100,gamma=v("gamma"),cols=v("cols"),rows=v("rows");
+ var fold=(1-dep)*75*Math.PI/180;               /* 示意摺角:全開0度,全收75度 */
+ var fx=Math.cos(fold), fy=Math.sqrt(1-0.55*Math.pow(Math.sin(fold),2));
+ var areaRatio=fx*fy, pack=1/Math.max(areaRatio,0.01);
+ clear();
+ var flatW=540,flatH=250,W=flatW*fx,H=flatH*fy;
+ var slant=(flatW/cols)*Math.tan((90-gamma)*Math.PI/180)*0.55*fx;
+ var px=W/cols,py=H/rows,amp=(1-dep)*py*0.34;
+ var ox=(720-W-slant)/2,oy=58+(flatH-H)/2;
+ function P(i,j){return [ox+i*px+(j%2?slant:0), oy+j*py+(i%2?amp:-amp)*(j%2?1:-1)*0.6]}
+ for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
+  var a=P(i,j),b=P(i+1,j),c=P(i+1,j+1),d=P(i,j+1);
+  var shade=((i+j)%2===0)?1:0, k=0.55+0.45*dep;
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();
+  ctx.fillStyle=shade?("rgba(217,119,54,"+(0.35+0.55*k)+")"):("rgba(253,230,170,"+(0.45+0.5*k)+")");
+  ctx.fill();ctx.strokeStyle="#8a4a22";ctx.lineWidth=1.6;ctx.stroke();
+  if(dep>0.85){ctx.fillStyle="rgba(36,91,120,.55)";ctx.beginPath();
+   ctx.arc((a[0]+c[0])/2,(a[1]+c[1])/2,3,0,7);ctx.fill()}
+ }
+ /* 拉力箭頭 */
+ var midY=oy+H/2;
+ line(ox-46,midY,ox-10,midY,"#2d6a49",3);line(ox-18,midY-7,ox-8,midY,"#2d6a49",3);line(ox-18,midY+7,ox-8,midY,"#2d6a49",3);
+ line(ox+W+slant+46,midY,ox+W+slant+10,midY,"#2d6a49",3);line(ox+W+slant+18,midY-7,ox+W+slant+8,midY,"#2d6a49",3);line(ox+W+slant+18,midY+7,ox+W+slant+8,midY,"#2d6a49",3);
+ txt("拉",ox-52,midY-12,"#2d6a49","center",15);txt("拉",ox+W+slant+52,midY-12,"#2d6a49","center",15);
+ txt(dep>0.9?"全展開:太陽能板開始發電 ☀️":dep<0.1?"全收合:塞進火箭整流罩 🚀":"摺線一起動,整張同步開合",360,34,"#9a4416","center",16);
+ txt("三浦摺疊示意圖(非真實材料模擬)",360,356,"#6f6259","center",13);
+ if(dep===0&&cols>=10)txt("🦆 收得比鴨餅乾還小",360,330,"#9a4416","center",15);
+ metrics([["展開程度",fmt(dep*100,0)+" %"],["投影面積比",fmt(areaRatio*100,0)+" %"],
+  ["收納比(示意)",fmt(pack,1)+" 倍"],["自由度","1(一個動作全開)"],
+  ["格子總數",fmt(cols*rows,0)+" 格"],["單格面積 a=b=10cm",fmt(100*Math.sin(gamma*Math.PI/180),1)+" cm²"]]);
+ verdict(dep>0.9?"全展開了。注意格子是平行四邊形不是長方形——斜邊就是讓所有摺線綁在一起的關鍵。":
+  dep<0.1?"全收合:投影面積只剩約 "+fmt(areaRatio*100,0)+"%。真實硬板還要加上板厚與鉸鏈,收納比會比示意模型小。":
+  "拉到一半最能看出來:沒有哪一格先開,因為整個結構只有一個自由度。試著改 γ,看斜邊怎麼影響收合形狀。","");
+}
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

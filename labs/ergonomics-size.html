@@ -26,7 +26,7 @@
 <div class="ctl"><label for="btn">按鈕直徑<output id="btn-val"></output></label><input type="range" id="btn" min="6" max="30" step="1" value="14" data-unit=" mm"></div></div>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div>
-<p class="hint">調手掌長、握把直徑與按鈕間距，看舒適分數與誤觸率。</p>
+<p class="hint">調手掌長、握把直徑與按鈕間距，看手部示意圖包覆握把的程度、舒適分數與誤觸率。手部為示意圖，非精確比例。</p>
 </section>
 <div class="mis"><b>先打破誤解：</b>一個尺寸適合所有人，大人能用小孩也能用。</div>
 
@@ -50,7 +50,32 @@ function update(){var hand=v("hand"),grip=v("grip"),spacing=v("spacing"),btn=v("
  var gripScore=Math.exp(-Math.pow((grip-optGrip)/14,2))*100;
  var fingerW=hand*0.95,errRate=Math.max(0,Math.min(60,(fingerW+btn-spacing*1.15)*2.2));
  var comfort=Math.round(gripScore*0.65+(100-errRate*1.4)*0.35);
- clear();var cx=250,cy=185;
+ clear();var cx=250,cy=185,r=grip*1.7,hs=hand/18;
+ // 手部示意圖：手掌＋四指包覆握把、拇指在下方（示意，非精確比例）
+ ctx.lineCap="round";
+ ctx.fillStyle="#eec39b";ctx.strokeStyle="#b97a4a";ctx.lineWidth=2;
+ ctx.beginPath();ctx.ellipse(cx-r-34*hs,cy+26*hs,52*hs,74*hs,0.35,0,7);ctx.fill();ctx.stroke(); // 手掌
+ ctx.save();ctx.translate(cx-r-58*hs,cy+78*hs);ctx.rotate(0.5);ctx.fillRect(-24*hs,0,48*hs,86*hs);ctx.strokeRect(-24*hs,0,48*hs,86*hs);ctx.restore(); // 手腕
+ for(var f=0;f<4;f++){var fr=r+13*hs+f*3,fa0=-2.45+f*0.16,fa1=0.55-f*0.28; // 四指繞握把
+  ctx.strokeStyle=f%2?"#e8b586":"#eec39b";ctx.lineWidth=(19-f*1.5)*hs;
+  ctx.beginPath();ctx.arc(cx,cy,fr,fa0,fa1);ctx.stroke();
+  ctx.strokeStyle="rgba(185,122,74,.55)";ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(cx,cy,fr+(19-f*1.5)*hs/2,fa0,fa1);ctx.stroke();
+  var fx=cx+Math.cos(fa1)*fr,fy=cy+Math.sin(fa1)*fr; // 指尖＋指甲
+  circ(fx,fy,(9-f)*hs,"#f3d2ae","#b97a4a");
+  ctx.beginPath();ctx.ellipse(fx+3*hs,fy-2*hs,5*hs,3.5*hs,fa1,0,7);ctx.fillStyle="#fdf0e2";ctx.fill();}
+ ctx.strokeStyle="#e8b586";ctx.lineWidth=21*hs; // 拇指
+ ctx.beginPath();ctx.arc(cx-6*hs,cy+10*hs,r+16*hs,0.65,2.15);ctx.stroke();
+ var tx=cx-6*hs+Math.cos(2.15)*(r+16*hs),ty=cy+10*hs+Math.sin(2.15)*(r+16*hs);
+ circ(tx,ty,10*hs,"#f3d2ae","#b97a4a");
+ txt("手指包覆",cx+r+34,cy-r-6,"#9a5a2e","left",13);
+ txt("拇指",tx-8,ty+30,"#9a5a2e","center",13);
+ txt("手掌",cx-r-40*hs,cy+34*hs,"#9a5a2e","center",13);
+ // 手掌長尺寸線（示意）
+ var dx=44,dy1=cy-92*hs,dy2=cy+92*hs;
+ line(dx,dy1,dx,dy2,"#2f6f8f",2);line(dx-7,dy1,dx+7,dy1,"#2f6f8f",2);line(dx-7,dy2,dx+7,dy2,"#2f6f8f",2);
+ ctx.save();ctx.translate(dx-14,cy);ctx.rotate(-Math.PI/2);txt("手掌長 "+hand+" cm",0,0,"#2f6f8f","center",13);ctx.restore();
+ txt("✋ 手部示意圖（大小隨手掌長滑桿縮放，非精確量測）",cx,348,"#6f6259","center",13);
  ctx.strokeStyle="#c75b26";ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,grip*1.7,0,7);ctx.stroke();
  ctx.setLineDash([5,5]);ctx.strokeStyle="#3f7d5a";ctx.beginPath();ctx.arc(cx,cy,optGrip*1.7,0,7);ctx.stroke();ctx.setLineDash([]);
  txt("你的握把 Ø"+grip+"mm",cx,cy-grip*1.7-16,"#c75b26","center");

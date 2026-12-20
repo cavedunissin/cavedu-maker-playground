@@ -18,16 +18,18 @@
 <h1>桁架結構載重</h1>
 <p>比較斜撐數量與桿件粗細對桁架載重與變形的影響。</p>
 <div class="chips"><span class="chip">建議時間：30 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>材料越多越堅固，堆滿就對了。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">加減斜撐、換桿件粗細、加重載重，看承載上限、變形與安全係數。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="diag">斜撐數量<output id="diag-val"></output></label><input type="range" id="diag" min="0" max="10" step="1" value="4" data-unit=" 支"></div>
 <div class="ctl"><label for="thick">桿件厚度<output id="thick-val"></output></label><input type="range" id="thick" min="3" max="12" step="0.5" value="6" data-unit=" mm"></div>
 <div class="ctl"><label for="load">載重<output id="load-val"></output></label><input type="range" id="load" min="1" max="60" step="1" value="15" data-unit=" kg"></div>
 <div class="ctl"><label for="span">跨距<output id="span-val"></output></label><input type="range" id="span" min="40" max="160" step="10" value="100" data-unit=" cm"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">加減斜撐、換桿件粗細、加重載重，看承載上限、變形與安全係數。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>材料越多越堅固，堆滿就對了。</div>
+
 <div class="takeaway">核心重點：結構的強度來自形狀與力路徑，不是材料總量。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">安全係數 SF = 預估承載上限 / 實際載重　；　載重材料比 = 載重 / 材料用量</div><ul><li>SF = 安全係數（無單位）；SF &lt; 1 會垮，工程上通常希望 ≥ 2</li><li>載重、承載上限單位 kg（本頁用質量表示）；材料用量單位 kg；載重材料比單位 kg/kg</li><li>本頁的「承載上限」是教學用的經驗估算模型：斜撐越多承載越高但邊際遞減、桿厚影響約平方、跨距越長承載越低——不是放諸四海的物理公式</li></ul><div class="worked"><b>代入本頁預設值：</b>斜撐 4 支、桿厚 6 mm、載重 15 kg、跨距 100 cm。經驗模型估承載上限約 24.6 kg，SF = 24.6 / 15 ≈ 1.64：撐得住，但離工程常用的 2 還有一段。材料用量約 0.34 kg，載重材料比約 15 / 0.34 ≈ 45 kg/kg——用很少材料撐很多重量，就是桁架的本事。想提高 SF，先加斜撐（便宜有效），再考慮加粗。</div><p><b>原理與提出者：</b>三角形三邊長度固定、形狀就不會變（幾何剛性），所以桁架把力沿桿件軸向分散，而不是讓桿子被彎折；四邊形沒有斜撐就會側向變形。安全係數是工程實務的概念、沒有單一提出者；真實桁架要逐桿算軸力（節點法／截面法）並檢查挫屈，不能只靠本頁估算。</p></section>
 <details class="fold"><summary>教師提問</summary><p>同樣多的材料，為什麼三角形比四邊形穩？</p></details>

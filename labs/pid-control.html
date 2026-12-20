@@ -18,16 +18,18 @@
 <h1>PID 入門</h1>
 <p>親手調 P/I/D，看溫度控制曲線的上升、震盪與穩態誤差。</p>
 <div class="chips"><span class="chip">建議時間：35 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>PID 調參是玄學，靠運氣轉旋鈕。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">調 Kp、Ki、Kd 與目標溫度，模擬 120 秒加熱迴圈，看震盪與誤差。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="kp">Kp（比例）<output id="kp-val"></output></label><input type="range" id="kp" min="0" max="8" step="0.1" value="2.5" data-unit=""></div>
 <div class="ctl"><label for="ki">Ki（積分）<output id="ki-val"></output></label><input type="range" id="ki" min="0" max="1" step="0.02" value="0.12" data-unit=""></div>
 <div class="ctl"><label for="kd">Kd（微分）<output id="kd-val"></output></label><input type="range" id="kd" min="0" max="3" step="0.1" value="0.4" data-unit=""></div>
 <div class="ctl"><label for="sp">目標溫度<output id="sp-val"></output></label><input type="range" id="sp" min="40" max="90" step="1" value="65" data-unit=" °C"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">調 Kp、Ki、Kd 與目標溫度，模擬 120 秒加熱迴圈，看震盪與誤差。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>PID 調參是玄學，靠運氣轉旋鈕。</div>
+
 <div class="takeaway">核心重點：P 管力道、I 管補差、D 管煞車，三者分工明確。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">誤差 e = 目標 − 目前　，　輸出 u = Kp×e + Ki×∫e dt + Kd×(de÷dt)</div><ul><li>e = 誤差（°C）</li><li>u = 加熱功率輸出，本頁限制在 0–100（%）</li><li>Kp = 比例增益（%／°C），看現在差多少</li><li>Ki = 積分增益（%／(°C·s)），累積過去的誤差、消除穩態偏差</li><li>Kd = 微分增益（%·s／°C），看誤差變化速度、提前煞車</li><li>∫e dt = 誤差對時間的累積（°C·s）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 Kp = 2.5、Ki = 0.12、Kd = 0.4、目標 65 °C、起始 25 °C：起始誤差 e = 40 °C，P 項 = 2.5 × 40 = 100，光 P 項就把輸出推到上限 100% 全力加熱（此時 I 項還小、D 項約 0）。接近目標後 e 變小、P 項退場，I 項補掉殘差、D 項壓住衝過頭的趨勢；本頁模型跑完最高約 65.6 °C（超調約 0.6 °C）、最後停在約 65.0 °C。</div><p><b>原理與提出者：</b>三項控制的理論由 Nicolas Minorsky 於 1922 年研究美國海軍自動操舵時提出：好舵手同時看現在的航向誤差、累積的偏移與轉向速度。實用的調參法則由 John G. Ziegler 與 Nathaniel B. Nichols 於 1942 年發表（Ziegler–Nichols 法），至今仍是調 PID 的經典起點。</p></section>
 <details class="fold"><summary>教師提問</summary><p>只有 P 的時候，為什麼溫度永遠差目標一點點？</p></details>

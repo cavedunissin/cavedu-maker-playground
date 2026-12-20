@@ -18,16 +18,18 @@
 <h1>橋樑挑戰預算</h1>
 <p>在材料預算內設計橋，比較載重／成本比。</p>
 <div class="chips"><span class="chip">建議時間：35 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>用最多材料就會贏，預算只是限制。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">選材料、調用量、跨距與結構型式，看承載、成本與效率比。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="mat">材料</label><select id="mat"><option value="stick" selected>冰棒棍（NT$2/支）</option><option value="balsa">巴沙木條（NT$15/支）</option><option value="steel">鋼條（NT$60/支）</option></select></div>
 <div class="ctl"><label for="count">材料數量<output id="count-val"></output></label><input type="range" id="count" min="10" max="200" step="5" value="60" data-unit=" 支"></div>
 <div class="ctl"><label for="span">跨距<output id="span-val"></output></label><input type="range" id="span" min="30" max="120" step="5" value="60" data-unit=" cm"></div>
 <div class="ctl"><label for="design">結構型式</label><select id="design"><option value="beam" selected>平板樑</option><option value="truss">桁架</option><option value="arch">拱橋</option></select></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">選材料、調用量、跨距與結構型式，看承載、成本與效率比。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>用最多材料就會贏，預算只是限制。</div>
+
 <div class="takeaway">核心重點：工程的勝負是效率：每塊錢換到多少性能。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">效率 = 承載 / 總成本 × 100　（kg / NT$100）　；　總成本 = 支數 × 單價 + 固定成本</div><ul><li>承載單位 kg；總成本單位 NT$；效率 = 每花 NT$100 能換到多少承載（kg）</li><li>本頁承載是教學用經驗估算：材料強度係數 × 支數<sup>0.72</sup> × 結構係數（平板樑 0.35、拱橋 0.85、桁架 1.0）× 跨距修正；指數 0.72 表示堆料有邊際遞減</li><li>固定成本本頁假設 NT$40（膠水、底座等）</li></ul><div class="worked"><b>代入本頁預設值：</b>冰棒棍（NT$2/支）60 支、跨距 60 cm、平板樑。總成本 = 60 × 2 + 40 = NT$160。經驗模型估承載約 13.2 kg，效率 = 13.2 / 160 × 100 ≈ 8.3 kg/NT$100。把設計換成桁架（結構係數 0.35 → 1.0），同樣材料承載約變 2.9 倍，效率跟著變約 2.9 倍——形狀比堆料划算。</div><p><b>原理與提出者：</b>工程比賽比的常是「性能除以成本」的效率，而不是絕對強度；支數指數小於 1，代表材料越多、每多一支的貢獻越小（邊際遞減）。這裡的係數是本頁為了比較而設的估算、沒有提出者；真的橋要做載重測試，效率公式本身（產出 ÷ 投入）才是可帶走的概念。</p></section>
 <details class="fold"><summary>教師提問</summary><p>同樣預算，買粗材料還是買更多斜撐？</p></details>

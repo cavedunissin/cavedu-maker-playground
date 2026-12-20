@@ -153,6 +153,9 @@ h2{font-size:1.28rem;border-left:6px solid var(--accent);padding-left:11px;margi
 }
 .panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 14px var(--shadow)}
 .playpanel{border:2.5px solid var(--accent);box-shadow:0 12px 28px rgba(194,65,12,.14)}
+.playpanel canvas{margin-top:6px}
+.playpanel .controls{margin-top:16px}
+.playpanel .hint{margin:14px 0 2px}
 .labhero{
  border-radius:18px;color:#fff;padding:24px 26px;margin:10px 0 16px;
  position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(35,23,14,.18)

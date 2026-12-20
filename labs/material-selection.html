@@ -18,16 +18,18 @@
 <h1>材料選擇</h1>
 <p>用樑彎曲公式比較材料的強度、重量、成本與變形。</p>
 <div class="chips"><span class="chip">建議時間：30 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>最硬的材料最好，全部用金屬就對了。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">選材料、調載重、跨距與厚度，看應力、變形、安全係數與成本。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="mat">材料</label><select id="mat"><option value="pla" selected>PLA（3D 列印）</option><option value="wood">椴木合板</option><option value="acrylic">壓克力</option><option value="alu">鋁合金</option><option value="steel">鋼</option></select></div>
 <div class="ctl"><label for="load">中央載重<output id="load-val"></output></label><input type="range" id="load" min="1" max="50" step="1" value="10" data-unit=" kg"></div>
 <div class="ctl"><label for="span">跨距<output id="span-val"></output></label><input type="range" id="span" min="100" max="600" step="20" value="300" data-unit=" mm"></div>
 <div class="ctl"><label for="thick">厚度<output id="thick-val"></output></label><input type="range" id="thick" min="2" max="20" step="1" value="6" data-unit=" mm"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">選材料、調載重、跨距與厚度，看應力、變形、安全係數與成本。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>最硬的材料最好，全部用金屬就對了。</div>
+
 <div class="takeaway">核心重點：選材料是在強度、重量、成本、加工之間找平衡點。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">簡支樑中央受力下沉：δ = F·L³ / (48·E·I)　；　I = b·t³ / 12　；　安全係數 = 材料強度 / 彎曲應力</div><ul><li>δ = 中點下沉量（m，本頁顯示 mm）；F = 中央載重（N）；L = 跨距（m）</li><li>E = 楊氏模數（Pa，本頁用 GPa），代表材料有多「硬」；I = 截面慣性矩（m⁴）</li><li>b = 板寬（本頁固定 40 mm）；t = 厚度（m）；應力與強度單位 MPa</li></ul><div class="worked"><b>代入本頁預設值：</b>材料 PLA（E ≈ 3.5 GPa、強度約 50 MPa）、載重 10 kg → F = 98 N、跨距 L = 300 mm = 0.3 m、厚度 t = 6 mm = 0.006 m、寬 b = 0.04 m。I = 0.04 × 0.006³ / 12 = 7.2 × 10<sup>−10</sup> m⁴。下沉 δ = 98 × 0.3³ / (48 × 3.5×10⁹ × 7.2×10<sup>−10</sup>) ≈ 0.0219 m ≈ 21.9 mm。彎曲應力約 30.6 MPa，安全係數 = 50 / 30.6 ≈ 1.63：不會斷，但下沉很多。注意 I 裡 t 是三次方，厚度加倍、剛性變約 8 倍。</div><p><b>原理與提出者：</b>這是歐拉–伯努利樑理論（18 世紀由伯努利家族與歐拉發展）的經典結果：下沉量與跨距三次方成正比、與 E 和厚度三次方成反比。本頁材料參數是常見的概略值，PLA 列印方向、填充率都會改變強度，真的承重件要實測、留安全係數。</p></section>
 <details class="fold"><summary>教師提問</summary><p>飛機為什麼不用鋼？手機殼為什麼不用木頭？</p></details>

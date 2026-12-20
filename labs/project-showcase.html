@@ -18,17 +18,19 @@
 <h1>專題展示檢查</h1>
 <p>用結構化檢查估算展示的理解度與風險，補齊缺口。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>作品好就不用講，評審自己會看。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">調證據數量、字體大小、講述時間與現場 demo 成功率，看展示分數。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="evidence">數據證據（圖表/量測）<output id="evidence-val"></output></label><input type="range" id="evidence" min="0" max="8" step="1" value="3" data-unit=" 項"></div>
 <div class="ctl"><label for="font">展示板最小字體<output id="font-val"></output></label><input type="range" id="font" min="10" max="48" step="1" value="24" data-unit=" pt"></div>
 <div class="ctl"><label for="talk">講述時間<output id="talk-val"></output></label><input type="range" id="talk" min="1" max="12" step="0.5" value="4" data-unit=" 分鐘"></div>
 <div class="ctl"><label for="demo">現場 demo 成功率<output id="demo-val"></output></label><input type="range" id="demo" min="30" max="100" step="5" value="80" data-unit=" %"></div>
 <div class="ctl"><label for="structure">展示結構</label><select id="structure"><option value="full" selected>問題→方法→數據→結論</option><option value="demo">直接 demo 不講背景</option><option value="story">只講故事沒數據</option></select></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">調證據數量、字體大小、講述時間與現場 demo 成功率，看展示分數。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>作品好就不用講，評審自己會看。</div>
+
 <div class="takeaway">核心重點：展示是把你的思考過程，壓縮成別人聽得懂的故事。</div>
 <details class="fold"><summary>教師提問</summary><p>三分鐘展示，你會先講什麼、砍掉什麼？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>

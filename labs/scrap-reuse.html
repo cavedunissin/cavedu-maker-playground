@@ -18,17 +18,19 @@
 <h1>廢料再利用配對</h1>
 <p>把廢料清單配對到設計需求，算省下的錢與碳排。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>回收就是把東西丟進回收桶，之後不關我的事。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">調四種廢料數量、選專案需求，看可用量、省錢與減碳。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="cardboard">紙箱<output id="cardboard-val"></output></label><input type="range" id="cardboard" min="0" max="20" step="1" value="6" data-unit=" kg"></div>
 <div class="ctl"><label for="wood">木料邊角<output id="wood-val"></output></label><input type="range" id="wood" min="0" max="20" step="1" value="4" data-unit=" kg"></div>
 <div class="ctl"><label for="bottle">寶特瓶<output id="bottle-val"></output></label><input type="range" id="bottle" min="0" max="50" step="1" value="12" data-unit=" 個"></div>
 <div class="ctl"><label for="can">鋁罐<output id="can-val"></output></label><input type="range" id="can" min="0" max="50" step="1" value="8" data-unit=" 個"></div>
 <div class="ctl"><label for="project">專案需求</label><select id="project"><option value="planter" selected>花盆／種植</option><option value="storage">收納盒</option><option value="lamp">燈罩</option><option value="car">小車車身</option></select></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">調四種廢料數量、選專案需求，看可用量、省錢與減碳。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>回收就是把東西丟進回收桶，之後不關我的事。</div>
+
 <div class="takeaway">核心重點：再利用的價值在配對：對的材料用在對的地方。</div>
 <details class="fold"><summary>教師提問</summary><p>寶特瓶做花盆和回收再製，哪個比較省碳？為什麼？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>

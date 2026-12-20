@@ -18,16 +18,18 @@
 <h1>滑輪組省力</h1>
 <p>算出滑輪組的拉力、繩長與做功，理解省力的代價。</p>
 <div class="chips"><span class="chip">建議時間：20 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>滑輪省力又省功，拉起來輕鬆就是賺到。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">加動滑輪、調載重與高度，看拉力下降但繩長等比例增加。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="kg">載重<output id="kg-val"></output></label><input type="range" id="kg" min="5" max="100" step="1" value="40" data-unit=" kg"></div>
 <div class="ctl"><label for="n">支撐繩段數<output id="n-val"></output></label><input type="range" id="n" min="1" max="8" step="1" value="4" data-unit=" 段"></div>
 <div class="ctl"><label for="h">吊起高度<output id="h-val"></output></label><input type="range" id="h" min="1" max="5" step="0.5" value="2" data-unit=" m"></div>
 <div class="ctl"><label for="eff">每顆滑輪效率<output id="eff-val"></output></label><input type="range" id="eff" min="80" max="99" step="1" value="95" data-unit=" %"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">加動滑輪、調載重與高度，看拉力下降但繩長等比例增加。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>滑輪省力又省功，拉起來輕鬆就是賺到。</div>
+
 <div class="takeaway">核心重點：省力必費距離，能量帳永遠要平。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">W = m·g　；　拉力 F ≈ W / (n·η總)　；　繩長 s = n·h　；　功 = 力 × 距離</div><ul><li>W = 載重重量（N）；m = 載重質量（kg）；g ≈ 9.8 m/s²</li><li>n = 支撐繩段數（段）；η總 = 總效率（無單位），本頁假設每顆滑輪 95%，滑輪顆數約 ⌈n/2⌉ 顆，所以 η總 = 0.95<sup>顆數</sup></li><li>h = 吊起高度（m）；s = 要拉的繩長（m）；功的單位 J（焦耳）= N·m</li></ul><div class="worked"><b>代入本頁預設值：</b>m = 40 kg → W = 40 × 9.8 = 392 N。n = 4 段、滑輪約 2 顆，η總 = 0.95² ≈ 0.90，拉力 F ≈ 392 / (4 × 0.90) ≈ 109 N，約等於提 11.1 kg 的力。吊起 h = 2 m 要拉繩 s = 4 × 2 = 8 m。輸入功約 109 × 8 ≈ 869 J，輸出功 392 × 2 = 784 J，差額就是摩擦吃掉的。省力 4 倍、繩子拉 4 倍長，功一點沒省。</div><p><b>原理與提出者：</b>動滑輪讓載重由多段繩子分攤，每段張力大致相同，所以拉力約變成 1/n；代價是拉繩距離變 n 倍，符合能量守恆。滑輪與滑輪組是古代機械，後來由阿基米德等人系統化說明槓桿與省力機械的原理；本頁效率是假設值，實作要量測。</p></section>
 <details class="fold"><summary>教師提問</summary><p>拉力變成 1/4 時，手要拉多長的繩子？</p></details>

@@ -18,15 +18,17 @@
 <h1>公差與配合</h1>
 <p>用軸孔尺寸差判斷間隙配合、過渡配合與干涉配合。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>尺寸寫多少就做多少，10mm 軸配 10mm 孔剛剛好。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">拖軸徑與孔徑，看間隙、配合種類、裝配力道與晃動量。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="hole">孔徑<output id="hole-val"></output></label><input type="range" id="hole" min="9.8" max="10.3" step="0.01" value="10.05" data-unit=" mm"></div>
 <div class="ctl"><label for="shaft">軸徑<output id="shaft-val"></output></label><input type="range" id="shaft" min="9.7" max="10.2" step="0.01" value="9.98" data-unit=" mm"></div>
 <div class="ctl"><label for="use">用途</label><select id="use"><option value="rotate" selected>要轉動（軸承座）</option><option value="locate">定位（可拆）</option><option value="press">壓配（不拆）</option></select></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">拖軸徑與孔徑，看間隙、配合種類、裝配力道與晃動量。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>尺寸寫多少就做多少，10mm 軸配 10mm 孔剛剛好。</div>
+
 <div class="takeaway">核心重點：設計尺寸要留公差，配合是刻意設計的鬆緊。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">間隙 = 孔徑 − 軸徑（mm，×1000 換成 µm）</div><ul><li>孔徑、軸徑 = 實際尺寸（mm）；間隙為正 = 間隙配合（鬆），為負 = 干涉配合（緊）</li><li>徑向間隙 = 間隙 ÷ 2（µm），是軸在孔裡單邊能晃的量</li><li>本頁建議：要轉動的軸間隙約 10–80 µm（教學用範圍，實際依標準公差表選）</li></ul><div class="worked"><b>代入本頁預設值：</b>孔徑 10.05 mm、軸徑 9.98 mm，間隙 = 0.07 mm = 70 µm，徑向間隙 35 µm，屬於間隙配合，落在轉動用途的建議範圍內。</div><p><b>原理與提出者：</b>配合的鬆緊由間隙的正負與大小決定，所以圖面不能只寫一個名義尺寸（如 10 mm），必須標公差範圍。頁面顯示的壓入力道是示意估算，實際力道取決於材料、配合長度與摩擦。</p></section>
 <details class="fold"><summary>教師提問</summary><p>為什麼軸和孔都寫 10mm，實際上裝不進去？</p></details>

@@ -18,17 +18,19 @@
 <h1>BOM 成本估算</h1>
 <p>用零件清單加總成本、重量，並算量產折扣與售價。</p>
 <div class="chips"><span class="chip">建議時間：30 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>成本只有材料費，零件加起來就是售價。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">調各零件數量、生產批量與毛利率，看單機成本與建議售價。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="motor">馬達數量（NT$120/顆）<output id="motor-val"></output></label><input type="range" id="motor" min="0" max="6" step="1" value="2" data-unit=" 顆"></div>
 <div class="ctl"><label for="sensor">感測器數量（NT$85/顆）<output id="sensor-val"></output></label><input type="range" id="sensor" min="0" max="8" step="1" value="3" data-unit=" 顆"></div>
 <div class="ctl"><label for="board">控制板（NT$350/片）<output id="board-val"></output></label><input type="range" id="board" min="0" max="3" step="1" value="1" data-unit=" 片"></div>
 <div class="ctl"><label for="batch">生產批量<output id="batch-val"></output></label><input type="range" id="batch" min="1" max="200" step="1" value="20" data-unit=" 台"></div>
 <div class="ctl"><label for="margin">目標毛利率<output id="margin-val"></output></label><input type="range" id="margin" min="10" max="80" step="5" value="40" data-unit=" %"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">調各零件數量、生產批量與毛利率，看單機成本與建議售價。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>成本只有材料費，零件加起來就是售價。</div>
+
 <div class="takeaway">核心重點：BOM 是產品的帳本：零件、運費、耗損、工時都要進去。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">建議售價 = 單機成本 ÷ (1 − 毛利率)（NT$）</div><ul><li>單機成本 = 零件小計 × 批量折扣係數 × (1 + 耗損率) + 運費 ÷ 批量（NT$/台）</li><li>毛利率 = (售價 − 成本) ÷ 售價（無單位，常用 % 表示），分母是售價、不是成本</li><li>批量折扣係數：本頁批量 20 台為 0.92（即 8% off）；耗損率本頁設 8%</li></ul><div class="worked"><b>代入本頁預設值：</b>零件小計 = 2×120 + 3×85 + 350 + 95 = NT$940；單機成本 = 940 × 0.92 × 1.08 + 300/20 ≈ NT$949；毛利率 40% 時售價 = 949 ÷ (1 − 0.40) ≈ NT$1,582。注意不能用 949 × 1.4 ≈ NT$1,329，那樣實際毛利率只有約 28.6%。</div><p><b>原理與提出者：</b>這是毛利率定義的移項：先決定想留下的毛利比例，再反推售價。BOM 成本還要把耗損、運費攤提算進去，只加零件價會系統性低估。</p></section>
 <details class="fold"><summary>教師提問</summary><p>做 1 個和做 100 個，單價為什麼差這麼多？</p></details>

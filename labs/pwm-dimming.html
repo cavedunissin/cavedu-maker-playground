@@ -18,16 +18,18 @@
 <h1>PWM 調光調速</h1>
 <p>理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。</p>
 <div class="chips"><span class="chip">建議時間：20 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>調光就是把電壓調小，跟水龍頭一樣。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">調 duty cycle 與頻率，看波形、平均電壓、閃爍感與馬達轉速。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="duty">Duty cycle<output id="duty-val"></output></label><input type="range" id="duty" min="0" max="100" step="1" value="50" data-unit=" %"></div>
 <div class="ctl"><label for="freq">PWM 頻率<output id="freq-val"></output></label><input type="range" id="freq" min="10" max="5000" step="10" value="490" data-unit=" Hz"></div>
 <div class="ctl"><label for="vs">電源電壓<output id="vs-val"></output></label><input type="range" id="vs" min="3" max="12" step="0.5" value="5" data-unit=" V"></div>
 <div class="ctl"><label for="load">負載</label><select id="load"><option value="led" selected>LED 調光</option><option value="motor">直流馬達調速</option></select></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">調 duty cycle 與頻率，看波形、平均電壓、閃爍感與馬達轉速。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>調光就是把電壓調小，跟水龍頭一樣。</div>
+
 <div class="takeaway">核心重點：PWM 不調電壓大小，它調「開的時間比例」，平均效果才是你要的。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">Duty D = t開 ÷ T　，　V平均 = D × Vs　，　T = 1 ÷ f</div><ul><li>D = duty cycle，一個週期裡「開」的時間比例（0–1，或 %）</li><li>t開 = 每週期導通時間（s 或 ms）</li><li>T = 週期（s）</li><li>f = PWM 頻率（Hz）</li><li>Vs = 電源電壓（V）</li><li>V平均 = 負載感受到的平均電壓（V）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 D = 50%、f = 490 Hz、Vs = 5 V：V平均 = 0.5 × 5 = 2.5 V。週期 T = 1 ÷ 490 ≈ 2.04 ms，其中開 1.02 ms、關 1.02 ms。注意發熱看的是 RMS 電壓 5 × √0.5 ≈ 3.54 V，不是平均值 2.5 V，兩者不要混用。</div><p><b>原理與提出者：</b>PWM（脈波寬度調變）不改變電壓大小，而是快速開關、改變開的時間比例；眼睛的視覺暫留與馬達的轉動慣性會把快速變化平均掉，所以看起來像電壓被調小了。頻率太低時平均不掉，就會看到閃爍或聽到馬達抖動。</p></section>
 <details class="fold"><summary>教師提問</summary><p>PWM 調暗的 LED，用手機慢動作拍會看到什麼？</p></details>

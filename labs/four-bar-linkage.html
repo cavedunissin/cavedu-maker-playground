@@ -18,17 +18,19 @@
 <h1>四連桿機構</h1>
 <p>用四支桿的長度預測輸出桿會不會整圈轉、軌跡長什麼樣。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>連桿只是把東西連起來，長短差不多就好。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">拖動四支桿長與曲柄角度，看連桿點（紅點）掃出的軌跡與死點。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="a">曲柄 a<output id="a-val"></output></label><input type="range" id="a" min="20" max="90" step="1" value="40" data-unit=" mm"></div>
 <div class="ctl"><label for="b">連桿 b<output id="b-val"></output></label><input type="range" id="b" min="60" max="180" step="1" value="120" data-unit=" mm"></div>
 <div class="ctl"><label for="c">搖桿 c<output id="c-val"></output></label><input type="range" id="c" min="40" max="140" step="1" value="90" data-unit=" mm"></div>
 <div class="ctl"><label for="d">機架 d（兩固定軸距離）<output id="d-val"></output></label><input type="range" id="d" min="80" max="180" step="1" value="130" data-unit=" mm"></div>
 <div class="ctl"><label for="ang">曲柄角度<output id="ang-val"></output></label><input type="range" id="ang" min="0" max="360" step="1" value="40" data-unit="°"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">拖動四支桿長與曲柄角度，看連桿點（紅點）掃出的軌跡與死點。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>連桿只是把東西連起來，長短差不多就好。</div>
+
 <div class="takeaway">核心重點：桿長不是裝飾，它直接決定機構能不能動、怎麼動。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">Grashof 條件：s + l ≤ p + q</div><ul><li>s = 四根桿中最短的一根（mm）；l = 最長的一根（mm）</li><li>p、q = 中間長度的兩根（mm）</li><li>成立時，最短桿有機會整圈旋轉（曲柄）；不成立時，每根桿都只能來回擺，不能整圈轉</li></ul><div class="worked"><b>代入本頁預設值：</b>a = 40 mm、b = 120 mm、c = 90 mm、d = 130 mm。由小到大排是 40、90、120、130，所以 s + l = 40 + 130 = 170 mm，p + q = 90 + 120 = 210 mm。170 ≤ 210，條件成立，而且最短的 a 正是曲柄，所以 a 能整圈轉、c 來回搖擺——雨刷與搖頭風扇就是這種曲柄搖桿機構。試著把 a 拉長到讓 s + l &gt; p + q，動畫就會開始卡。</div><p><b>原理與提出者：</b>這是四連桿能不能整圈轉的判準，由德國工程師法蘭茲・格拉蕭夫（Franz Grashof）在 19 世紀提出，所以叫 Grashof 條件。注意它只判斷「能不能轉整圈」，連桿上某點畫出什麼軌跡，還要看桿長比例與取點位置，本頁紅點軌跡就是這樣來的。</p></section>
 <details class="fold"><summary>教師提問</summary><p>把曲柄拉長到不能整圈轉時，機構會卡在哪裡？</p></details>

@@ -18,16 +18,18 @@
 <h1>雷射切割 Kerf</h1>
 <p>算出 kerf 對卡榫鬆緊的影響，學會補償設計尺寸。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>圖上尺寸就是成品尺寸，畫多少切多少。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">調 kerf、卡榫與槽的設計寬度，開關補償，看實際鬆緊。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="kerf">Kerf 切縫寬度<output id="kerf-val"></output></label><input type="range" id="kerf" min="0.05" max="0.4" step="0.01" value="0.15" data-unit=" mm"></div>
 <div class="ctl"><label for="tab">卡榫設計寬度<output id="tab-val"></output></label><input type="range" id="tab" min="2.6" max="3.4" step="0.01" value="3.0" data-unit=" mm"></div>
 <div class="ctl"><label for="slot">槽設計寬度<output id="slot-val"></output></label><input type="range" id="slot" min="2.6" max="3.4" step="0.01" value="3.0" data-unit=" mm"></div>
 <div class="ctl"><label for="comp">Kerf 補償</label><select id="comp"><option value="0" selected>不補償</option><option value="1">已補償（圖面外擴 kerf/2）</option></select></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">調 kerf、卡榫與槽的設計寬度，開關補償，看實際鬆緊。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>圖上尺寸就是成品尺寸，畫多少切多少。</div>
+
 <div class="takeaway">核心重點：雷射光束有寬度，設計時要先把切縫算進去。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">卡榫實際寬 = 設計寬 − kerf；槽實際寬 = 設計寬 + kerf（mm）</div><ul><li>kerf = 雷射切縫寬度（mm），光束沿圖面路徑中心走，兩邊各吃掉 kerf/2</li><li>間隙 = 槽實際寬 − 卡榫實際寬（mm，×1000 換成 µm）</li><li>每邊補償量 = kerf / 2（mm）：外輪廓往外擴、內輪廓（槽）往內縮</li></ul><div class="worked"><b>代入本頁預設值：</b>卡榫與槽都畫 3.00 mm、kerf = 0.15 mm，未補償時卡榫實際 3.00 − 0.15 = 2.85 mm、槽實際 3.00 + 0.15 = 3.15 mm，間隙 0.30 mm = 300 µm，所以鬆。若目標成品都是 3.00 mm，圖面卡榫要畫 3.15 mm、槽要畫 2.85 mm，也就是每邊補償 0.075 mm，且內外方向相反。</div><p><b>原理與提出者：</b>雷射光束有寬度，切割會移除材料：外形被切小、孔槽被切大，誤差在配合處加倍。實務上先切測試片量出自己機器的 kerf，再做補償。</p></section>
 <details class="fold"><summary>教師提問</summary><p>卡榫畫 3mm、槽也畫 3mm，為什麼組起來鬆鬆的？</p></details>

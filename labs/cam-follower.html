@@ -18,16 +18,18 @@
 <h1>凸輪與從動件</h1>
 <p>看懂凸輪輪廓如何決定從動件的升程曲線與速度。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>旋轉只能變旋轉，要升降就得用馬達正反轉。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">選凸輪型式、調升程與轉速，看輪廓（左）與升程曲線（右）一起變。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="type">凸輪型式</label><select id="type"><option value="ecc" selected>偏心圓（平滑升降）</option><option value="snail">蝸牛凸輪（慢升快降）</option><option value="lobe3">三葉凸輪（一圈升降三次）</option></select></div>
 <div class="ctl"><label for="lift">最大升程<output id="lift-val"></output></label><input type="range" id="lift" min="5" max="40" step="1" value="24" data-unit=" mm"></div>
 <div class="ctl"><label for="base">基圓半徑<output id="base-val"></output></label><input type="range" id="base" min="30" max="70" step="1" value="45" data-unit=" mm"></div>
 <div class="ctl"><label for="rpm">轉速<output id="rpm-val"></output></label><input type="range" id="rpm" min="10" max="240" step="5" value="60" data-unit=" rpm"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">選凸輪型式、調升程與轉速，看輪廓（左）與升程曲線（右）一起變。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>旋轉只能變旋轉，要升降就得用馬達正反轉。</div>
+
 <div class="takeaway">核心重點：凸輪把「時間順序」刻進形狀裡，轉一圈就是一套動作程式。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">偏心圓凸輪升程：y(θ) = L·(1 − cosθ) / 2　；　ω = 2π·rpm / 60　；　v<sub>max</sub> = (L/2)·ω</div><ul><li>y = 從動件被頂起的升程（mm）；L = 最大升程（mm）；θ = 凸輪轉角（rad，360° = 2π rad）</li><li>ω = 角速度（rad/s）；rpm = 每分鐘轉幾圈；v<sub>max</sub> = 從動件最高速度（mm/s）</li><li>基圓半徑（mm）決定凸輪本體大小，不改變升程 L；三葉凸輪則把公式換成 y = L·(1 − cos3θ) / 2，一圈升降 3 次</li></ul><div class="worked"><b>代入本頁預設值：</b>型式是偏心圓、L = 24 mm、基圓半徑 45 mm、轉速 60 rpm。ω = 2π × 60 / 60 ≈ 6.28 rad/s，也就是 1 秒轉一圈。θ = 180° 時 y = 24 × (1 − (−1)) / 2 = 24 mm，升到最高；最高速度 v<sub>max</sub> = (24 / 2) × 6.28 ≈ 75 mm/s，每分鐘升降 60 次。轉速加倍，升程不變，但 v<sub>max</sub> 跟著加倍，從動件就更容易跳離凸輪面。</div><p><b>原理與提出者：</b>凸輪把「什麼時間升多高」刻進輪廓形狀裡，旋轉就變成照表操課的升降；升程曲線 y(θ) 就是它的程式。凸輪是古代就有的機構、沒有單一提出者；本頁三種輪廓用的是簡化的數學曲線（餘弦／線性），真實凸輪設計還要檢查壓力角與加速度，避免抖動與磨損。</p></section>
 <details class="fold"><summary>教師提問</summary><p>哪種凸輪會讓從動件「慢慢升、突然掉」？用在哪裡？</p></details>

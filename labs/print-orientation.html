@@ -18,16 +18,18 @@
 <h1>3D 列印方向</h1>
 <p>比較列印方向對強度、支撐量與列印時間的影響。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>印得出來就一樣堅固，方向隨便擺。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">選列印方向、填充率與層高，看強度、支撐、時間與材料用量。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="ori">列印方向（受力方向）</label><select id="ori"><option value="flat" selected>平躺（力沿層面）</option><option value="side">側躺 45°</option><option value="upright">直立（力拉開層間）</option></select></div>
 <div class="ctl"><label for="infill">填充率<output id="infill-val"></output></label><input type="range" id="infill" min="10" max="100" step="5" value="30" data-unit=" %"></div>
 <div class="ctl"><label for="layer">層高<output id="layer-val"></output></label><input type="range" id="layer" min="0.08" max="0.32" step="0.04" value="0.2" data-unit=" mm"></div>
 <div class="ctl"><label for="size">零件體積<output id="size-val"></output></label><input type="range" id="size" min="10" max="120" step="5" value="40" data-unit=" cm³"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">選列印方向、填充率與層高，看強度、支撐、時間與材料用量。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>印得出來就一樣堅固，方向隨便擺。</div>
+
 <div class="takeaway">核心重點：FDM 的層間是弱點，方向決定力怎麼穿過層與層。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">材料質量 m = ρ × V × 有效填充比例（g）；強度估算 σ ≈ 52 × 方向係數 × (0.35 + 0.65 × 填充率)（MPa）</div><ul><li>ρ = 材料密度（本頁 PLA 約 1.24 g/cm³）；V = 零件體積（cm³）</li><li>有效填充比例 = 0.25 + 0.75 × 填充率（本頁模型：外殼是實心的，所以比填充率大）</li><li>方向係數本頁估算：平躺 1、側躺 0.72、直立 0.45；52 MPa 與這些係數都是教學估算，實際依材料與印表機而異</li></ul><div class="worked"><b>代入本頁預設值：</b>平躺、填充率 30%、體積 40 cm³、支撐約 3%，材料質量 = 40 × 1.24 × (0.25 + 0.75×0.30) × 1.03 ≈ 24 g；強度估算 = 52 × 1 × (0.35 + 0.65×0.30) ≈ 28 MPa。若改直立印，方向係數 0.45，強度估算只剩約 13 MPa。</div><p><b>原理與提出者：</b>質量 = 密度 × 體積是基本物理；FDM 列印的層間黏合比層內弱，零件呈現各向異性，所以受力方向要沿著層面、不要把層與層撕開。填充率增加的強度增益會遞減，時間與材料卻線性增加。</p></section>
 <details class="fold"><summary>教師提問</summary><p>掛勾為什麼要躺著印，站著印一拉就斷？</p></details>

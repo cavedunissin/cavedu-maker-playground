@@ -18,16 +18,18 @@
 <h1>齒輪比與扭力</h1>
 <p>用齒數算出輸出轉速與扭力，替小車選對減速比。</p>
 <div class="chips"><span class="chip">建議時間：20 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>齒輪只改變速度，力量不會變。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">換主動／從動齒數，看輸出轉速與扭力如何此消彼長（含 92% 傳動效率）。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="z1">主動齒輪齒數<output id="z1-val"></output></label><input type="range" id="z1" min="8" max="40" step="1" value="12" data-unit=" 齒"></div>
 <div class="ctl"><label for="z2">從動齒輪齒數<output id="z2-val"></output></label><input type="range" id="z2" min="8" max="60" step="1" value="36" data-unit=" 齒"></div>
 <div class="ctl"><label for="rpm">馬達轉速<output id="rpm-val"></output></label><input type="range" id="rpm" min="60" max="600" step="10" value="300" data-unit=" rpm"></div>
 <div class="ctl"><label for="tq">馬達扭力<output id="tq-val"></output></label><input type="range" id="tq" min="0.1" max="2" step="0.1" value="0.5" data-unit=" N·m"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">換主動／從動齒數，看輸出轉速與扭力如何此消彼長（含 92% 傳動效率）。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>齒輪只改變速度，力量不會變。</div>
+
 <div class="takeaway">核心重點：齒輪不創造能量，它只是把轉速換成扭力，或反過來。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">減速比 i = 從動齒數 z₂ / 主動齒數 z₁　；　輸出轉速 = 輸入轉速 / i　；　輸出扭力 ≈ 輸入扭力 × i × η</div><ul><li>z₁、z₂ = 主動／從動齒輪齒數（齒）；i = 減速比（無單位），多級時把每一級相乘</li><li>轉速單位 rpm = 每分鐘幾圈；扭力 τ 單位 N·m（牛頓・公尺）</li><li>η = 效率（無單位）；本頁假設每一級齒輪嚙合效率 92%，兩級就是 0.92² ≈ 85%</li></ul><div class="worked"><b>代入本頁預設值：</b>第一級 z₁ = 12 齒、z₂ = 36 齒，i₁ = 36 / 12 = 3；頁面裡第二級是固定的 12 齒帶 36 齒，i₂ = 3，總減速比 i = 3 × 3 = 9。馬達 300 rpm → 輸出 300 / 9 ≈ 33 rpm。馬達扭力 0.5 N·m → 輸出約 0.5 × 9 × 0.85 ≈ 3.8 N·m。轉速變成 1/9、扭力約變 9 倍（扣掉摩擦），這就是「換」而不是「變多」。</div><p><b>原理與提出者：</b>齒輪嚙合時兩邊齒數決定轉速比，背後是能量守恆：功率 P = τ × ω（扭力乘角速度）大致守恆，所以慢下來就更有力。齒輪本身是古代就有的機械，沒有單一提出者；本頁的 92% 是教學假設，真的齒輪箱效率要看齒形、潤滑與負載。</p></section>
 <details class="fold"><summary>教師提問</summary><p>爬坡車和競速車，齒輪比應該往哪邊調？為什麼？</p></details>

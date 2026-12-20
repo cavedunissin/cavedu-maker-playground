@@ -18,17 +18,19 @@
 <h1>短路與保護診斷</h1>
 <p>診斷短路電流、電線壓降與發熱，選對保險絲。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>電線粗細隨便選，有電通就好。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">選線徑、長度、負載與保險絲，切換正常／短路，看電流與發熱。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="awg">電線線徑</label><select id="awg"><option value="24">24 AWG（細）</option><option value="20" selected>20 AWG</option><option value="16">16 AWG</option><option value="12">12 AWG（粗）</option></select></div>
 <div class="ctl"><label for="len">電線長度（來回）<output id="len-val"></output></label><input type="range" id="len" min="0.5" max="10" step="0.5" value="2" data-unit=" m"></div>
 <div class="ctl"><label for="load">正常負載電流<output id="load-val"></output></label><input type="range" id="load" min="0.5" max="20" step="0.5" value="3" data-unit=" A"></div>
 <div class="ctl"><label for="fuse">保險絲額定</label><select id="fuse"><option value="1">1 A</option><option value="3">3 A</option><option value="5" selected>5 A</option><option value="10">10 A</option><option value="20">20 A</option></select></div>
 <div class="ctl"><label for="fault">電路狀態</label><select id="fault"><option value="ok" selected>正常運作</option><option value="short">發生短路（負載被短接）</option></select></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">選線徑、長度、負載與保險絲，切換正常／短路，看電流與發熱。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>電線粗細隨便選，有電通就好。</div>
+
 <div class="takeaway">核心重點：保險絲是故意設計的最弱環節，它先死，電線才不會燒。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">R線 = r′ × L　，　壓降 = I × R線　，　發熱 P = I² × R線　，　短路電流 I = Vs ÷ (R線 + R故障)</div><ul><li>r′ = 電線每公尺電阻（Ω/m），線越粗越小</li><li>L = 電線來回總長（m）</li><li>R線 = 電線總電阻（Ω）</li><li>I = 電流（A）</li><li>P = 電線發熱功率（W）</li><li>R故障 = 短路點的殘餘電阻，本頁模型取 0.05 Ω</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 20 AWG（r′ = 0.033 Ω/m）、L = 2 m、正常負載 3 A、保險絲 5 A、電源 12 V：R線 = 0.033 × 2 = 0.066 Ω，壓降 = 3 × 0.066 ≈ 0.20 V，發熱 = 3² × 0.066 ≈ 0.59 W，都正常、保險絲不熔斷。但一旦短路，I = 12 ÷ (0.066 + 0.05) ≈ 103 A，遠超過 5 A，保險絲必須先熔斷切斷電路——熔斷前電線瞬間發熱功率高達約 700 W 量級，所以保險絲的反應速度與額定選對非常重要。</div><p><b>原理與提出者：</b>原理是焦耳熱：電流流過電阻產生熱，功率 P = I²R（James Prescott Joule，1840 年代）。電流平方的關係讓短路特別危險——電流變 10 倍、發熱變 100 倍。保險絲就是故意做得最弱的那一段，讓它先熔斷、保護電線與負載。</p></section>
 <details class="fold"><summary>教師提問</summary><p>保險絲燒了換大一號的，為什麼是危險動作？</p></details>

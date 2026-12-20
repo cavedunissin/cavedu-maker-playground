@@ -18,15 +18,17 @@
 <h1>防呆設計</h1>
 <p>比較防呆手法對裝反錯誤率的影響，用模擬驗證。</p>
 <div class="chips"><span class="chip">建議時間：20 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>使用者小心一點就好，裝反是使用者的錯。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">選防呆手法、調使用者匆忙程度，模擬 200 次安裝的錯誤次數。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="design">防呆手法</label><select id="design"><option value="none" selected>對稱設計（無防呆）</option><option value="color">顏色標示</option><option value="label">文字標籤</option><option value="shape">形狀不對稱（缺口/凸點）</option><option value="keyed">物理卡榫（裝反進不去）</option></select></div>
 <div class="ctl"><label for="hurry">使用者匆忙程度<output id="hurry-val"></output></label><input type="range" id="hurry" min="0" max="100" step="5" value="50" data-unit=" %"></div>
 <div class="ctl"><label for="light">環境光線<output id="light-val"></output></label><input type="range" id="light" min="10" max="100" step="5" value="70" data-unit=" %"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">選防呆手法、調使用者匆忙程度，模擬 200 次安裝的錯誤次數。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>使用者小心一點就好，裝反是使用者的錯。</div>
+
 <div class="takeaway">核心重點：好的設計讓錯誤不可能發生，而不是事後責怪使用者。</div>
 <details class="fold"><summary>教師提問</summary><p>USB-C 為什麼正反都能插？舊 USB 為什麼總是插反？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>

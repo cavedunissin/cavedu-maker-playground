@@ -18,16 +18,18 @@
 <h1>原型迭代 A/B</h1>
 <p>用成功率與信賴區間判斷哪一版設計真的比較好。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>第一版就該完美，改版代表失敗。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">調兩版成功率、測試人數與成本差，看信賴區間與勝負是否顯著。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="a">A 版任務成功率<output id="a-val"></output></label><input type="range" id="a" min="30" max="100" step="1" value="70" data-unit=" %"></div>
 <div class="ctl"><label for="b">B 版任務成功率<output id="b-val"></output></label><input type="range" id="b" min="30" max="100" step="1" value="85" data-unit=" %"></div>
 <div class="ctl"><label for="n">每版測試人數<output id="n-val"></output></label><input type="range" id="n" min="5" max="100" step="1" value="20" data-unit=" 人"></div>
 <div class="ctl"><label for="cost">B 版成本增加<output id="cost-val"></output></label><input type="range" id="cost" min="-30" max="100" step="5" value="15" data-unit=" %"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">調兩版成功率、測試人數與成本差，看信賴區間與勝負是否顯著。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>第一版就該完美，改版代表失敗。</div>
+
 <div class="takeaway">核心重點：迭代不是失敗，是用小成本買到真資訊。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">SE = √[pA(1−pA)/n + pB(1−pB)/n]；z = (pB − pA) ÷ SE</div><ul><li>pA、pB = 兩版成功率（比例，0–1）；n = 每版測試人數（人）</li><li>SE = 差異的標準誤（比例，×100 換成百分點），代表抽樣造成的波動大小</li><li>|z| &gt; 1.96 約對應 95% 信心水準下差異顯著（常態近似）</li></ul><div class="worked"><b>代入本頁預設值：</b>pA = 0.70、pB = 0.85、n = 20，差異 15 個百分點；SE = √(0.70×0.30/20 + 0.85×0.15/20) ≈ 0.130（13.0 個百分點），z = 0.15 ÷ 0.130 ≈ 1.15，未達 1.96，證據不足。圖上誤差線是 95% 信賴區間（A 版約 48–85%、B 版約 64–95%），兩者大幅重疊。</div><p><b>原理與提出者：</b>成功率是抽樣估計，人數少時波動大，標準誤約以 1/√n 的速度隨人數增加而縮小。誤差線採用 Wilson score interval（Edwin B. Wilson，1927 年），在小樣本時比常態近似更可靠。</p></section>
 <details class="fold"><summary>教師提問</summary><p>A 版成功率 80%、B 版 90%，各測 10 人，能宣布 B 獲勝嗎？</p></details>

@@ -18,15 +18,17 @@
 <h1>門檻與遲滯</h1>
 <p>用雙門檻（遲滯）消除感測值在門檻附近抖動造成的開關亂跳。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>一個門檻就夠，超過開、以下關，很合理。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">調門檻、遲滯寬度與雜訊，看單門檻與雙門檻的開關次數對照。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="th">門檻（照度）<output id="th-val"></output></label><input type="range" id="th" min="100" max="900" step="10" value="500" data-unit=" lux"></div>
 <div class="ctl"><label for="hyst">遲滯寬度<output id="hyst-val"></output></label><input type="range" id="hyst" min="0" max="300" step="10" value="120" data-unit=" lux"></div>
 <div class="ctl"><label for="noise">雜訊幅度<output id="noise-val"></output></label><input type="range" id="noise" min="0" max="200" step="5" value="80" data-unit=" lux"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">調門檻、遲滯寬度與雜訊，看單門檻與雙門檻的開關次數對照。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>一個門檻就夠，超過開、以下關，很合理。</div>
+
 <div class="takeaway">核心重點：門檻決定何時動作，遲滯決定動作後多穩。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">開燈：照度 &lt; 門檻 − 遲滯 ÷ 2　；　關燈：照度 &gt; 門檻 + 遲滯 ÷ 2　；　中間維持現狀</div><ul><li>門檻 = 中心切換點（lux）</li><li>遲滯 = 兩個切換點之間的寬度、死區（lux）</li><li>照度 = 感測器讀到的環境亮度（lux），含雜訊波動</li></ul><div class="worked"><b>代入本頁預設值：</b>預設門檻 500 lux、遲滯 120 lux：開燈點 = 500 − 60 = 440 lux，關燈點 = 500 + 60 = 560 lux，照度在 440–560 lux 之間時不切換、維持原狀態。本頁雜訊幅度 ±80 lux，單門檻時讀值一跨過 500 就跳一次；有了 120 lux 的死區，要真的變暗到 440 以下或變亮到 560 以上才動作，切換次數大幅下降。</div><p><b>原理與提出者：</b>遲滯（hysteresis）就是讓「開」和「關」用兩個不同的門檻，中間地帶記住上一個狀態，概念和電子電路裡的 Schmitt trigger 遲滯比較器相同。代價是反應變遲鈍：遲滯太寬，天亮了還不關燈，所以要在穩定與靈敏之間取捨。</p></section>
 <details class="fold"><summary>教師提問</summary><p>黃昏時路燈為什麼不會一直閃？它用了什麼招？</p></details>

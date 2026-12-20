@@ -18,15 +18,17 @@
 <h1>使用者測試</h1>
 <p>估算測試人數與方法對問題發現率的影響。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>問「你喜歡嗎」就是使用者測試。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">調受測人數、方法與任務難度，看預估問題發現率與成本。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="n">受測人數<output id="n-val"></output></label><input type="range" id="n" min="1" max="30" step="1" value="5" data-unit=" 人"></div>
 <div class="ctl"><label for="method">測試方法</label><select id="method"><option value="observe" selected>觀察任務操作</option><option value="think">放聲思考法</option><option value="ask">問卷問喜好</option></select></div>
 <div class="ctl"><label for="mins">每人測試時間<output id="mins-val"></output></label><input type="range" id="mins" min="5" max="60" step="5" value="20" data-unit=" 分鐘"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">調受測人數、方法與任務難度，看預估問題發現率與成本。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>問「你喜歡嗎」就是使用者測試。</div>
+
 <div class="takeaway">核心重點：看使用者怎麼做，比聽他說喜歡什麼更接近真相。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">問題發現率 = 1 − (1 − p)ⁿ</div><ul><li>p = 單一受測者發現某個問題的機率（比例）；本頁觀察法 p = 0.31</li><li>n = 受測人數（人）；公式假設每人獨立、且 p 相同，是簡化模型</li><li>預估發現問題數 = 發現率 × 問題總數（個）；本頁假設共有 12 個問題</li></ul><div class="worked"><b>代入本頁預設值：</b>p = 0.31、n = 5，發現率 = 1 − 0.69⁵ ≈ 84%，12 個問題約找到 10.1 個；再加第 6 人只多約 4.8 個百分點。總測試時間 = 5 × 20 分鐘 ≈ 1.7 小時。</div><p><b>原理與提出者：</b>這是 Jakob Nielsen 於 2000 年推廣的使用者測試模型（p ≈ 31% 是其彙整的平均量級）：少數受測者就能找到多數大問題，之後邊際收益遞減，所以預算通常花在「測一輪、改一輪、再測一輪」比一次測很多人更有效。</p></section>
 <details class="fold"><summary>教師提問</summary><p>測 5 個人能找到多少問題？測 30 人呢？</p></details>

@@ -18,16 +18,18 @@
 <h1>無障礙開關</h1>
 <p>依使用者能力選開關型式，用 Fitts 定律估操作時間與成功率。</p>
 <div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
-<div class="mis"><b>先打破誤解：</b>無障礙是附加功能，做完產品再補就好。</div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<p class="hint">選使用者能力與開關型式，調目標大小與距離，看成功率與操作時間。</p>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="controls"><div class="ctl"><label for="ability">使用者能力</label><select id="ability"><option value="finger" selected>手指可精準按</option><option value="palm">手掌可推壓</option><option value="head">頭部可移動</option><option value="blow">只能吹氣</option></select></div>
 <div class="ctl"><label for="sw">開關型式</label><select id="sw"><option value="big" selected>大按鈕（手掌壓）</option><option value="small">小按鈕（指尖）</option><option value="joystick">搖桿</option><option value="sip">吹氣開關</option></select></div>
 <div class="ctl"><label for="size">目標大小<output id="size-val"></output></label><input type="range" id="size" min="1" max="12" step="0.5" value="6" data-unit=" cm"></div>
 <div class="ctl"><label for="dist">移動距離<output id="dist-val"></output></label><input type="range" id="dist" min="5" max="60" step="1" value="25" data-unit=" cm"></div></div>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
 <div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div></section>
+<div class="verdict" id="verdict"></div>
+<p class="hint">選使用者能力與開關型式，調目標大小與距離，看成功率與操作時間。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>無障礙是附加功能，做完產品再補就好。</div>
+
 <div class="takeaway">核心重點：操作方式要配合人的能力，不是要求人配合機器。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">MT = a + b × log₂(D / W + 1)（秒）</div><ul><li>MT = 移動到目標並按下的時間（秒）</li><li>D = 移動距離（cm）；W = 目標寬度（cm），D/W 無單位</li><li>a、b = 依裝置與使用者而定的常數（秒、秒/bit）；本頁示例值 a = 0.20、b = 0.15，不是固定常數</li><li>log₂(D/W + 1) = 難度指數（bits），距離越遠、目標越小，數值越大</li></ul><div class="worked"><b>代入本頁預設值：</b>D = 25 cm、W = 6 cm，難度指數 = log₂(25/6 + 1) ≈ 2.37 bits，MT = 0.20 + 0.15 × 2.37 ≈ 0.56 秒；頁面再除以配對適合度 0.95，得到約 0.58 秒。頁面顯示的成功率 95% 是本頁配對表的估算，不是 Fitts 定律本身算出來的。</div><p><b>原理與提出者：</b>Fitts 定律由 Paul Fitts 於 1954 年提出：操作時間隨距離增加、隨目標變大而減少，而且是對數關係。無障礙設計的直接做法就是加大目標、縮短距離，並選使用者真的能操作的輸入方式。</p></section>
 <details class="fold"><summary>教師提問</summary><p>只能吹氣的使用者，要怎麼「按」下開關？</p></details>

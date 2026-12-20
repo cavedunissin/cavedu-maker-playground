@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADC 與 DAC：類比和數位的翻譯官｜CAVEDU Maker Playground</title>
+<meta name="description" content="用取樣率與位元數看懂 ADC 量化、混疊與 DAC 重建，算出 LSB 解析度。">
+<meta property="og:title" content="ADC 與 DAC：類比和數位的翻譯官｜CAVEDU Maker Playground">
+<meta property="og:description" content="用取樣率與位元數看懂 ADC 量化、混疊與 DAC 重建，算出 LSB 解析度。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
+<main id="main">
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#8c5e04 0%,#23170e 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">電路與電子</span>
+<h1>ADC 與 DAC</h1>
+<p>感測器的電壓怎麼變成數字？數字又怎麼變回電壓？調取樣率和位元數，看翻譯在哪裡失真。</p>
+<div class="chips"><span class="chip">建議時間：25 分鐘</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<div class="controls"><div class="ctl"><label for="mode">模式</label><select id="mode"><option value="adc" selected>ADC 取樣＋量化</option><option value="dac">DAC 階梯重建＋濾波</option><option value="pwm">PWM 近似 DAC</option></select></div>
+<div class="ctl"><label for="fin">訊號頻率<output id="fin-val"></output></label><input type="range" id="fin" min="1" max="60" step="1" value="8" data-unit=" Hz"></div>
+<div class="ctl"><label for="fs">取樣率 fs<output id="fs-val"></output></label><input type="range" id="fs" min="10" max="400" step="5" value="100" data-unit=" Hz"></div>
+<div class="ctl"><label for="bits">位元數<output id="bits-val"></output></label><input type="range" id="bits" min="2" max="12" step="1" value="4" data-unit=" bit"></div>
+<div class="ctl"><label for="vref">參考電壓 Vref<output id="vref-val"></output></label><input type="range" id="vref" min="1.8" max="5" step="0.1" value="5" data-unit=" V"></div></div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">先把取樣率降到訊號頻率的兩倍以下，看波形怎麼「說謊」；再把位元數從 2 拉到 12，看階梯怎麼變細。畫面顯示 1 秒。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>analogRead 讀到的數字就是真實電壓，位元數越多、取樣越快就一定越準。</div>
+
+<div class="takeaway">核心重點：ADC 只做兩件事——每隔一段時間看一眼（取樣），把看到的電壓歸到最近的格子（量化）。格子多細看位元數，看得夠不夠勤看取樣率，兩者缺一不可。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">階層數 = 2ⁿ　，　LSB = Vref ÷ 2ⁿ　，　奈奎斯特條件：fs &gt; 2 × f訊號</div><ul><li>n = 位元數（bit），例如 Arduino Uno 的 ADC 是 10 bit</li><li>Vref = 參考電壓（V），量測範圍 0～Vref</li><li>LSB = 最小一格的電壓（V），數字跳一格代表的電壓變化</li><li>量化誤差最大約 ±LSB÷2，歸格子時被捨掉的部分</li><li>fs = 取樣率（Hz，每秒看幾次）；f訊號 = 訊號最高頻率（Hz）</li><li>混疊（aliasing）：fs 太慢時，高頻訊號會被誤認成假的低頻 f假 = |f − k·fs|（k 取最接近的整數）</li><li>DAC 輸出 Vout = 數值 ÷ 2ⁿ × Vref，先輸出階梯，再用低通濾波磨平；PWM 則是 duty = 數值 ÷ 2ⁿ，靠平均近似同一個電壓</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 4 bit、Vref = 5 V：階層數 2⁴ = 16 格，LSB = 5 ÷ 16 = 0.3125 V，量化誤差最大約 ±0.16 V——所以階梯看起來很粗。換成 Arduino 的 10 bit：1024 格，LSB = 5 ÷ 1024 ≈ 4.9 mV，2.5 V 讀到約 512。取樣方面，訊號 8 Hz 需要 fs &gt; 16 Hz；把 fs 拉到 10 Hz，8 Hz 會混疊成 |8 − 10| = 2 Hz 的假波形。</div><p><b>原理與提出者：</b>取樣定理由 Harry Nyquist（1928，電報傳輸）與 Claude Shannon（1949，通訊理論）奠定：只要取樣率超過訊號最高頻率的兩倍，原訊號就能完整重建，慢了就會混疊、資訊永久遺失，事後補救不回來。實務上感測器進 ADC 前常先加低通濾波（抗混疊濾波器），把太快的成分先擋掉；DAC 後面也加低通濾波，把階梯磨回平滑曲線。微控制器常沒有真 DAC，就用 PWM＋RC 濾波近似。</p></section>
+<details class="fold"><summary>教師提問</summary><p>手機錄音取樣率 44.1 kHz，為什麼偏偏是這個數字？它能錄到的最高頻率是多少？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「ADC 與 DAC：類比和數位的翻譯官」這個 lab。頁面上有這些控制項：「模式」選單（ADC 取樣＋量化／DAC 階梯重建＋濾波／PWM 近似 DAC）、「訊號頻率」滑桿（1–60 Hz）、「取樣率 fs」滑桿（10–400 Hz）、「位元數」滑桿（2–12 bit）、「參考電壓 Vref」滑桿（1.8–5 V），調整後畫面與量化結果會即時更新。學習目標是：用取樣率與位元數看懂 ADC 量化、混疊與 DAC 重建，算出 LSB 解析度。要打破的誤解是：analogRead 讀到的數字就是真實電壓，位元數越多、取樣越快就一定越準。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<div class="smallcards">
+<section class="smallcard"><h3>真的要做：材料</h3><p>Arduino／ESP32、可變電阻、光敏電阻＋分壓、LED、示波器或 Serial Plotter</p></section>
+<section class="smallcard"><h3>安全提醒</h3><p>輸入電壓不可超過 Vref，超了輕則讀值飽和、重則損壞腳位；先用分壓把訊號縮進範圍。</p></section>
+</div>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="voltage-divider-sensor.html">分壓與感測器</a></h3><p>先把世界的變化變成電壓，才輪到 ADC 翻譯。</p></section>
+<section class="smallcard"><h3><a href="pwm-dimming.html">PWM 調光調速</a></h3><p>沒有 DAC 時，PWM 怎麼靠平均近似類比電壓。</p></section>
+<section class="smallcard"><h3><a href="threshold-hysteresis.html">門檻與遲滯</a></h3><p>讀值在門檻附近跳動時，怎麼不讓開關亂跳。</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
+</main>
+<script src="../assets/lab.js?v=2"></script>
+<script>
+function update(){var mode=sv("mode"),fin=v("fin"),fs=v("fs"),bits=v("bits"),vref=v("vref");
+ var levels=Math.pow(2,bits),lsb=vref/levels,nyq=fs/2;
+ var alias=Math.abs(fin-Math.round(fin/fs)*fs);
+ function sig(t){return vref*(0.5+0.42*Math.sin(2*Math.PI*fin*t))}
+ function quant(x){var c=Math.round(x/vref*(levels-1));c=Math.max(0,Math.min(levels-1,c));return c/(levels-1)*vref}
+ clear();var Lx=64,Rx=688,T=44,B=292;
+ function X(t){return Lx+(Rx-Lx)*t} function Y(volt){return B-(B-T)*volt/vref}
+ line(Lx,T,Lx,B,"#8a5a33",2);line(Lx,B,Rx,B,"#8a5a33",2);
+ txt(fmt(vref,1)+" V",Lx-8,T+5,"#6f6259","right",13);txt("0 V",Lx-8,B,"#6f6259","right",13);
+ txt("1 秒",Rx,B+22,"#6f6259","right",13);
+ var i,t,steps=480;
+ ctx.strokeStyle="#b9a68f";ctx.lineWidth=2;ctx.beginPath();
+ for(i=0;i<=steps;i++){t=i/steps;i?ctx.lineTo(X(t),Y(sig(t))):ctx.moveTo(X(t),Y(sig(t)))}ctx.stroke();
+ var n=Math.max(2,Math.round(fs)),samples=[];
+ for(i=0;i<n;i++){t=i/fs;samples.push(quant(sig(t)))}
+ if(mode==="pwm"){
+  ctx.fillStyle="rgba(199,91,38,.55)";
+  for(i=0;i<n;i++){var x0=X(i/fs),w=(Rx-Lx)/fs,duty=samples[i]/vref;
+   ctx.fillRect(x0,Y(vref),Math.max(1,w*duty),B-Y(vref))}
+  txt("PWM 脈波（寬度 ∝ 數值）",Lx+8,T+16,"#c75b26","left",14);
+ }else{
+  ctx.strokeStyle="#c75b26";ctx.lineWidth=3;ctx.beginPath();
+  for(i=0;i<n;i++){var xa=X(i/fs),xb=X(Math.min(1,(i+1)/fs));
+   i?ctx.lineTo(xa,Y(samples[i])):ctx.moveTo(xa,Y(samples[i]));ctx.lineTo(xb,Y(samples[i]))}
+  ctx.stroke();
+  if(mode==="adc"){for(i=0;i<n;i++)circ(X(i/fs),Y(sig(i/fs)),3.5,"#2d6a49")}
+  if(mode==="dac"){
+   ctx.strokeStyle="#3f7d5a";ctx.lineWidth=2.5;ctx.beginPath();
+   for(i=0;i<=steps;i++){t=i/steps;var idx=Math.min(n-1,Math.floor(t*fs)),acc=0,cnt=0;
+    for(var j=-2;j<=2;j++){var k=idx+j;if(k>=0&&k<n){acc+=samples[k];cnt++}}
+    var y=Y(acc/cnt);i?ctx.lineTo(X(t),y):ctx.moveTo(X(t),y)}
+   ctx.stroke();txt("濾波後重建",Lx+170,T+16,"#3f7d5a","left",14);
+  }
+  txt(mode==="adc"?"量化階梯（綠點=取樣瞬間）":"DAC 階梯輸出",Lx+8,T+16,"#c75b26","left",14);
+ }
+ txt("原始訊號 "+fin+" Hz",Lx+8,T-14,"#8a7a63","left",14);
+ if(bits>=12&&fs>=400)txt("🦆 解析度拉滿，小鴨都看得清",Rx-8,T-14,"#9a4416","right",14);
+ metrics([["階層數 2^"+bits,fmt(levels,0)+" 格"],["LSB 解析度",fmt(lsb*1000,lsb<0.01?2:1)+" mV"],
+  ["量化誤差最大約","±"+fmt(lsb*500,lsb<0.01?2:1)+" mV"],["奈奎斯特上限 fs÷2",fmt(nyq,0)+" Hz"],
+  ["混疊後看起來像",fin>nyq?fmt(alias,0)+" Hz（假的！）":"無混疊"]]);
+ verdict(fin>nyq?"取樣太慢！"+fin+" Hz 被誤認成 "+fmt(alias,0)+" Hz 的假波形，這就是混疊——資訊已經遺失，事後救不回來。提高 fs 或先低通濾波。":
+  bits<=3?"位元數太少，階梯很粗：電壓被歸到 "+levels+" 個格子，細節全被捨掉。":
+  mode==="pwm"?"PWM 用脈波寬度編碼數值，經過 RC 低通濾波取平均，就近似 DAC 輸出。":
+  "取樣夠勤、格子夠細，翻譯失真就小。試著把 fs 降到 "+fmt(2*fin,0)+" Hz 以下看混疊。",
+  fin>nyq?"warn":bits<=3?"warn":"");
+}
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

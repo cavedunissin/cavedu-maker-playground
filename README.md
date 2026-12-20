@@ -1,7 +1,7 @@
 # CAVEDU Maker Playground
 
 設計得出來、做得出來、用得久、修得好。暖橘／琥珀＋牛皮紙工坊風。
-**36 個互動 labs**（機構、電路、感測控制、設計製造、產品人因、專題整合，每類 6 個）
+**37 個互動 labs**（機構、電路、感測控制、設計製造、產品人因、專題整合）
 ＋ **24 個天馬行空專題**（穿戴服裝、道具紙藝、好玩遊戲、家裡小幫手、戶外移動、音樂互動，每類 4 個）。
 每 lab 至少 2 個真控制項、即時量化回饋、一個要打破的誤解、教師提問、可複製 AI prompt、材料與安全提醒。
 專題為原創台灣教室版：賣點、對應 labs、難度／預算 NT$／時間、台灣買得到的材料、做法大綱、安全與變體。
@@ -19,7 +19,7 @@ python3 -m http.server 8000
 
 重新產生全部靜態檔（資料驅動、產出一致）：`python3 generate.py`
 
-## Labs 清單（共 36 個）
+## Labs 清單（共 37 個）
 
 ### 機構與運動
 
@@ -38,6 +38,7 @@ python3 -m http.server 8000
 - PWM 調光調速：用開關騙眼睛 — `labs/pwm-dimming.html`
 - 電池容量與續航：mAh 不是全部 — `labs/battery-runtime.html`
 - 短路與保護診斷：保險絲救全家 — `labs/short-circuit-protection.html`
+- ADC 與 DAC：類比和數位的翻譯官 — `labs/adc-dac.html`
 
 ### 感測與控制
 

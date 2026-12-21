@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LED 電阻計算：歐姆定律保命｜CAVEDU Maker Playground</title>
-<meta name="description" content="用歐姆定律選出 LED 限流電阻，看電流與亮度。">
-<meta property="og:title" content="LED 電阻計算：歐姆定律保命｜CAVEDU Maker Playground">
-<meta property="og:description" content="用歐姆定律選出 LED 限流電阻，看電流與亮度。">
+<title>LED 電阻計算：歐姆定律與額定核對｜CAVEDU Maker Playground</title>
+<meta name="description" content="單顆散裝 LED 串聯限流電阻的近似試算與額定核對工作台。">
+<meta property="og:title" content="LED 電阻計算：歐姆定律與額定核對｜CAVEDU Maker Playground">
+<meta property="og:description" content="單顆散裝 LED 串聯限流電阻的近似試算與額定核對工作台。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
@@ -12,56 +12,480 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
-<div class="labhero" style="background:linear-gradient(135deg,#8c5e04 0%,#23170e 165%)">
-<span class="tag" style="background:rgba(0,0,0,.32)">電路與電子</span>
-<h1>LED 電阻計算</h1>
-<p>用歐姆定律選出 LED 限流電阻，看電流與亮度。</p>
-<div class="chips"><span class="chip">建議時間：20 分鐘</span></div></div>
-<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
-<div class="controls"><div class="ctl"><label for="vs">電源電壓<output id="vs-val"></output></label><input type="range" id="vs" min="3" max="12" step="0.5" value="5" data-unit=" V"></div>
-<div class="ctl"><label for="color">LED 顏色（順向電壓）</label><select id="color"><option value="2.0" selected>紅光 Vf=2.0V</option><option value="2.2">綠光 Vf=2.2V</option><option value="3.2">藍光 Vf=3.2V</option><option value="3.2">白光 Vf=3.2V</option></select></div>
-<div class="ctl"><label for="target">目標電流<output id="target-val"></output></label><input type="range" id="target" min="5" max="30" step="1" value="15" data-unit=" mA"></div>
-<div class="ctl"><label for="r">實際選用電阻</label><select id="r"><option value="47">47 Ω</option><option value="100">100 Ω</option><option value="150">150 Ω</option><option value="220" selected>220 Ω</option><option value="330">330 Ω</option><option value="470">470 Ω</option><option value="1000">1 kΩ</option></select></div></div>
-<div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div>
-<p class="hint">調電源、LED 顏色、目標電流與實際選用的標準電阻，看真實電流。</p>
-</section>
-<div class="mis"><b>先打破誤解：</b>LED 直接接電池就好，亮就代表沒問題。</div>
+<nav class="crumb" aria-label="麵包屑導覽">
+ <a href="../index.html">← 回首頁（全部 labs）</a>
+ <a href="../projects.html">天馬行空專題牆 →</a>
+ <a id="back-project-link" href="../projects/glow-backpack.html" hidden>← 回發光書包工單</a>
+</nav>
 
-<div class="takeaway">核心重點：電阻不是配角，它決定 LED 的電流與壽命。</div>
-<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">R = (Vs − Vf) ÷ I　，　I = (Vs − Vf) ÷ R　，　P = I² × R</div><ul><li>R = 需要的限流電阻（Ω）</li><li>Vs = 電源電壓（V）</li><li>Vf = LED 順向電壓，亮起來時 LED 自己吃掉的電壓（V）</li><li>I = 流過 LED 的電流（A；1 A = 1000 mA）</li><li>P = 電阻消耗的功率、變成熱（W）</li></ul><div class="worked"><b>代入本頁預設值：</b>Vs = 5 V、紅光 Vf = 2.0 V、目標電流 15 mA = 0.015 A：R = (5 − 2.0) ÷ 0.015 = 200 Ω。實際選標準值 220 Ω 後，I = (5 − 2.0) ÷ 220 ≈ 0.0136 A = 13.6 mA，電阻發熱 P = 0.0136² × 220 ≈ 0.041 W = 41 mW，用一般 1/4 W 電阻很安全。</div><p><b>原理與提出者：</b>歐姆定律 V = I × R，由德國物理學家 Georg Simon Ohm 於 1827 年發表。LED 不是電阻、電壓幾乎固定在 Vf，所以要先扣掉 Vf，剩下的電壓才由電阻用歐姆定律決定電流。</p></section>
-<details class="fold"><summary>教師提問</summary><p>5V 接紅光 LED 不加電阻，為什麼一下就燒？</p></details>
+<div class="labhero" style="background:linear-gradient(135deg,#8c5e04 0%,#34271f 165%)">
+ <span class="tag" style="background:rgba(0,0,0,.36)">電路與電子｜單支路限流試算</span>
+ <h1>LED 電阻計算</h1>
+ <p>適用邊界：僅處理<strong>單顆散裝 LED ＋ 單一串聯電阻 ＋ 直流固定 Vf 近似</strong>。LED 燈條、內建驅動模組或多支路需另選模型。</p>
+ <div class="chips"><span class="chip">建議時間：20 分鐘</span><span class="chip">僅供紙上試算，不代表授權通電</span></div>
+</div>
+
+<div class="mis"><b>先打破誤解：</b>LED 直接接電池就好，亮就代表沒問題；或是只看「電流小於 30 mA」就覺得安全。沒核對 LED 料號額定與電阻允許耗散功率前，任何數字都不能保證可通電。</div>
+
+<section class="panel playpanel" aria-labelledby="wb-title">
+ <h2 id="wb-title" style="margin-top:0">① 先確認你手上的 LED 型式</h2>
+ <div class="part-type-group" role="group" aria-label="LED 型式選擇">
+  <button type="button" class="part-type-btn" data-ptype="discrete" aria-pressed="true">散裝單顆 LED ＋ 串聯電阻</button>
+  <button type="button" class="part-type-btn" data-ptype="strip" aria-pressed="false">市售 LED 燈條（內建限流／驅動）</button>
+  <button type="button" class="part-type-btn" data-ptype="unknown" aria-pressed="false">還不知道，先做紙上查核</button>
+ </div>
+
+ <div id="non-discrete-notice" class="verdict warn" hidden role="status"></div>
+
+ <div id="mobile-bar" class="mobile-summary-bar" aria-live="polite">
+  <div>名目電流 <b id="m-i">—</b>｜電阻功率 <b id="m-pr">—</b></div>
+  <div id="m-badges"></div>
+ </div>
+
+ <div id="discrete-wb" class="wb-grid">
+  <div class="wb-col-4">
+   <h3 style="margin:.2em 0 .6em;font-size:1.05rem">② 輸入條件（附單位）</h3>
+   <div class="ctl">
+    <label for="vs">電源電壓 Vs (V)<output id="vs-val"></output></label>
+    <div class="num-input-row">
+     <input type="range" id="vs" min="3" max="12" step="0.5" value="5" data-unit=" V">
+     <input type="number" id="vs-num" min="0" max="24" step="0.1" value="5" aria-label="電源電壓數值 (V)">
+    </div>
+   </div>
+   <div class="ctl" style="margin-top:10px">
+    <label for="color">LED 顏色（典型 Vf 近似，僅供探索）</label>
+    <select id="color">
+     <option value="2.0" selected>紅光 Vf ≈ 2.0 V</option>
+     <option value="2.2">綠光 Vf ≈ 2.2 V</option>
+     <option value="3.2">藍光 Vf ≈ 3.2 V</option>
+     <option value="3.2">白光 Vf ≈ 3.2 V</option>
+    </select>
+   </div>
+   <div class="ctl" style="margin-top:10px">
+    <label for="target">設計目標電流 I目標 (mA)<output id="target-val"></output></label>
+    <div class="num-input-row">
+     <input type="range" id="target" min="5" max="30" step="1" value="15" data-unit=" mA">
+     <input type="number" id="target-num" min="1" max="50" step="1" value="15" aria-label="設計目標電流數值 (mA)">
+    </div>
+   </div>
+   <div class="ctl" style="margin-top:10px">
+    <label for="r">實際選用電阻 R (Ω)</label>
+    <select id="r">
+     <option value="47">47 Ω</option>
+     <option value="100">100 Ω</option>
+     <option value="150">150 Ω</option>
+     <option value="220" selected>220 Ω</option>
+     <option value="330">330 Ω</option>
+     <option value="470">470 Ω</option>
+     <option value="1000">1 kΩ (1000 Ω)</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="wb-col-4">
+   <h3 style="margin:.2em 0 .6em;font-size:1.05rem">③ 單支路電路示意</h3>
+   <canvas id="cv" width="480" height="300" aria-labelledby="cv-caption"></canvas>
+   <p id="cv-caption" class="hint" style="margin:6px 0 0;font-size:.84rem">
+    接線關係：電源正極 (+) → 限流電阻 (<span id="txt-r">220 Ω</span>) → LED 陽極 (長腳) → LED 陰極 (短腳/平邊) → 電源負極 (-)。
+   </p>
+  </div>
+
+  <div class="wb-col-4">
+   <h3 style="margin:.2em 0 .6em;font-size:1.05rem">④ 計算結果（假設固定 Vf）</h3>
+   <div class="metrics" id="out" style="margin-top:0"></div>
+   <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="wb-col-12" style="border-top:1.5px solid var(--line);padding-top:14px">
+   <h3 style="margin:0 0 8px;font-size:1.05rem">⑤ 元件額定與最壞情況查核（未填齊一律顯示「未知」）</h3>
+   <div class="controls">
+    <div class="ctl">
+     <label for="led-part">LED 料號與規格書來源</label>
+     <input type="text" id="led-part" placeholder="例：Kingbright WP7113ID (p.2)" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit">
+    </div>
+    <div class="ctl">
+     <label for="led-work-max">LED 設計工作電流上限 (mA)</label>
+     <input type="number" id="led-work-max" min="1" step="0.5" placeholder="未知（請查規格書）" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit">
+    </div>
+    <div class="ctl">
+     <label for="led-abs-max">LED 絕對最大連續電流 (mA)</label>
+     <input type="number" id="led-abs-max" min="1" step="0.5" placeholder="未知（不可直接用 30 mA）" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit">
+    </div>
+    <div class="ctl">
+     <label for="r-allow">電阻允許耗散功率 (mW)</label>
+     <input type="number" id="r-allow" min="1" step="5" placeholder="未知（需依降額條件）" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit">
+    </div>
+    <div class="ctl">
+     <label for="r-tol">電阻容差</label>
+     <select id="r-tol">
+      <option value="">未知</option>
+      <option value="0.05">±5%</option>
+      <option value="0.01">±1%</option>
+      <option value="0.10">±10%</option>
+     </select>
+    </div>
+    <div class="ctl">
+     <label for="vs-max">電源最高電壓 Vs,max (V，選填)</label>
+     <input type="number" id="vs-max" min="0" step="0.1" placeholder="未知" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit">
+    </div>
+    <div class="ctl">
+     <label for="vf-min">LED 最低 Vf,min (V，選填)</label>
+     <input type="number" id="vf-min" min="0" step="0.1" placeholder="未知" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit">
+    </div>
+   </div>
+
+   <table class="status-table" aria-label="四欄獨立核對狀態表">
+    <thead>
+     <tr><th>檢查項目</th><th>狀態</th><th>判斷依據與待補事項</th></tr>
+    </thead>
+    <tbody id="status-rows"></tbody>
+   </table>
+  </div>
+
+  <div class="wb-col-12" style="border-top:1.5px solid var(--line);padding-top:14px">
+   <h3 style="margin:0 0 8px;font-size:1.05rem">⑥ A/B 比較與紙本工單</h3>
+   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <button type="button" class="btn-secondary" id="save-a">存為方案 A</button>
+    <button type="button" class="btn-secondary" id="save-b">存為方案 B</button>
+    <button type="button" class="btn-secondary" id="copy-sheet">複製工單文字</button>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本工單</button>
+    <span id="save-feedback" class="hint" aria-live="polite"></span>
+   </div>
+   <div class="ab-grid">
+    <div class="ab-card" id="slot-a"><b>方案 A：</b>尚未儲存</div>
+    <div class="ab-card" id="slot-b"><b>方案 B：</b>尚未儲存</div>
+   </div>
+   <div style="margin-top:12px">
+    <strong style="font-size:.92rem">斷電前實作核對（修改電源／電阻／型式會自動作廢勾選）：</strong>
+    <ul class="check-list" id="impl-checks">
+     <li><label><input type="checkbox" data-chk="bom"> 已核對實際材料表與接線圖版本一致</label></li>
+     <li><label><input type="checkbox" data-chk="polarity"> 已在斷電狀態確認 LED 極性、限流電阻與絕緣固定</label></li>
+     <li><label><input type="checkbox" data-chk="teacher"> 已交由帶課教師／電子專業人員現場複核</label></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="takeaway">核心重點：電阻不是配角，它同時決定電流與自身發熱；網頁試算只回答「在假設下有多少」，是否能通電必須核對元件規格書並由教師複核。</div>
+
+<section class="formulabox">
+ <h2>📐 重要公式與原理</h2>
+ <div class="formula">ΔV = Vs − Vf　｜　I = ΔV ÷ R　｜　PR = I² × R　｜　R目標 = ΔV ÷ I目標</div>
+ <ul>
+  <li><b>內部換算</b>：計算一律先轉成 V、A、Ω、W，顯示時才轉為 mA 與 mW。</li>
+  <li><b>最壞情況（需有資料來源）</b>：Rmin = R × (1 − t)，ΔVmax = max(0, Vs,max − Vf,min)，Imax,估 = ΔVmax ÷ Rmin。</li>
+  <li><b>原廠資料讀表提醒</b>：例如 <a href="https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf#page=2" rel="noopener">Kingbright WP7113ID</a> 與 <a href="https://www.vishay.com/docs/28724/mrs16m25.pdf" rel="noopener">Vishay MRS16/MRS25</a> 為讀表範例，不可拿典型值當最低值，也不可把未降額的銘牌功率當現場允許值。</li>
+ </ul>
+</section>
+
+<details class="fold"><summary>教師提問</summary><p>為什麼 12 V 電源搭 470 Ω 與紅光 LED（2.0 V）時，就算小於 30 mA，仍可能超出 1/8 W（125 mW）電阻或 20 mA 設計上限？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「LED 電阻計算：歐姆定律保命」這個 lab。頁面上有這些控制項：「電源電壓」滑桿（3–12 V）、「LED 顏色（順向電壓）」選單（紅光 Vf=2.0V／綠光 Vf=2.2V／藍光 Vf=3.2V／白光 Vf=3.2V）、「目標電流」滑桿（5–30 mA）、「實際選用電阻」選單（47 Ω／100 Ω／150 Ω／220 Ω／330 Ω／470 Ω／1 kΩ），調整後畫面與量化結果會即時更新。學習目標是：用歐姆定律選出 LED 限流電阻，看電流與亮度。要打破的誤解是：LED 直接接電池就好，亮就代表沒問題。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「LED 電阻計算」工作台。我想練習把「計算層（ΔV、I、PR、R目標）」和「元件額定判讀（LED 工作上限／絕對最大額定、電阻容差與降額耗散功率）」分開檢查。請你：(1) 解釋為什麼不能只看電流低於 30 mA 就說安全；(2) 用 Vs=12 V、Vf=2.0 V、R=470 Ω ±5% 示範名目值與最壞情況功率怎麼算；(3) 列出接線前在斷電狀態要檢查的項目。</pre>
 <button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+
 <div class="smallcards">
-<section class="smallcard"><h3>真的要做：材料</h3><p>LED、電阻包、電池盒或 USB 5V、麵包板、三用電表</p></section>
-<section class="smallcard"><h3>安全提醒</h3><p>先斷電再改線；LED 燒掉前會發燙，聞到味道立刻斷電。</p></section>
+ <section class="smallcard"><h3>真的要做：材料</h3><p>散裝 LED（附料號規格書）、限流電阻、低壓直流電源或電池盒、麵包板、三用電表</p></section>
+ <section class="smallcard"><h3>安全提醒</h3><p>實作僅限教師核准的低壓教具方案與現場監督；斷電狀態完成接線與極性核對，不以聞到味道或冒煙作測試，異常立刻斷電。</p></section>
 </div>
 <p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
 <script src="../assets/lab.js?v=2"></script>
 <script>
-function update(){var vs=v("vs"),vf=parseFloat(sv("color")),target=v("target"),r=parseFloat(sv("r"));
- var rNeed=(vs-vf)/(target/1000),iAct=vs>vf?(vs-vf)/r*1000:0,pR=Math.pow(iAct/1000,2)*r,bright=Math.min(1.4,iAct/20);
- clear();line(120,180,300,180,"#2b2622",3);rect(300,164,90,32,"#f6ecdd","#8a5a33");txt(r+" Ω",345,186,"#2b2622","center");
- line(390,180,470,180,"#2b2622",3);
- var glow=iAct<=0?0:Math.min(1,iAct/25);
- circ(520,180,26+glow*44,"rgba(255,180,60,"+(0.15+glow*0.55)+")");
- ctx.beginPath();ctx.moveTo(500,158);ctx.lineTo(500,202);ctx.lineTo(540,180);ctx.closePath();
- ctx.fillStyle=iAct>35?"#5a3a2a":(glow>0.05?"#ffb43c":"#cccccc");ctx.fill();ctx.strokeStyle="#2b2622";ctx.stroke();
- line(540,156,540,204,"#2b2622",4);line(540,180,630,180,"#2b2622",3);
- txt("電源 "+vs+" V",120,150);txt("LED Vf="+vf+" V",470,120);
- if(iAct>35)txt("冒煙了！",520,96,"#b23a2a","center",18);
- metrics([["需要的電阻 (Vs−Vf)/I",rNeed>0?fmt(rNeed,0)+" Ω":"電壓不足"],
-  ["實際電流",fmt(iAct,1)+" mA"],["電阻耗散功率",fmt(pR*1000,0)+" mW"],["相對亮度（20mA=1）",fmt(bright,2)]]);
- verdict(vs<=vf?"電源電壓低於 LED 順向電壓，LED 不會亮——藍白光 LED 接 3V 常常就是這樣。":
-  iAct>30?"電流 "+fmt(iAct,0)+" mA 超過一般 LED 上限 30 mA，會快速衰減甚至燒毀，換大一點的電阻。":
-  iAct<3?"電流太小，幾乎看不到亮，換小一點的電阻。":"電流在安全範圍，亮度與壽命平衡得不錯。",vs<=vf||iAct>30?"bad":iAct<3?"warn":"");
-}
+(function(){
+ var STD_R=[47,100,150,220,330,470,1000];
+ var partType="discrete";
+ var slots={a:null,b:null};
+
+ function badgeHtml(kind,label){
+  var icon=kind==="stop"?"■":kind==="warn"?"▲":kind==="ok"?"●":"◆";
+  return '<span class="status-badge status-'+kind+'"><span aria-hidden="true">'+icon+'</span>'+label+'</span>';
+ }
+
+ function calcCore(inp){
+  var vs=inp.vs, vf=inp.vf, targetMa=inp.targetMa, r=inp.r;
+  if(!isFinite(vs)||!isFinite(vf)||!isFinite(targetMa)||!isFinite(r)||r<=0||targetMa<=0){
+   return {valid:false,reason:"輸入包含非有限值、零阻值或非正目標電流"};
+  }
+  var dv=vs-vf;
+  if(dv<=0){
+   return {valid:true,lackMargin:true,dv:dv,iA:0,iMa:0,prW:0,prMw:0,rTarget:NaN,suggestedR:null,ratio20:0};
+  }
+  var iA=dv/r;
+  var iMa=iA*1000;
+  var prW=iA*iA*r;
+  var prMw=prW*1000;
+  var targetA=targetMa/1000;
+  var rTarget=dv/targetA;
+  var suggestedR=null;
+  for(var k=0;k<STD_R.length;k++){
+   if(STD_R[k]>=rTarget){suggestedR=STD_R[k];break;}
+  }
+  var worst=null;
+  var tol=inp.tol, vsMax=inp.vsMax, vfMin=inp.vfMin;
+  if(isFinite(tol)&&tol>=0&&tol<1&&isFinite(vsMax)&&isFinite(vfMin)){
+   var rMin=r*(1-tol);
+   var dvMax=Math.max(0,vsMax-vfMin);
+   var iMaxMa=(dvMax/rMin)*1000;
+   var prMaxMw=((dvMax*dvMax)/rMin)*1000;
+   worst={rMin:rMin,dvMax:dvMax,iMaxMa:iMaxMa,prMaxMw:prMaxMw};
+  }
+  return {
+   valid:true,lackMargin:false,dv:dv,iA:iA,iMa:iMa,prW:prW,prMw:prMw,
+   rTarget:rTarget,suggestedR:suggestedR,ratio20:iMa/20,worst:worst
+  };
+ }
+
+ function judgeCore(inp,res){
+  if(!res.valid) return {overall:"stop",rows:[{name:"輸入檢查",kind:"stop",label:"停止",detail:res.reason}]};
+  var rows=[];
+  // 1. 設計目標
+  if(res.lackMargin){
+   rows.push({name:"設計目標",kind:"warn",label:"電壓餘量不足",detail:"ΔV = "+fmt(res.dv,2)+" V ≤ 0，此固定壓降近似下電流為 0 mA，不建議無條件減小電阻。"});
+  }else{
+   var diff=res.iMa-inp.targetMa;
+   var diffTxt=Math.abs(diff)<0.05?"符合目標":(diff>0?"高 "+fmt(diff,2)+" mA":"低 "+fmt(-diff,2)+" mA");
+   var sugTxt=res.suggestedR?("下一個 ≥ "+fmt(res.rTarget,1)+" Ω 的標準值為 "+res.suggestedR+" Ω（仍需核對額定）"):"現有選項均小於 "+fmt(res.rTarget,1)+" Ω，請改選更大電阻";
+   rows.push({name:"設計目標",kind:diff>0.05?"warn":"ok",label:diff>0.05?"高於目標":"未超目標",detail:"名目 "+fmt(res.iMa,2)+" mA（比目標 "+fmt(inp.targetMa,0)+" mA "+diffTxt+"）。"+sugTxt});
+  }
+  // 2. LED 額定
+  var ledKind="unknown", ledLabel="未知／無法核對", ledDet="";
+  var hasPart=!!(inp.ledPart&&inp.ledPart.trim());
+  var hasWork=isFinite(inp.ledWorkMax)&&inp.ledWorkMax>0;
+  var hasAbs=isFinite(inp.ledAbsMax)&&inp.ledAbsMax>0;
+  var iCheck=res.worst?Math.max(res.iMa,res.worst.iMaxMa):res.iMa;
+  if(hasAbs && iCheck>=inp.ledAbsMax){
+   ledKind="stop"; ledLabel="停止，重選";
+   ledDet="電流 "+fmt(iCheck,2)+" mA 已達或超過輸入的絕對最大連續電流 "+fmt(inp.ledAbsMax,1)+" mA。";
+  }else if(hasWork && iCheck>inp.ledWorkMax){
+   ledKind="warn"; ledLabel="超出設計條件";
+   ledDet="電流 "+fmt(iCheck,2)+" mA 超出輸入的設計工作上限 "+fmt(inp.ledWorkMax,1)+" mA。";
+  }else if(hasPart && (hasWork||hasAbs)){
+   ledKind="ok"; ledLabel="依輸入值未超出";
+   ledDet="料號「"+inp.ledPart.trim()+"」，名目 "+fmt(res.iMa,2)+" mA 未超出輸入上限（仍需依環境溫度與實物核對）。";
+  }else{
+   ledDet="尚缺 LED 料號或規格書工作／絕對最大額定，不可用通用 30 mA 代替。";
+  }
+  rows.push({name:"LED 額定",kind:ledKind,label:ledLabel,detail:ledDet});
+
+  // 3. 電阻額定
+  var rKind="unknown", rLabel="未知／無法核對", rDet="";
+  var hasRAllow=isFinite(inp.rAllowMw)&&inp.rAllowMw>0;
+  if(!hasRAllow){
+   rDet="尚缺電阻在實際環境下的允許耗散功率（mW），目前 PR = "+fmt(res.prMw,2)+" mW"+(res.worst?"，最壞情況 "+fmt(res.worst.prMaxMw,2)+" mW":"")+"。";
+  }else{
+   var nomPct=(res.prMw/inp.rAllowMw)*100;
+   if(res.prMw>inp.rAllowMw){
+    rKind="stop"; rLabel="停止，超出耗散";
+    rDet="名目耗散 "+fmt(res.prMw,2)+" mW（占允許值 "+fmt(nomPct,1)+"%）已超出 "+fmt(inp.rAllowMw,0)+" mW。";
+   }else if(res.worst && res.worst.prMaxMw>inp.rAllowMw){
+    rKind="stop"; rLabel="最壞情況超出";
+    rDet="名目 "+fmt(res.prMw,2)+" mW（"+fmt(nomPct,1)+"%），但計入容差與供電變化後達 "+fmt(res.worst.prMaxMw,2)+" mW，超出 "+fmt(inp.rAllowMw,0)+" mW。";
+   }else if(Math.abs(res.prMw-inp.rAllowMw)<1e-6){
+    rKind="warn"; rLabel="無餘裕，建議降額";
+    rDet="名目耗散 "+fmt(res.prMw,2)+" mW 恰等於允許值 "+fmt(inp.rAllowMw,0)+" mW（100%）。";
+   }else{
+    rKind="ok"; rLabel="依輸入值未超出";
+    rDet="名目 "+fmt(res.prMw,2)+" mW（占允許值 "+fmt(nomPct,1)+"%）"+(res.worst?"，最壞情況 "+fmt(res.worst.prMaxMw,2)+" mW":"")+"，仍須確認降額條件。";
+   }
+  }
+  rows.push({name:"電阻額定",kind:rKind,label:rLabel,detail:rDet});
+
+  // 4. 實作核對
+  var allChk=inp.chkBom&&inp.chkPolarity&&inp.chkTeacher;
+  var impKind="unknown", impLabel="暫勿通電", impDet="尚未完成斷電前核對與教師複核，僅供紙上模擬。";
+  if(ledKind==="stop"||rKind==="stop"){
+   impKind="stop"; impLabel="停止，重選零件"; impDet="LED 或電阻額定超出／無餘裕，請退回修改後再核對。";
+  }else if(allChk && ledKind==="ok" && rKind==="ok"){
+   impKind="warn"; impLabel="可交老師複核"; impDet="資料與斷電檢核已勾選，仍須由帶課教師確認實物後方可低壓測試。";
+  }else if(allChk){
+   impKind="unknown"; impLabel="缺額定資料"; impDet="核對項目已勾選，但 LED 或電阻規格資料仍缺，請補齊後交教師複核。";
+  }
+  rows.push({name:"實作核對",kind:impKind,label:impLabel,detail:impDet});
+
+  var overall="ok";
+  for(var i=0;i<rows.length;i++){
+   if(rows[i].kind==="stop"){overall="stop";break;}
+   if(rows[i].kind==="unknown")overall="unknown";
+   else if(rows[i].kind==="warn"&&overall==="ok")overall="warn";
+  }
+  return {overall:overall,rows:rows};
+ }
+
+ function readInputs(){
+  var vs=parseFloat(document.getElementById("vs-num").value);
+  var vf=parseFloat(document.getElementById("color").value);
+  var targetMa=parseFloat(document.getElementById("target-num").value);
+  var r=parseFloat(document.getElementById("r").value);
+  var tolStr=document.getElementById("r-tol").value;
+  var vsMaxStr=document.getElementById("vs-max").value;
+  var vfMinStr=document.getElementById("vf-min").value;
+  var chks=document.querySelectorAll("#impl-checks input[type=checkbox]");
+  return {
+   vs:vs,vf:vf,targetMa:targetMa,r:r,
+   ledPart:document.getElementById("led-part").value,
+   ledWorkMax:parseFloat(document.getElementById("led-work-max").value),
+   ledAbsMax:parseFloat(document.getElementById("led-abs-max").value),
+   rAllowMw:parseFloat(document.getElementById("r-allow").value),
+   tol:tolStr?parseFloat(tolStr):NaN,
+   vsMax:vsMaxStr?parseFloat(vsMaxStr):NaN,
+   vfMin:vfMinStr?parseFloat(vfMinStr):NaN,
+   chkBom:chks[0].checked,chkPolarity:chks[1].checked,chkTeacher:chks[2].checked
+  };
+ }
+
+ function invalidateChecks(){
+  document.querySelectorAll("#impl-checks input[type=checkbox]").forEach(function(c){c.checked=false;});
+ }
+
+ function drawCircuit(inp,res){
+  if(!ctx)return;
+  clear();
+  if(!res.valid){
+   txt("輸入條件無效，已停止計算",240,150,"#942b20","center",16);
+   return;
+  }
+  line(50,150,165,150,"#34271f",3);
+  rect(165,132,110,36,"#f6ecdd","#7c512d");
+  txt(inp.r+" Ω",220,156,"#34271f","center",16);
+  line(275,150,335,150,"#34271f",3);
+  var glow=res.lackMargin?0:Math.min(1,res.iMa/25);
+  circ(375,150,24+glow*32,"rgba(245,158,11,"+(0.12+glow*0.48)+")");
+  ctx.beginPath();ctx.moveTo(355,126);ctx.lineTo(355,174);ctx.lineTo(395,150);ctx.closePath();
+  ctx.fillStyle=glow>0.03?"#fbbf24":"#d6d3d1";ctx.fill();ctx.strokeStyle="#34271f";ctx.lineWidth=2;ctx.stroke();
+  line(395,124,395,176,"#34271f",4);
+  line(395,150,440,150,"#34271f",3);
+  txt("電源 "+fmt(inp.vs,1)+" V",50,118,"#34271f","left",14);
+  txt("LED Vf≈"+fmt(inp.vf,1)+" V",330,104,"#34271f","left",14);
+  txt(res.lackMargin?"餘量不足 (0 mA)":"名目 I = "+fmt(res.iMa,2)+" mA",240,245,"#794018","center",16);
+ }
+
+ window.update=function(){
+  if(partType!=="discrete")return;
+  var inp=readInputs();
+  document.getElementById("txt-r").textContent=inp.r+" Ω";
+  var res=calcCore(inp);
+  var j=judgeCore(inp,res);
+  drawCircuit(inp,res);
+
+  var rNeedTxt=!res.valid?"—":(res.lackMargin?"餘量不足":(fmt(res.rTarget,1)+" Ω"));
+  var iTxt=!res.valid?"—":(fmt(res.iMa,2)+" mA");
+  var prTxt=!res.valid?"—":(fmt(res.prMw,2)+" mW");
+  var ratioTxt=!res.valid?"—":(fmt(res.ratio20,2)+"×");
+  metrics([
+   ["需要的電阻 R目標",rNeedTxt],
+   ["實際名目電流 I",iTxt],
+   ["電阻耗散功率 PR",prTxt],
+   ["電流比例示意（I / 20 mA）",ratioTxt]
+  ]);
+
+  document.getElementById("m-i").textContent=iTxt;
+  document.getElementById("m-pr").textContent=prTxt;
+  if(res.valid && j.rows.length>=3){
+   document.getElementById("m-badges").innerHTML=badgeHtml(j.rows[1].kind,"LED:"+j.rows[1].label)+" "+badgeHtml(j.rows[2].kind,"電阻:"+j.rows[2].label);
+  }else{
+   document.getElementById("m-badges").innerHTML=badgeHtml("stop","輸入無效");
+  }
+
+  var vEl=document.getElementById("verdict");
+  if(!res.valid){
+   vEl.className="verdict bad";
+   vEl.textContent="停止："+res.reason+"。請輸入正數條件後再試算。";
+  }else if(res.lackMargin){
+   vEl.className="verdict warn";
+   vEl.textContent="此近似下缺乏順向電壓餘量（Vs ≤ Vf），不計算負阻值，也不建議無條件減小電阻。";
+  }else if(j.overall==="stop"){
+   vEl.className="verdict bad";
+   vEl.textContent="停止：有一項以上條件已達或超出額定上限，請重新選用元件或電源後再試算。";
+  }else if(j.overall==="unknown"){
+   vEl.className="verdict warn";
+   vEl.textContent="紙上試算完成，但尚缺 LED 或電阻額定資料，無法核對是否可實作。";
+  }else if(j.overall==="warn"){
+   vEl.className="verdict warn";
+   vEl.textContent="名目試算完成，請留意設計條件提示與誤差；任何一格都不代表網頁授權通電。";
+  }else{
+   vEl.className="verdict";
+   vEl.textContent="依目前輸入值未超出上限，但仍須依實物規格書與斷電檢查交由教師複核。";
+  }
+
+  document.getElementById("status-rows").innerHTML=j.rows.map(function(row){
+   return "<tr><td><b>"+row.name+"</b></td><td>"+badgeHtml(row.kind,row.label)+"</td><td>"+row.detail+"</td></tr>";
+  }).join("");
+ };
+
+ // 滑桿與數字框雙向同步 + 變更關鍵條件時作廢實作勾選
+ function bindSync(rangeId,numId){
+  var rEl=document.getElementById(rangeId),nEl=document.getElementById(numId);
+  rEl.addEventListener("input",function(){nEl.value=rEl.value;invalidateChecks();update();});
+  nEl.addEventListener("input",function(){
+   var val=parseFloat(nEl.value);
+   if(isFinite(val)){rEl.value=Math.min(parseFloat(rEl.max),Math.max(parseFloat(rEl.min),val));}
+   var out=document.getElementById(rangeId+"-val");
+   if(out&&isFinite(val))out.textContent=val+(rEl.dataset.unit||"");
+   invalidateChecks();update();
+  });
+ }
+ bindSync("vs","vs-num");
+ bindSync("target","target-num");
+ ["color","r","led-part","led-work-max","led-abs-max","r-allow","r-tol","vs-max","vf-min"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",function(){
+   if(id==="color"||id==="r")invalidateChecks();
+   update();
+  });
+ });
+ document.querySelectorAll("#impl-checks input").forEach(function(c){c.addEventListener("change",update);});
+
+ // 分型切換
+ document.querySelectorAll(".part-type-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   partType=btn.dataset.ptype;
+   invalidateChecks();
+   document.querySelectorAll(".part-type-btn").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+   var notice=document.getElementById("non-discrete-notice");
+   var wb=document.getElementById("discrete-wb");
+   var mbar=document.getElementById("mobile-bar");
+   if(partType==="discrete"){
+    notice.hidden=true;wb.hidden=false;mbar.style.display="";update();
+   }else if(partType==="strip"){
+    wb.hidden=true;mbar.style.display="none";notice.hidden=false;
+    notice.textContent="市售 LED 燈條通常已內建限流電阻或恒流驅動，不可套用單顆散裝 LED 公式。請依燈條標示電壓（如 5 V 或 12 V）與總電流選擇供電，並交由教師複核。";
+   }else{
+    wb.hidden=true;mbar.style.display="none";notice.hidden=false;
+    notice.textContent="尚未確認零件型式：請先拍照或抄錄手邊 LED 與電阻標示，請老師協助辨識後再進行對應試算。";
+   }
+  });
+ });
+
+ // A/B 比較與複製工單
+ function snapshotText(tag){
+  var inp=readInputs(), res=calcCore(inp), j=judgeCore(inp,res);
+  return "["+tag+"] Vs="+inp.vs+"V, Vf="+inp.vf+"V, R="+inp.r+"Ω → I="+fmt(res.iMa,2)+"mA, PR="+fmt(res.prMw,2)+"mW｜LED:"+j.rows[1].label+"｜電阻:"+j.rows[2].label;
+ }
+ function saveSlot(key){
+  var txt=snapshotText("方案 "+key.toUpperCase());
+  slots[key]=txt;
+  document.getElementById("slot-"+key).innerHTML="<b>方案 "+key.toUpperCase()+"：</b>"+txt;
+  var fb=document.getElementById("save-feedback");
+  try{localStorage.setItem("cavedu_led_slot_"+key,txt);fb.textContent="已暫存於本機瀏覽器（僅供比較，不代表核准）。";}
+  catch(e){fb.textContent="已於目前頁面保留比較；本機儲存被停用，請改用「複製工單」或「列印」。";}
+ }
+ document.getElementById("save-a").addEventListener("click",function(){saveSlot("a");});
+ document.getElementById("save-b").addEventListener("click",function(){saveSlot("b");});
+ document.getElementById("copy-sheet").addEventListener("click",function(){
+  var body=(slots.a||snapshotText("目前試算"))+"\n"+(slots.b||"");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(body).then(function(){document.getElementById("save-feedback").textContent="已複製工單文字 ✓";});
+  }
+ });
+
+ // 來源參數檢查
+ if(location.search.indexOf("from=glow-backpack")>=0){
+  document.getElementById("back-project-link").hidden=false;
+ }
+ // 匯出供測試使用
+ window.__LED_TEST__={calcCore:calcCore,judgeCore:judgeCore};
+})();
 </script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

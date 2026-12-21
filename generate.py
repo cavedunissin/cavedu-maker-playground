@@ -1590,10 +1590,10 @@ PCATNAME={c[0]:c[1] for c in PCATS}; PCATCOLOR={c[0]:c[2] for c in PCATS}; PCATL
 PROJECTS=[]
 def proj(**kw): PROJECTS.append(kw)
 
-proj(slug="glow-backpack",cat="wear",title="發光書包",sell="天黑走路，書包自己亮給車子看。",
- why="安全又帥，縫幾顆 LED 就有成就感，同學一定問你怎麼做。",diff="入門",budget="NT$150–350",time="1–2 小時",
+proj(slug="glow-backpack",cat="wear",title="發光書包",sell="手動開關裝飾原型：先分型、算限流再動手做。",
+ why="低壓裝飾原型好入門，先分清散裝 LED 或燈條，再做紙上試算與教師複核。",diff="入門",budget="NT$150–350",time="1–2 小時",
  labs=["led-resistor","series-parallel","battery-runtime"],
- mat=["舊書包（不用買新的）","LED 燈條或散裝 LED＋220Ω 電阻（光華商場／蝦皮）","電池盒＋3 號電池（五金行）","導電線或一般電線、針線（文具店）"],
+ mat=["舊書包（不用買新的）","方案 A：散裝 LED（附料號）＋ 對應限流電阻／方案 B：市售低壓 LED 燈條（光華商場／蝦皮）","電池盒（確認串聯顆數）＋ 手動開關（五金行）","絕緣固定線材、針線（文具店）"],
  steps=["先在紙上畫燈的位置，避開肩帶受力處","LED 串電阻接電池盒，先在桌上點亮測試","把燈縫或用魔鬼氈固定在書包外側，線走內襯","電池盒放側袋，開關露出來方便按","暗處拍照檢查亮度，調整燈距"],
  safe="電池盒要防水套袋；線不要勒住脖子肩帶；下雨天先關電。",
  variants=["加光敏電阻，天黑自動亮","換成方向箭頭燈，轉彎前手動切換"])
@@ -2022,6 +2022,7 @@ def project_page(P):
 <span class="tag" style="background:rgba(0,0,0,.32)">{esc(cat)}</span>
 <h1>{esc(P['title'])}</h1><p>{esc(P['sell'])}</p>
 <div class="chips"><span class="chip">難度 {esc(P['diff'])}</span><span class="chip">預算 {esc(P['budget'])}</span><span class="chip">時間 {esc(P['time'])}</span></div></div>
+<figure class="proj-figure"><img src="img/{esc(P['slug'])}.webp" alt="{esc(P['title'])}外觀配置示意圖" loading="lazy"><figcaption><span>外觀配置示意圖</span></figcaption></figure>
 <section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>{esc(P['why'])}</p></section>
 <h2>先玩這幾個 lab</h2>
 <div class="grid">{lablinks}</div>
@@ -2074,6 +2075,9 @@ def readme():
     return "\n".join(lines)
 
 def main():
+    import sys
+    if "--force" not in sys.argv and os.path.exists(os.path.join(ROOT,"labs","adc-dac.html")):
+        raise SystemExit("ABORT: repo contains post-processed files (LAB 37/38, formulabox, MK0 workbenches). Pass --force only if you intend to regenerate from generate.py.")
     assert len(LABS)==36, len(LABS)
     slugs=[L["slug"] for L in LABS]; assert len(set(slugs))==36
     for cid,_,_ in CATS:

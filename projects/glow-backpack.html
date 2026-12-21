@@ -2,35 +2,160 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>發光書包｜天馬行空專題牆</title>
-<meta name="description" content="天黑走路，書包自己亮給車子看。">
+<meta name="description" content="發光書包手動開關裝飾原型工單：先分型（散裝 LED 或燈條）、查材料與額定，再到 LED 試算與教師複核。">
 <meta property="og:title" content="發光書包｜天馬行空專題牆">
-<meta property="og:description" content="天黑走路，書包自己亮給車子看。">
+<meta property="og:description" content="發光書包手動開關裝飾原型工單：先分型、查材料與額定，再到 LED 試算與教師複核。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
 <a class="skip-link" href="#main">跳到主要內容</a>
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
+
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（37 labs）</a></nav>
-<div class="labhero" style="background:linear-gradient(135deg,#c2410c 0%,#23170e 165%)">
-<span class="tag" style="background:rgba(0,0,0,.32)">穿戴服裝</span>
-<h1>發光書包</h1><p>天黑走路，書包自己亮給車子看。</p>
-<div class="chips"><span class="chip">難度 入門</span><span class="chip">預算 NT$150–350</span><span class="chip">時間 1–2 小時</span></div></div>
-<figure style="margin:16px 0"><img src="img/glow-backpack.webp" alt="發光書包示意圖" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block"></figure>
-<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>安全又帥，縫幾顆 LED 就有成就感，同學一定問你怎麼做。</p></section>
-<h2>先玩這幾個 lab</h2>
-<div class="grid"><a class="card" href="../labs/led-resistor.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 38V24a8 8 0 0 1 16 0v14z"/><path d="M20 38h24M27 38v14M37 38v14M32 10v4M16 18l3 3M48 18l-3 3"/></svg></div><div class="cardbody"><h3>LED 電阻計算</h3><p>用歐姆定律選出 LED 限流電阻，看電流與亮度。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a><a class="card" href="../labs/series-parallel.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 32h10M42 32h10M22 20h20v24H22z"/><circle cx="32" cy="20" r="4" fill="currentColor"/><circle cx="32" cy="44" r="4" fill="currentColor"/></svg></div><div class="cardbody"><h3>串聯並聯</h3><p>比較串聯、並聯、混聯時每顆燈泡的電壓、功率與故障影響。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a><a class="card" href="../labs/battery-runtime.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="32" height="38" rx="4"/><path d="M26 16v-5h12v5M24 34h16M32 26v16"/></svg></div><div class="cardbody"><h3>電池容量與續航</h3><p>用 Wh 算續航，並把電池重量一起納入選型。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a></div>
-<div class="smallcards">
-<section class="smallcard"><h3>材料清單（台灣買得到）</h3><ul><li>舊書包（不用買新的）</li><li>LED 燈條或散裝 LED＋220Ω 電阻（光華商場／蝦皮）</li><li>電池盒＋3 號電池（五金行）</li><li>導電線或一般電線、針線（文具店）</li></ul>
-<p class="hint">預算 NT$150–350 為估計區間，依現有材料與購買通路增減。</p></section>
-<section class="smallcard"><h3>安全提醒</h3><p>電池盒要防水套袋；線不要勒住脖子肩帶；下雨天先關電。</p></section>
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（38 labs）</a></nav>
+
+<div class="labhero" style="background:linear-gradient(135deg,#513725 0%,#34271f 100%)">
+ <span class="tag" style="background:#794018">穿戴服裝｜手動開關裝飾原型</span>
+ <h1>發光書包（工單版）</h1>
+ <p>用低壓電源與手動開關替舊書包加上裝飾燈飾。本專題僅供教室低壓教具練習，對穿戴防水或道路安全不作任何認證。</p>
+ <div class="chips">
+  <span class="chip">難度：入門</span>
+  <span class="chip">教材估計：NT$150–350（未含實物核價）</span>
+  <span class="chip">教材估計：1–2 小時</span>
+  <span class="chip">狀態：暫勿通電，待教師複核</span>
+ </div>
 </div>
-<section class="panel"><h2 style="margin-top:0">做法大綱</h2><ol class="steps"><li>先在紙上畫燈的位置，避開肩帶受力處</li><li>LED 串電阻接電池盒，先在桌上點亮測試</li><li>把燈縫或用魔鬼氈固定在書包外側，線走內襯</li><li>電池盒放側袋，開關露出來方便按</li><li>暗處拍照檢查亮度，調整燈距</li></ol></section>
-<section class="panel"><h2 style="margin-top:0">變體想法</h2><ul><li>加光敏電阻，天黑自動亮</li><li>換成方向箭頭燈，轉彎前手動切換</li></ul></section>
-<p class="hint">靈感來源：MAKE: Magazine 的「穿戴服裝」類作品分類 — <a href="https://makezine.com/projects?_sft_category=wearables" rel="noopener">https://makezine.com/projects?_sft_category=wearables</a>。本專題為 CAVEDU 原創台灣教室版，未搬用 MAKE: 圖文。</p>
+
+<section class="panel" aria-labelledby="ws-head">
+ <div class="wb-grid">
+  <div class="wb-col-5">
+   <figure class="proj-figure">
+    <img src="img/glow-backpack.webp" alt="發光書包外觀配置示意圖：標示燈飾固定於書包外側、電池盒與開關置於側袋" loading="eager">
+    <figcaption>
+     <span>外觀配置示意圖（非實際接線圖，接線前需另畫極性圖）</span>
+     <button type="button" class="zoom-btn" id="open-zoom">放大檢視</button>
+    </figcaption>
+   </figure>
+  </div>
+
+  <div class="wb-col-7">
+   <h2 id="ws-head" style="margin-top:0">① 先分型：你手上是哪一種發光元件？</h2>
+   <p class="hint" style="margin:4px 0 8px">散裝 LED 與市售燈條接法完全不同，不可共用同一個電阻試算。</p>
+   <div class="part-type-group" role="group" aria-label="書包發光元件分型">
+    <button type="button" class="part-type-btn" data-ptype="discrete" aria-pressed="true">散裝單顆 LED ＋ 限流電阻</button>
+    <button type="button" class="part-type-btn" data-ptype="strip" aria-pressed="false">市售 LED 燈條（內建限流）</button>
+    <button type="button" class="part-type-btn" data-ptype="unknown" aria-pressed="false">還不知道，先抄錄標示</button>
+   </div>
+
+   <div id="ptype-guide" class="verdict warn" role="status" style="margin-top:8px">
+    <b>散裝 LED 路線：</b>需依電源顆數（例：2 顆 3 號電池 ≈ 3 V 或 3 顆 ≈ 4.5 V）與 LED 規格書計算限流電阻，不可直接套用 220 Ω。
+   </div>
+
+   <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="copybtn" id="go-led-calc" href="../labs/led-resistor.html?from=glow-backpack" style="text-decoration:none;display:inline-flex;align-items:center">前往 LED 電阻計算（帶入工單）→</a>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本工單</button>
+   </div>
+  </div>
+ </div>
+
+ <ol class="step-pills" aria-label="五步工單流程">
+  <li>① 分型（散裝／燈條）</li>
+  <li>② 紙上畫極性與電源</li>
+  <li>③ 進 Lab 試算與核額定</li>
+  <li>④ 斷電狀態檢查固定與絕緣</li>
+  <li>⑤ 教師簽核後低壓測試</li>
+ </ol>
+</section>
+
+<div class="smallcards">
+ <section class="smallcard">
+  <h3>材料清單（台灣買得到，依分型擇一）</h3>
+  <ul>
+   <li>舊書包（不用買新的）</li>
+   <li><b>方案 A（散裝）</b>：單顆 LED（需留存料號）＋ 對應限流電阻（光華商場／蝦皮）</li>
+   <li><b>方案 B（燈條）</b>：標明工作電壓的市售低壓 LED 燈條（勿與散裝電阻混用）</li>
+   <li>電池盒（確認串聯顆數與總電壓）＋ 手動開關 ＋ 絕緣固定線材</li>
+  </ul>
+ </section>
+ <section class="smallcard">
+  <h3>安全提醒（通電前必看）</h3>
+  <p>實作僅限教師核准的低壓教具方案與現場監督。電池盒需固定且防受潮；線材不可勒住脖子或肩帶受力處；斷電狀態下完成極性與絕緣檢查，異常發熱或聞到異味立刻斷電。本作品不取代反光背心或交通警示裝備。</p>
+ </section>
+</div>
+
+<section class="panel">
+ <h2 style="margin-top:0">做法大綱（手動開關基礎版）</h2>
+ <ol class="steps">
+  <li><b>紙上設計與分型：</b>在紙上畫出燈飾位置（避開肩帶受力處）與手動開關位置，標出電源正負極與元件型式。</li>
+  <li><b>試算與查核：</b>散裝 LED 先到「LED 電阻計算」確認電流與電阻功率不超限；燈條則核對標示電壓與電池盒串數。</li>
+  <li><b>斷電組裝與測試：</b>在桌上以斷電狀態接好開關、限流元件與 LED，交由教師檢查極性與固定後再裝電池測試。</li>
+  <li><b>固定與收線：</b>將燈飾與電池盒固定在書包外側與側袋，開關露在好按的位置，線材做好絕緣與防拉扯。</li>
+ </ol>
+</section>
+
+<section class="panel">
+ <h2 style="margin-top:0">進階變體（基礎版通過後再選）</h2>
+ <ul>
+  <li><b>光控自動開關（進階）：</b>需另外學習分壓與門檻遲滯，不與基礎手動版混在同一份接線圖。</li>
+  <li><b>左右方向手動切換燈：</b>在開關盒加入雙切開關，練習多支路配置。</li>
+ </ul>
+</section>
+
+<h2>現在要用的工具與後續延伸</h2>
+<div class="grid">
+ <a class="card" href="../labs/led-resistor.html?from=glow-backpack">
+  <div class="cardhead" style="background:#8c5e04"><span class="card-idx">現在要用</span><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 38V24a8 8 0 0 1 16 0v14z"/><path d="M20 38h24M27 38v14M37 38v14M32 10v4M16 18l3 3M48 18l-3 3"/></svg></div>
+  <div class="cardbody"><h3>LED 電阻計算</h3><p>輸入電源電壓、LED 料號額定與電阻容差，先做紙上試算。</p><div class="chips"><span class="chip">電路與電子</span></div></div>
+ </a>
+ <a class="card" href="../labs/series-parallel.html">
+  <div class="cardhead" style="background:#8c5e04"><span class="card-idx">後續延伸</span><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 32h10M42 32h10M22 20h20v24H22z"/><circle cx="32" cy="20" r="4" fill="currentColor"/><circle cx="32" cy="44" r="4" fill="currentColor"/></svg></div>
+  <div class="cardbody"><h3>串聯並聯</h3><p>多顆 LED 要並聯還是串聯？比較電壓分配與故障影響。</p><div class="chips"><span class="chip">電路與電子</span></div></div>
+ </a>
+ <a class="card" href="../labs/battery-runtime.html">
+  <div class="cardhead" style="background:#8c5e04"><span class="card-idx">後續延伸</span><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="32" height="38" rx="4"/><path d="M26 16v-5h12v5M24 34h16M32 26v16"/></svg></div>
+  <div class="cardbody"><h3>電池容量與續航</h3><p>用 Wh 算續航，並把電池盒重量一起納入書包配置。</p><div class="chips"><span class="chip">電路與電子</span></div></div>
+ </a>
+</div>
+
+<p class="hint" style="margin-top:18px">靈感來源：MAKE: Magazine 的「穿戴服裝」類作品分類 — <a href="https://makezine.com/projects?_sft_category=wearables" rel="noopener">https://makezine.com/projects?_sft_category=wearables</a>。本專題為 CAVEDU 原創台灣教室版，未搬用 MAKE: 圖文。</p>
 <p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
-<footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
+<footer>CAVEDU Maker Playground 天馬行空專題牆｜先紙上設計與模擬，再經教師複核動手做。</footer>
 </main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="發光書包配置圖放大檢視" hidden>
+ <img src="img/glow-backpack.webp" alt="發光書包外觀配置示意圖（放大）">
+ <div class="lightbox-bar">
+  <span>按 Esc 鍵或點選關閉即可返回工單</span>
+  <button type="button" class="lightbox-close" id="close-zoom">關閉大圖</button>
+ </div>
+</div>
+
+<script>
+(function(){
+ var guides={
+  discrete:"散裝 LED 路線：需依電池盒串數（例：2 顆 3 號電池 ≈ 3 V）與 LED 規格書計算限流電阻，不可直接套用 220 Ω。",
+  strip:"市售 LED 燈條路線：燈條通常已內建限流或驅動，請直接核對燈條標示電壓（如 5 V USB 行動電源或 12 V）與總電流，不需再串單顆電阻試算。",
+  unknown:"尚未確認零件型式：請先拍下或抄錄手邊 LED 與電池盒的文字標示，請老師協助辨識後再進試算。"
+ };
+ var calcBtn=document.getElementById("go-led-calc");
+ var guideEl=document.getElementById("ptype-guide");
+ document.querySelectorAll(".part-type-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   var t=btn.dataset.ptype;
+   document.querySelectorAll(".part-type-btn").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+   guideEl.textContent=guides[t];
+   calcBtn.style.opacity=(t==="discrete"?"1":".72");
+  });
+ });
+ var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");
+ function openLb(){lb.hidden=false;closeBtn.focus();}
+ function closeLb(){lb.hidden=true;openBtn.focus();}
+ openBtn.addEventListener("click",openLb);
+ closeBtn.addEventListener("click",closeLb);
+ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb();});
+})();
+</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

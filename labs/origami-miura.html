@@ -53,6 +53,15 @@
 <section class="smallcard"><h3>真的要做：材料</h3><p>A4 或 A3 紙、直尺、美工刀墊板、骨摺刀或沒水原子筆壓摺痕；進階用 PP 板＋膠帶鉸鏈做剛性版</p></section>
 <section class="smallcard"><h3>安全提醒</h3><p>壓摺痕用鈍器不用刀刃；紙邊會割手，快速拉開時別讓紙角掃到眼睛。</p></section>
 </div>
+<section><h2>真的做出來：參數化摺痕產生器</h2>
+<p>本頁看懂原理後，用 <a href="https://3dcraft.dev/examples/jigs/miura-ori" target="_blank" rel="noopener">3DCraft Miura-ori 產生器</a> 把同一組參數變成可製作的檔案：選紙張（A5–A1）、列數、行數與平行四邊形角度（45–80°），拖一個 Fold 滑桿就能預覽整張摺合；還能切換厚板模式，模擬卡紙或合板面板貼在布鉸鏈上、摺到面板互相頂住為止。</p>
+<div class="smallcards">
+<section class="smallcard"><h3>🖨️ 紙版</h3><p>匯出 SVG 摺痕圖，100% 列印（不要選「符合頁面」），量一格確認尺寸。藍線谷摺在印刷面壓痕、紅線山摺從背面壓，剪外框後逐列預摺再整張收合。</p></section>
+<section class="smallcard"><h3>🔪 雷切／繪圖機版</h3><p>SVG／DXF 把外框、山摺、谷摺分成 boundary／mountain／valley 三層真實尺寸圖層，可分趟壓痕或半切；先在邊角料試功率，半切留在摺線外側讓未切的皮當鉸鏈。</p></section>
+<section class="smallcard"><h3>🧱 厚板版</h3><p>每格一片面板、退開摺線半個間隙，貼在布或膠帶鉸鏈上。厚板摺不到全平——產生器會直接算出最遠能摺多少、間隙還剩多少，別硬壓。</p></section>
+</div>
+<p class="hint">對照實驗：先在本頁把 γ 調到 70°、6 × 4 格，再到產生器用相同角度與格數，比較兩邊的收合形狀；產生器的尺寸是真實毫米數，本頁是示意模型。</p>
+</section>
 <section><h2>相關實驗室</h2><div class="smallcards">
 <section class="smallcard"><h3><a href="box-net-design.html">展開圖設計</a></h3><p>同樣是平面變立體：盒子的展開圖怎麼算。</p></section>
 <section class="smallcard"><h3><a href="four-bar-linkage.html">四連桿機構</a></h3><p>摺痕是鉸鏈，連桿也是——自由度怎麼數。</p></section>

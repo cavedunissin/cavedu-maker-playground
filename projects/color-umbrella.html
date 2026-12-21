@@ -12,13 +12,29 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（37 labs）</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（38 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#c2410c 0%,#23170e 165%)">
 <span class="tag" style="background:rgba(0,0,0,.32)">穿戴服裝</span>
 <h1>變色雨傘</h1><p>雨越大，傘面顏色越繽紛。</p>
 <div class="chips"><span class="chip">難度 入門</span><span class="chip">預算 NT$200–450</span><span class="chip">時間 1.5–2.5 小時</span></div></div>
-<figure style="margin:16px 0"><img src="img/color-umbrella.webp" alt="變色雨傘示意圖" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block"></figure>
-<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>下雨天最無聊，傘亮起來整條街都看你。</p></section>
+<section class="panel" aria-label="專題外觀與簡介">
+ <div class="wb-grid">
+  <div class="wb-col-5">
+   <figure class="proj-figure">
+    <img src="img/color-umbrella.webp" alt="變色雨傘示意圖（外觀配置示意圖）" loading="eager">
+    <figcaption><span>外觀配置示意圖</span><button type="button" class="zoom-btn" id="open-zoom">放大檢視</button></figcaption>
+   </figure>
+  </div>
+  <div class="wb-col-7">
+   <h2 style="margin-top:0">為什麼好玩</h2>
+   <p>下雨天最無聊，傘亮起來整條街都看你。</p>
+   <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="copybtn" href="../labs/led-resistor.html" style="text-decoration:none;display:inline-flex;align-items:center">先玩：LED 電阻計算 →</a>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本參考</button>
+   </div>
+  </div>
+ </div>
+</section>
 <h2>先玩這幾個 lab</h2>
 <div class="grid"><a class="card" href="../labs/led-resistor.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 38V24a8 8 0 0 1 16 0v14z"/><path d="M20 38h24M27 38v14M37 38v14M32 10v4M16 18l3 3M48 18l-3 3"/></svg></div><div class="cardbody"><h3>LED 電阻計算</h3><p>用歐姆定律選出 LED 限流電阻，看電流與亮度。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a><a class="card" href="../labs/battery-runtime.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="32" height="38" rx="4"/><path d="M26 16v-5h12v5M24 34h16M32 26v16"/></svg></div><div class="cardbody"><h3>電池容量與續航</h3><p>用 Wh 算續航，並把電池重量一起納入選型。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a><a class="card" href="../labs/short-circuit-protection.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">25 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 10 20 34h12l-2 20 14-24H32z"/></svg></div><div class="cardbody"><h3>短路與保護診斷</h3><p>診斷短路電流、電線壓降與發熱，選對保險絲。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a></div>
 <div class="smallcards">
@@ -32,5 +48,22 @@
 <p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
 <footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
 </main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="變色雨傘示意圖放大檢視" hidden>
+ <img src="img/color-umbrella.webp" alt="變色雨傘示意圖（放大）">
+ <div class="lightbox-bar"><span>按 Esc 鍵或點選關閉即可返回</span><button type="button" class="lightbox-close" id="close-zoom">關閉大圖</button></div>
+</div>
+<script>
+(function(){
+ var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");
+ if(!lb||!openBtn||!closeBtn)return;
+ function openLb(){lb.hidden=false;closeBtn.focus();}
+ function closeLb(){lb.hidden=true;openBtn.focus();}
+ openBtn.addEventListener("click",openLb);
+ closeBtn.addEventListener("click",closeLb);
+ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb();});
+})();
+</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

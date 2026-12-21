@@ -12,13 +12,29 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（37 labs）</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（38 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#0f766e 0%,#23170e 165%)">
 <span class="tag" style="background:rgba(0,0,0,.32)">家裡小幫手</span>
 <h1>寵物自動餵食器</h1><p>時間到，飼料自己掉下來。</p>
 <div class="chips"><span class="chip">難度 挑戰</span><span class="chip">預算 NT$500–1,200</span><span class="chip">時間 4–6 小時</span></div></div>
-<figure style="margin:16px 0"><img src="img/pet-feeder.webp" alt="寵物自動餵食器示意圖" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block"></figure>
-<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>出門一天不用擔心毛孩餓肚子。</p></section>
+<section class="panel" aria-label="專題外觀與簡介">
+ <div class="wb-grid">
+  <div class="wb-col-5">
+   <figure class="proj-figure">
+    <img src="img/pet-feeder.webp" alt="寵物自動餵食器示意圖（外觀配置示意圖）" loading="eager">
+    <figcaption><span>外觀配置示意圖</span><button type="button" class="zoom-btn" id="open-zoom">放大檢視</button></figcaption>
+   </figure>
+  </div>
+  <div class="wb-col-7">
+   <h2 style="margin-top:0">為什麼好玩</h2>
+   <p>出門一天不用擔心毛孩餓肚子。</p>
+   <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="copybtn" href="../labs/servo-angle.html" style="text-decoration:none;display:inline-flex;align-items:center">先玩：伺服馬達角度 →</a>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本參考</button>
+   </div>
+  </div>
+ </div>
+</section>
 <h2>先玩這幾個 lab</h2>
 <div class="grid"><a class="card" href="../labs/servo-angle.html"><div class="cardhead" style="background:#2d6a49"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="28" width="32" height="22" rx="4"/><circle cx="32" cy="28" r="6"/><path d="M32 28 46 14"/></svg></div><div class="cardbody"><h3>伺服馬達角度</h3><p>把 PWM 脈寬對應到角度，並檢查負載扭力夠不夠。</p><div class="chips"><span class="chip">感測與控制</span></div></div></a><a class="card" href="../labs/bom-cost.html"><div class="cardhead" style="background:#6b3d7d"><span class="card-meta-top">30 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 14h32v36H16zM22 24h20M22 33h14M22 42h18"/></svg></div><div class="cardbody"><h3>BOM 成本估算</h3><p>用零件清單加總成本、重量，並算量產折扣與售價。</p><div class="chips"><span class="chip">設計與製造</span></div></div></a><a class="card" href="../labs/repairable-design.html"><div class="cardhead" style="background:#245b78"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 14a10 10 0 0 0-12 12L16 40l8 8 14-14a10 10 0 0 0 12-12l-6 6-4-4z"/></svg></div><div class="cardbody"><h3>可維修設計</h3><p>比較螺絲、卡扣、膠合對拆解時間、損壞率與維修成本的影響。</p><div class="chips"><span class="chip">產品與使用者</span></div></div></a></div>
 <div class="smallcards">
@@ -32,5 +48,22 @@
 <p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
 <footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
 </main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="寵物自動餵食器示意圖放大檢視" hidden>
+ <img src="img/pet-feeder.webp" alt="寵物自動餵食器示意圖（放大）">
+ <div class="lightbox-bar"><span>按 Esc 鍵或點選關閉即可返回</span><button type="button" class="lightbox-close" id="close-zoom">關閉大圖</button></div>
+</div>
+<script>
+(function(){
+ var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");
+ if(!lb||!openBtn||!closeBtn)return;
+ function openLb(){lb.hidden=false;closeBtn.focus();}
+ function closeLb(){lb.hidden=true;openBtn.focus();}
+ openBtn.addEventListener("click",openLb);
+ closeBtn.addEventListener("click",closeLb);
+ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb();});
+})();
+</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

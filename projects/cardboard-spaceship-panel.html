@@ -12,13 +12,29 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（37 labs）</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（38 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#a16207 0%,#23170e 165%)">
 <span class="tag" style="background:rgba(0,0,0,.32)">道具紙藝</span>
 <h1>紙箱太空艙控制面板</h1><p>大紙箱＋一堆開關，假裝發射火箭。</p>
 <div class="chips"><span class="chip">難度 入門</span><span class="chip">預算 NT$100–300</span><span class="chip">時間 2–3 小時</span></div></div>
-<figure style="margin:16px 0"><img src="img/cardboard-spaceship-panel.webp" alt="紙箱太空艙控制面板示意圖" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block"></figure>
-<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>按鈕、燈、蜂鳴器全上，角色扮演玩不膩。</p></section>
+<section class="panel" aria-label="專題外觀與簡介">
+ <div class="wb-grid">
+  <div class="wb-col-5">
+   <figure class="proj-figure">
+    <img src="img/cardboard-spaceship-panel.webp" alt="紙箱太空艙控制面板示意圖（外觀配置示意圖）" loading="eager">
+    <figcaption><span>外觀配置示意圖</span><button type="button" class="zoom-btn" id="open-zoom">放大檢視</button></figcaption>
+   </figure>
+  </div>
+  <div class="wb-col-7">
+   <h2 style="margin-top:0">為什麼好玩</h2>
+   <p>按鈕、燈、蜂鳴器全上，角色扮演玩不膩。</p>
+   <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="copybtn" href="../labs/series-parallel.html" style="text-decoration:none;display:inline-flex;align-items:center">先玩：串聯並聯 →</a>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本參考</button>
+   </div>
+  </div>
+ </div>
+</section>
 <h2>先玩這幾個 lab</h2>
 <div class="grid"><a class="card" href="../labs/series-parallel.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 32h10M42 32h10M22 20h20v24H22z"/><circle cx="32" cy="20" r="4" fill="currentColor"/><circle cx="32" cy="44" r="4" fill="currentColor"/></svg></div><div class="cardbody"><h3>串聯並聯</h3><p>比較串聯、並聯、混聯時每顆燈泡的電壓、功率與故障影響。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a><a class="card" href="../labs/box-net-design.html"><div class="cardhead" style="background:#6b3d7d"><span class="card-meta-top">30 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12h16v40H24zM10 24h44v16H10z"/></svg></div><div class="cardbody"><h3>展開圖設計</h3><p>算出紙盒展開圖尺寸、材料用量與板材利用率。</p><div class="chips"><span class="chip">設計與製造</span></div></div></a><a class="card" href="../labs/project-showcase.html"><div class="cardhead" style="background:#7a4d28"><span class="card-meta-top">25 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="14" width="40" height="28" rx="3"/><path d="M32 42v10M22 52h20M22 28l7 7 13-13"/></svg></div><div class="cardbody"><h3>專題展示檢查</h3><p>用結構化檢查估算展示的理解度與風險，補齊缺口。</p><div class="chips"><span class="chip">專題整合與永續</span></div></div></a></div>
 <div class="smallcards">
@@ -32,5 +48,22 @@
 <p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
 <footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
 </main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="紙箱太空艙控制面板示意圖放大檢視" hidden>
+ <img src="img/cardboard-spaceship-panel.webp" alt="紙箱太空艙控制面板示意圖（放大）">
+ <div class="lightbox-bar"><span>按 Esc 鍵或點選關閉即可返回</span><button type="button" class="lightbox-close" id="close-zoom">關閉大圖</button></div>
+</div>
+<script>
+(function(){
+ var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");
+ if(!lb||!openBtn||!closeBtn)return;
+ function openLb(){lb.hidden=false;closeBtn.focus();}
+ function closeLb(){lb.hidden=true;openBtn.focus();}
+ openBtn.addEventListener("click",openLb);
+ closeBtn.addEventListener("click",closeLb);
+ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb();});
+})();
+</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

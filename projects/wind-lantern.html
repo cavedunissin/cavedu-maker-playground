@@ -12,13 +12,29 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（37 labs）</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（38 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#0369a1 0%,#23170e 165%)">
 <span class="tag" style="background:rgba(0,0,0,.32)">戶外移動</span>
 <h1>風力小屋燈</h1><p>風吹葉片轉，晚上小屋亮燈。</p>
 <div class="chips"><span class="chip">難度 進階</span><span class="chip">預算 NT$300–700</span><span class="chip">時間 3 小時</span></div></div>
-<figure style="margin:16px 0"><img src="img/wind-lantern.webp" alt="風力小屋燈示意圖" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block"></figure>
-<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>陽台小屋自己發電，浪漫又學能源。</p></section>
+<section class="panel" aria-label="專題外觀與簡介">
+ <div class="wb-grid">
+  <div class="wb-col-5">
+   <figure class="proj-figure">
+    <img src="img/wind-lantern.webp" alt="風力小屋燈示意圖（外觀配置示意圖）" loading="eager">
+    <figcaption><span>外觀配置示意圖</span><button type="button" class="zoom-btn" id="open-zoom">放大檢視</button></figcaption>
+   </figure>
+  </div>
+  <div class="wb-col-7">
+   <h2 style="margin-top:0">為什麼好玩</h2>
+   <p>陽台小屋自己發電，浪漫又學能源。</p>
+   <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="copybtn" href="../labs/tiny-house-energy.html" style="text-decoration:none;display:inline-flex;align-items:center">先玩：小屋能源預算 →</a>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本參考</button>
+   </div>
+  </div>
+ </div>
+</section>
 <h2>先玩這幾個 lab</h2>
 <div class="grid"><a class="card" href="../labs/tiny-house-energy.html"><div class="cardhead" style="background:#7a4d28"><span class="card-meta-top">30 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 32 32 14l20 18M18 28v22h28V28"/><path d="M33 26l-5 10h6l-3 10 8-12h-6z"/></svg></div><div class="cardbody"><h3>小屋能源預算</h3><p>算太陽能發電、電池儲能與負載的日夜平衡。</p><div class="chips"><span class="chip">專題整合與永續</span></div></div></a><a class="card" href="../labs/battery-runtime.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="32" height="38" rx="4"/><path d="M26 16v-5h12v5M24 34h16M32 26v16"/></svg></div><div class="cardbody"><h3>電池容量與續航</h3><p>用 Wh 算續航，並把電池重量一起納入選型。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a><a class="card" href="../labs/truss-load.html"><div class="cardhead" style="background:#b94a1c"><span class="card-meta-top">30 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 48h44L32 16z"/><path d="M21 32h22M21 32l11 16 11-16"/></svg></div><div class="cardbody"><h3>桁架結構載重</h3><p>比較斜撐數量與桿件粗細對桁架載重與變形的影響。</p><div class="chips"><span class="chip">機構與運動</span></div></div></a></div>
 <div class="smallcards">
@@ -32,5 +48,22 @@
 <p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
 <footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
 </main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="風力小屋燈示意圖放大檢視" hidden>
+ <img src="img/wind-lantern.webp" alt="風力小屋燈示意圖（放大）">
+ <div class="lightbox-bar"><span>按 Esc 鍵或點選關閉即可返回</span><button type="button" class="lightbox-close" id="close-zoom">關閉大圖</button></div>
+</div>
+<script>
+(function(){
+ var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");
+ if(!lb||!openBtn||!closeBtn)return;
+ function openLb(){lb.hidden=false;closeBtn.focus();}
+ function closeLb(){lb.hidden=true;openBtn.focus();}
+ openBtn.addEventListener("click",openLb);
+ closeBtn.addEventListener("click",closeLb);
+ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb();});
+})();
+</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

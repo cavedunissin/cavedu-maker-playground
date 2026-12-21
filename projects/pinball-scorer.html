@@ -12,13 +12,29 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（37 labs）</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（38 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#b91c1c 0%,#23170e 165%)">
 <span class="tag" style="background:rgba(0,0,0,.32)">好玩遊戲</span>
 <h1>彈珠台計分器</h1><p>彈珠打中靶心，螢幕自動加分。</p>
 <div class="chips"><span class="chip">難度 進階</span><span class="chip">預算 NT$350–750</span><span class="chip">時間 3–4 小時</span></div></div>
-<figure style="margin:16px 0"><img src="img/pinball-scorer.webp" alt="彈珠台計分器示意圖" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block"></figure>
-<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>夜市彈珠台自己做，計分最有成就感。</p></section>
+<section class="panel" aria-label="專題外觀與簡介">
+ <div class="wb-grid">
+  <div class="wb-col-5">
+   <figure class="proj-figure">
+    <img src="img/pinball-scorer.webp" alt="彈珠台計分器示意圖（外觀配置示意圖）" loading="eager">
+    <figcaption><span>外觀配置示意圖</span><button type="button" class="zoom-btn" id="open-zoom">放大檢視</button></figcaption>
+   </figure>
+  </div>
+  <div class="wb-col-7">
+   <h2 style="margin-top:0">為什麼好玩</h2>
+   <p>夜市彈珠台自己做，計分最有成就感。</p>
+   <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="copybtn" href="../labs/spring-launcher.html" style="text-decoration:none;display:inline-flex;align-items:center">先玩：彈簧儲能發射 →</a>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本參考</button>
+   </div>
+  </div>
+ </div>
+</section>
 <h2>先玩這幾個 lab</h2>
 <div class="grid"><a class="card" href="../labs/spring-launcher.html"><div class="cardhead" style="background:#b94a1c"><span class="card-meta-top">25 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 46l8-8 6 6 6-10 6 6 8-12"/><path d="M44 20l10-6-4 10"/></svg></div><div class="cardbody"><h3>彈簧儲能發射</h3><p>用彈簧位能與拋體公式預測射程，並劃出安全距離。</p><div class="chips"><span class="chip">機構與運動</span></div></div></a><a class="card" href="../labs/threshold-hysteresis.html"><div class="cardhead" style="background:#2d6a49"><span class="card-meta-top">25 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 44h16V20h20M14 20h6M44 44h6"/><path d="M22 20h14v24H22z" stroke-dasharray="4 3"/></svg></div><div class="cardbody"><h3>門檻與遲滯</h3><p>用雙門檻（遲滯）消除感測值在門檻附近抖動造成的開關亂跳。</p><div class="chips"><span class="chip">感測與控制</span></div></div></a><a class="card" href="../labs/user-testing.html"><div class="cardhead" style="background:#245b78"><span class="card-meta-top">25 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="28" r="12"/><path d="M37 37l13 13"/></svg></div><div class="cardbody"><h3>使用者測試</h3><p>估算測試人數與方法對問題發現率的影響。</p><div class="chips"><span class="chip">產品與使用者</span></div></div></a></div>
 <div class="smallcards">
@@ -32,5 +48,22 @@
 <p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
 <footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
 </main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="彈珠台計分器示意圖放大檢視" hidden>
+ <img src="img/pinball-scorer.webp" alt="彈珠台計分器示意圖（放大）">
+ <div class="lightbox-bar"><span>按 Esc 鍵或點選關閉即可返回</span><button type="button" class="lightbox-close" id="close-zoom">關閉大圖</button></div>
+</div>
+<script>
+(function(){
+ var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");
+ if(!lb||!openBtn||!closeBtn)return;
+ function openLb(){lb.hidden=false;closeBtn.focus();}
+ function closeLb(){lb.hidden=true;openBtn.focus();}
+ openBtn.addEventListener("click",openLb);
+ closeBtn.addEventListener("click",closeLb);
+ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb();});
+})();
+</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

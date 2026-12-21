@@ -12,13 +12,29 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（37 labs）</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（38 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#b91c1c 0%,#23170e 165%)">
 <span class="tag" style="background:rgba(0,0,0,.32)">好玩遊戲</span>
 <h1>魯布戈德堡連鎖裝置</h1><p>彈珠滾、骨牌倒、最後成功倒一杯水。</p>
 <div class="chips"><span class="chip">難度 挑戰</span><span class="chip">預算 NT$100–400</span><span class="chip">時間 4–8 小時</span></div></div>
-<figure style="margin:16px 0"><img src="img/rube-goldberg.webp" alt="魯布戈德堡連鎖裝置示意圖" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block"></figure>
-<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>失敗一百次，成功一次全班尖叫。</p></section>
+<section class="panel" aria-label="專題外觀與簡介">
+ <div class="wb-grid">
+  <div class="wb-col-5">
+   <figure class="proj-figure">
+    <img src="img/rube-goldberg.webp" alt="魯布戈德堡連鎖裝置示意圖（外觀配置示意圖）" loading="eager">
+    <figcaption><span>外觀配置示意圖</span><button type="button" class="zoom-btn" id="open-zoom">放大檢視</button></figcaption>
+   </figure>
+  </div>
+  <div class="wb-col-7">
+   <h2 style="margin-top:0">為什麼好玩</h2>
+   <p>失敗一百次，成功一次全班尖叫。</p>
+   <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="copybtn" href="../labs/four-bar-linkage.html" style="text-decoration:none;display:inline-flex;align-items:center">先玩：四連桿機構 →</a>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本參考</button>
+   </div>
+  </div>
+ </div>
+</section>
 <h2>先玩這幾個 lab</h2>
 <div class="grid"><a class="card" href="../labs/four-bar-linkage.html"><div class="cardhead" style="background:#b94a1c"><span class="card-meta-top">25 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 48h40M16 48l6-18 22-10 4 28"/><circle cx="16" cy="48" r="3.5" fill="currentColor"/><circle cx="22" cy="30" r="3.5" fill="currentColor"/><circle cx="44" cy="20" r="3.5" fill="currentColor"/><circle cx="48" cy="48" r="3.5" fill="currentColor"/></svg></div><div class="cardbody"><h3>四連桿機構</h3><p>用四支桿的長度預測輸出桿會不會整圈轉、軌跡長什麼樣。</p><div class="chips"><span class="chip">機構與運動</span></div></div></a><a class="card" href="../labs/pulley-system.html"><div class="cardhead" style="background:#b94a1c"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12h32M32 12v8"/><circle cx="32" cy="28" r="9"/><path d="M23 28v20M41 28v16M36 44h10v10H36z"/></svg></div><div class="cardbody"><h3>滑輪組省力</h3><p>算出滑輪組的拉力、繩長與做功，理解省力的代價。</p><div class="chips"><span class="chip">機構與運動</span></div></div></a><a class="card" href="../labs/prototype-ab.html"><div class="cardhead" style="background:#245b78"><span class="card-meta-top">25 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 44 22 20l8 24M16 37h12M38 20v24M38 20h7a5 5 0 0 1 0 10h-7m0 0h8a5 5 0 0 1 0 14h-8"/></svg></div><div class="cardbody"><h3>原型迭代 A/B</h3><p>用成功率與信賴區間判斷哪一版設計真的比較好。</p><div class="chips"><span class="chip">產品與使用者</span></div></div></a></div>
 <div class="smallcards">
@@ -32,5 +48,22 @@
 <p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
 <footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
 </main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="魯布戈德堡連鎖裝置示意圖放大檢視" hidden>
+ <img src="img/rube-goldberg.webp" alt="魯布戈德堡連鎖裝置示意圖（放大）">
+ <div class="lightbox-bar"><span>按 Esc 鍵或點選關閉即可返回</span><button type="button" class="lightbox-close" id="close-zoom">關閉大圖</button></div>
+</div>
+<script>
+(function(){
+ var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");
+ if(!lb||!openBtn||!closeBtn)return;
+ function openLb(){lb.hidden=false;closeBtn.focus();}
+ function closeLb(){lb.hidden=true;openBtn.focus();}
+ openBtn.addEventListener("click",openLb);
+ closeBtn.addEventListener("click",closeLb);
+ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb();});
+})();
+</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

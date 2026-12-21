@@ -12,13 +12,29 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（37 labs）</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（38 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#a16207 0%,#23170e 165%)">
 <span class="tag" style="background:rgba(0,0,0,.32)">道具紙藝</span>
 <h1>感應紙燈籠</h1><p>手靠近，燈籠自己亮起來。</p>
 <div class="chips"><span class="chip">難度 進階</span><span class="chip">預算 NT$250–550</span><span class="chip">時間 2 小時</span></div></div>
-<figure style="margin:16px 0"><img src="img/sensor-paper-lantern.webp" alt="感應紙燈籠示意圖" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block"></figure>
-<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>元宵提燈升級版，感測器藏在紙裡超神祕。</p></section>
+<section class="panel" aria-label="專題外觀與簡介">
+ <div class="wb-grid">
+  <div class="wb-col-5">
+   <figure class="proj-figure">
+    <img src="img/sensor-paper-lantern.webp" alt="感應紙燈籠示意圖（外觀配置示意圖）" loading="eager">
+    <figcaption><span>外觀配置示意圖</span><button type="button" class="zoom-btn" id="open-zoom">放大檢視</button></figcaption>
+   </figure>
+  </div>
+  <div class="wb-col-7">
+   <h2 style="margin-top:0">為什麼好玩</h2>
+   <p>元宵提燈升級版，感測器藏在紙裡超神祕。</p>
+   <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="copybtn" href="../labs/ultrasonic-blind-zone.html" style="text-decoration:none;display:inline-flex;align-items:center">先玩：超音波距離與盲區 →</a>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本參考</button>
+   </div>
+  </div>
+ </div>
+</section>
 <h2>先玩這幾個 lab</h2>
 <div class="grid"><a class="card" href="../labs/ultrasonic-blind-zone.html"><div class="cardhead" style="background:#2d6a49"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="6"/><path d="M32 14a18 18 0 0 1 13 13M32 50a18 18 0 0 1-13-13M19 19a18 18 0 0 0 0 26M45 45a18 18 0 0 0 0-26"/></svg></div><div class="cardbody"><h3>超音波距離與盲區</h3><p>理解 HC-SR04 的盲區、波束角與溫度對測距的影響。</p><div class="chips"><span class="chip">感測與控制</span></div></div></a><a class="card" href="../labs/voltage-divider-sensor.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">25 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 32h10l4-12 8 24 4-12h10"/><circle cx="12" cy="32" r="3" fill="currentColor"/><circle cx="52" cy="32" r="3" fill="currentColor"/></svg></div><div class="cardbody"><h3>分壓與感測器</h3><p>用分壓電路把光／溫度變化轉成可讀的電壓與 ADC 數值。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a><a class="card" href="../labs/pwm-dimming.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 42h8V22h10v20h8V22h10v20h8"/></svg></div><div class="cardbody"><h3>PWM 調光調速</h3><p>理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a></div>
 <div class="smallcards">
@@ -32,5 +48,22 @@
 <p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
 <footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
 </main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="感應紙燈籠示意圖放大檢視" hidden>
+ <img src="img/sensor-paper-lantern.webp" alt="感應紙燈籠示意圖（放大）">
+ <div class="lightbox-bar"><span>按 Esc 鍵或點選關閉即可返回</span><button type="button" class="lightbox-close" id="close-zoom">關閉大圖</button></div>
+</div>
+<script>
+(function(){
+ var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");
+ if(!lb||!openBtn||!closeBtn)return;
+ function openLb(){lb.hidden=false;closeBtn.focus();}
+ function closeLb(){lb.hidden=true;openBtn.focus();}
+ openBtn.addEventListener("click",openLb);
+ closeBtn.addEventListener("click",closeLb);
+ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb();});
+})();
+</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

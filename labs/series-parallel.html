@@ -2,9 +2,9 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>串聯並聯：一顆壞掉會怎樣｜CAVEDU Maker Playground</title>
-<meta name="description" content="比較串聯、並聯、混聯時每顆燈泡的電壓、功率與故障影響。">
+<meta name="description" content="比較串聯、並聯、混聯時每顆理想電阻負載的電壓、功率與故障影響，並分離額定核對狀態。">
 <meta property="og:title" content="串聯並聯：一顆壞掉會怎樣｜CAVEDU Maker Playground">
-<meta property="og:description" content="比較串聯、並聯、混聯時每顆燈泡的電壓、功率與故障影響。">
+<meta property="og:description" content="比較串聯、並聯、混聯時每顆理想電阻負載的電壓、功率與故障影響。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fde68a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
@@ -12,60 +12,162 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽">
+ <a href="../index.html">← 回首頁（全部 labs）</a>
+ <a href="../projects.html">天馬行空專題牆 →</a>
+ <a id="back-project-link" href="../projects/glow-backpack.html" hidden>← 回發光書包工單</a>
+</nav>
 <div class="labhero" style="background:linear-gradient(135deg,#8c5e04 0%,#23170e 165%)">
-<span class="tag" style="background:rgba(0,0,0,.32)">電路與電子</span>
-<h1>串聯並聯</h1>
-<p>比較串聯、並聯、混聯時每顆燈泡的電壓、功率與故障影響。</p>
-<div class="chips"><span class="chip">建議時間：20 分鐘</span></div></div>
-<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
-<div class="controls"><div class="ctl"><label for="topo">接法</label><select id="topo"><option value="series" selected>全部串聯</option><option value="parallel">全部並聯</option><option value="mixed">兩串並聯（混聯）</option></select></div>
-<div class="ctl"><label for="n">燈泡數量<output id="n-val"></output></label><input type="range" id="n" min="2" max="6" step="1" value="4" data-unit=" 顆"></div>
-<div class="ctl"><label for="vs">電源電壓<output id="vs-val"></output></label><input type="range" id="vs" min="3" max="12" step="1" value="6" data-unit=" V"></div>
-<div class="ctl"><label for="rb">每顆燈泡電阻<output id="rb-val"></output></label><input type="range" id="rb" min="10" max="60" step="5" value="30" data-unit=" Ω"></div>
-<div class="ctl"><label for="broken">故障模擬</label><select id="broken"><option value="0" selected>全部正常</option><option value="1">第 1 顆燒斷（斷路）</option></select></div></div>
-<div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div>
-<p class="hint">換接法與燈泡數，模擬一顆燒斷，看其他燈泡亮度與總電流。</p>
-</section>
-<div class="mis"><b>先打破誤解：</b>串並聯只是接法不同，亮度應該一樣。</div>
+ <span class="tag" style="background:rgba(0,0,0,.34)">電路與電子｜多支路拓撲</span>
+ <h1>串聯並聯</h1>
+ <p>適用邊界：此頁採<strong>理想固定電阻燈泡模型</strong>比較串聯、並聯與混聯；<strong>不可</strong>直接沿用單顆 LED 限流結果或套用恆流燈條。</p>
+ <div class="chips"><span class="chip">建議時間：20 分鐘</span><span class="chip">僅供紙上試算，不代表授權通電</span></div>
+</div>
 
-<div class="takeaway">核心重點：接法決定電壓怎麼分、電流怎麼分，也決定故障怎麼擴散。</div>
-<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">串聯 R總 = n × Rb　，　並聯 R總 = Rb ÷ n　，　每顆功率 P = Vb² ÷ Rb</div><ul><li>n = 燈泡數量（顆）</li><li>Rb = 每顆燈泡電阻（Ω）</li><li>R總 = 整串／整組的等效電阻（Ω）</li><li>Vb = 每顆燈泡分到的電壓（V）</li><li>P = 每顆燈泡功率，決定亮度（W）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設全部串聯：n = 4 顆、Rb = 30 Ω、電源 6 V。R總 = 4 × 30 = 120 Ω，總電流 = 6 ÷ 120 = 0.05 A = 50 mA，每顆只分到 6 ÷ 4 = 1.5 V，功率 = 1.5² ÷ 30 = 0.075 W（總功率 0.30 W），所以暗。對照若改全部並聯：R總 = 30 ÷ 4 = 7.5 Ω，每顆吃滿 6 V、功率 1.2 W（總功率 4.8 W），亮很多但總電流高達 0.8 A。</div><p><b>原理與提出者：</b>串聯時電流相同、電壓相加；並聯時電壓相同、電流相加，這是歐姆定律加上克希荷夫定律（Gustav Kirchhoff，1845 年）的直接結果：沿著迴路電壓總和為零、流入節點的電流總和等於流出。</p></section>
-<details class="fold"><summary>教師提問</summary><p>聖誕燈串一顆壞整串滅，是哪種接法？為什麼現在不這樣做了？</p></details>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+ <canvas id="cv" width="720" height="360" aria-label="串聯、並聯與混聯電路負載示意圖"></canvas>
+ <div class="controls">
+  <div class="ctl"><label for="topo">接法</label><select id="topo"><option value="series" selected>全部串聯</option><option value="parallel">全部並聯</option><option value="mixed">兩串並聯（混聯）</option></select></div>
+  <div class="ctl"><label for="n">燈泡數量<output id="n-val"></output></label><input type="range" id="n" min="2" max="6" step="1" value="4" data-unit=" 顆"></div>
+  <div class="ctl"><label for="vs">電源電壓<output id="vs-val"></output></label><input type="range" id="vs" min="3" max="12" step="1" value="6" data-unit=" V"></div>
+  <div class="ctl"><label for="rb">每顆燈泡等效電阻<output id="rb-val"></output></label><input type="range" id="rb" min="10" max="60" step="5" value="30" data-unit=" Ω"></div>
+  <div class="ctl"><label for="broken">故障模擬</label><select id="broken"><option value="0" selected>全部正常</option><option value="1">第 1 顆燒斷（斷路）</option></select></div>
+ </div>
+
+ <div class="controls" style="margin-top:14px;padding-top:12px;border-top:1.5px solid var(--line)">
+  <div class="ctl"><label for="v-rated">單顆額定電壓上限 (V，選填)</label><input type="number" id="v-rated" min="0.5" step="0.5" placeholder="未知（未填無法核對）" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit"></div>
+  <div class="ctl"><label for="i-max">電源允許總電流 (A，選填)</label><input type="number" id="i-max" min="0.05" step="0.05" placeholder="未知（未填無法核對）" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit"></div>
+ </div>
+
+ <div class="metrics" id="out"></div>
+ <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+ <table class="status-table" aria-label="串並聯額定核對狀態表">
+  <thead><tr><th>檢查項目</th><th>狀態</th><th>判斷依據與待補事項</th></tr></thead>
+  <tbody id="status-rows"></tbody>
+ </table>
+ <p class="hint">換接法與燈泡數，模擬一顆燒斷，看其他負載的電壓、總電流與額定核對狀態。</p>
+</section>
+
+<div class="mis"><b>先打破誤解：</b>串並聯只是接法不同，亮度應該一樣；或是「每顆單獨接都沒事，並聯在一起就一定沒事」。</div>
+<div class="takeaway">核心重點：接法決定電壓怎麼分、電流怎麼分、故障怎麼擴散；並聯雖互不影響，但總電流會相加，未核對電源與導線額定前不得直接通電。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">串聯 R總 = n × Rb　，　並聯 R總 = Rb ÷ n　，　每顆功率 P = Vb² ÷ Rb</div><ul><li>n = 燈泡數量（顆）</li><li>Rb = 每顆燈泡電阻（Ω）</li><li>R總 = 整串／整組的等效電阻（Ω）</li><li>Vb = 每顆燈泡分到的電壓（V）</li><li>P = 每顆燈泡功率，決定亮度（W）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設全部串聯：n = 4 顆、Rb = 30 Ω、電源 6 V。R總 = 4 × 30 = 120 Ω，總電流 = 6 ÷ 120 = 0.05 A = 50 mA，每顆只分到 6 ÷ 4 = 1.5 V，功率 = 1.5² ÷ 30 = 0.075 W（總功率 0.30 W）。改全部並聯：R總 = 30 ÷ 4 = 7.5 Ω，每顆吃滿 6 V、功率 1.2 W（總功率 4.8 W），總電流高達 0.8 A。</div><p><b>原理與提出者：</b>串聯時電流相同、電壓相加；並聯時電壓相同、電流相加（Gustav Kirchhoff，1845 年）。多顆 LED 並聯不可直接共用單顆電阻，每條 LED 支路需各自配置限流或使用恆流驅動。</p></section>
+<details class="fold"><summary>教師提問</summary><p>聖誕燈串一顆壞整串滅，是哪種接法？為什麼現在的燈串要改成多支路並聯或混聯？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「串聯並聯：一顆壞掉會怎樣」這個 lab。頁面上有這些控制項：「接法」選單（全部串聯／全部並聯／兩串並聯（混聯））、「燈泡數量」滑桿（2–6 顆）、「電源電壓」滑桿（3–12 V）、「每顆燈泡電阻」滑桿（10–60 Ω）、「故障模擬」選單（全部正常／第 1 顆燒斷（斷路）），調整後畫面與量化結果會即時更新。學習目標是：比較串聯、並聯、混聯時每顆燈泡的電壓、功率與故障影響。要打破的誤解是：串並聯只是接法不同，亮度應該一樣。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「串聯並聯：一顆壞掉會怎樣」這個 lab。請你：(1) 用國中生能懂的話解釋串聯、並聯、混聯的電壓與電流差異；(2) 說明為什麼多顆 LED 不能直接套用理想燈泡模型、也不建議直接共用單一限流電阻並聯；(3) 幫我列出改用 6V 4 顆並聯前要核對的電源與導線條件。</pre>
 <button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
 <div class="smallcards">
-<section class="smallcard"><h3>真的要做：材料</h3><p>小燈泡座、電池盒、電線、開關</p></section>
-<section class="smallcard"><h3>安全提醒</h3><p>燈泡會發燙，通電時不要摸玻璃；短路會讓電線發熱。</p></section>
+ <section class="smallcard"><h3>真的要做：材料</h3><p>小燈泡座（標明額定電壓）、電池盒、電線、開關</p></section>
+ <section class="smallcard"><h3>安全提醒</h3><p>燈泡會發燙，通電時不要摸玻璃；並聯總電流較大，短路會讓電線迅速發熱。實作需於斷電狀態接線並由教師複核。</p></section>
 </div>
 <p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
 <script src="../assets/lab.js?v=2"></script>
 <script>
-function update(){var topo=sv("topo"),n=v("n"),vs=v("vs"),rb=v("rb"),broken=sv("broken")==="1";
- var perV=[],totalI=0;
- if(topo==="series"){var alive=broken?0:n;for(var i=0;i<n;i++)perV.push(broken?0:vs/n);totalI=broken?0:vs/(n*rb)}
- else if(topo==="parallel"){for(var j=0;j<n;j++)perV.push(broken&&j===0?0:vs);totalI=vs/rb*(n-(broken?1:0))}
- else{var half=Math.ceil(n/2),half2=n-half;var deadBranch=broken;
-  for(var k=0;k<n;k++){if(k<half)perV.push(deadBranch?0:vs/half);else perV.push(half2?vs/half2:0)}
-  totalI=(deadBranch?0:vs/(half*rb))+(half2?vs/(half2*rb):0)}
- clear();txt(topo==="series"?"串聯：電壓平分，一顆斷全滅":topo==="parallel"?"並聯：每顆都吃滿電壓":"混聯：兩串各自獨立",360,42,"#2b2622","center",16);
- perV.forEach(function(pv,i){var x=110+i*(520/Math.max(1,n-1||1));if(n===1)x=360;var pw=pv*pv/rb,glow=Math.min(1,pw/1.2);
-  circ(x,180,24+glow*30,"rgba(255,180,60,"+(glow*0.6)+")");circ(x,180,22,pv>0?"#ffcf6e":"#dddddd","#8a5a33");
-  txt(fmt(pv,1)+"V",x,238,"#2b2622","center");txt(fmt(pw,2)+"W",x,262,"#6f6259","center",13);
-  if(broken&&((topo!=="mixed"&&i===0)||(topo==="mixed"&&i===0)))txt("✕ 燒斷",x,120,"#b23a2a","center")});
- var totalP=perV.reduce(function(s,pv){return s+pv*pv/rb},0);
- metrics([["總電流",fmt(totalI*1000,0)+" mA"],["總功率",fmt(totalP,2)+" W"],
-  ["最亮燈泡功率",fmt(Math.max.apply(null,perV.map(function(pv){return pv*pv/rb})),2)+" W"],
-  ["還亮著的燈泡",perV.filter(function(pv){return pv>0}).length+" / "+n+" 顆"]]);
- verdict(topo==="series"&&broken?"串聯一顆斷路，整串全滅——這就是老式聖誕燈的惡夢。":
-  topo==="parallel"?"並聯每顆獨立，壞一顆其他照亮；代價是總電流大、電線要夠粗。":
-  topo==="series"?"串聯電壓被平分，每顆只分到 "+fmt(vs/n,1)+" V，所以變暗。":"混聯是折衷：故障只影響其中一串。",topo==="series"&&broken?"bad":"");
-}
+(function(){
+ function badgeHtml(kind,label){
+  var icon=kind==="stop"?"■":kind==="warn"?"▲":kind==="ok"?"●":"◆";
+  return '<span class="status-badge status-'+kind+'"><span aria-hidden="true">'+icon+'</span>'+label+'</span>';
+ }
+ function calcTopology(inp){
+  var topo=inp.topo,n=inp.n,vs=inp.vs,rb=inp.rb,broken=inp.broken;
+  if(!isFinite(n)||!isFinite(vs)||!isFinite(rb)||n<1||vs<=0||rb<=0){
+   return {valid:false,reason:"負載數量、電源電壓或電阻無效"};
+  }
+  var perV=[],totalI=0;
+  if(topo==="series"){
+   for(var i=0;i<n;i++)perV.push(broken?0:vs/n);
+   totalI=broken?0:vs/(n*rb);
+  }else if(topo==="parallel"){
+   for(var j=0;j<n;j++)perV.push(broken&&j===0?0:vs);
+   totalI=vs/rb*(n-(broken?1:0));
+  }else{
+   var half=Math.ceil(n/2),half2=n-half;
+   for(var k=0;k<n;k++){
+    if(k<half)perV.push(broken?0:vs/half);
+    else perV.push(half2?vs/half2:0);
+   }
+   totalI=(broken?0:vs/(half*rb))+(half2?vs/(half2*rb):0);
+  }
+  var perP=perV.map(function(pv){return pv*pv/rb;});
+  var totalP=perP.reduce(function(s,p){return s+p;},0);
+  var maxV=Math.max.apply(null,perV);
+  var maxP=Math.max.apply(null,perP);
+  var aliveCount=perV.filter(function(pv){return pv>0;}).length;
+  return {valid:true,perV:perV,perP:perP,totalI:totalI,totalP:totalP,maxV:maxV,maxP:maxP,aliveCount:aliveCount};
+ }
+ function judgeTopology(inp,res){
+  if(!res.valid)return [{name:"輸入檢查",kind:"stop",label:"停止",detail:res.reason}];
+  var rows=[];
+  // 1. 故障影響
+  if(inp.topo==="series"&&inp.broken){
+   rows.push({name:"拓撲與故障",kind:"bad"==="bad"?"stop":"warn",label:"全串斷路",detail:"串聯第 1 顆燒斷導致整個迴路開路，0 / "+inp.n+" 顆亮燈。"});
+  }else if(inp.topo==="mixed"&&inp.broken){
+   rows.push({name:"拓撲與故障",kind:"warn",label:"單支路斷路",detail:"僅其中一串滅燈，另一串維持正常；仍亮 "+res.aliveCount+" / "+inp.n+" 顆。"});
+  }else if(inp.topo==="parallel"&&inp.broken){
+   rows.push({name:"拓撲與故障",kind:"ok",label:"其餘支路獨立",detail:"第 1 顆斷路不影響其餘支路（"+res.aliveCount+" / "+inp.n+" 顆仍亮），總電流下降。"});
+  }else{
+   rows.push({name:"拓撲與故障",kind:"ok",label:"全部導通",detail:"模型下 "+res.aliveCount+" / "+inp.n+" 顆導通，單顆最高分壓 "+fmt(res.maxV,2)+" V。"});
+  }
+  // 2. 單顆額定電壓
+  var vKind="unknown",vLabel="未知／無法核對",vDet="尚缺單顆負載額定電壓（V），無法判斷 "+fmt(res.maxV,2)+" V 是否超限。";
+  if(isFinite(inp.vRated)&&inp.vRated>0){
+   if(res.maxV>inp.vRated){vKind="stop";vLabel="停止，超壓";vDet="單顆最高分壓 "+fmt(res.maxV,2)+" V 超出額定 "+fmt(inp.vRated,1)+" V，易燒毀。";}
+   else if(Math.abs(res.maxV-inp.vRated)<1e-6){vKind="warn";vLabel="恰達上限";vDet="單顆分壓 "+fmt(res.maxV,2)+" V 恰等於額定 "+fmt(inp.vRated,1)+" V，無餘裕。";}
+   else{vKind="ok";vLabel="依輸入值未超壓";vDet="單顆最高分壓 "+fmt(res.maxV,2)+" V 未超出輸入額定 "+fmt(inp.vRated,1)+" V。";}
+  }
+  rows.push({name:"單顆額定電壓",kind:vKind,label:vLabel,detail:vDet});
+  // 3. 電源總電流
+  var iKind="unknown",iLabel="未知／無法核對",iDet="尚缺電源與導線允許總電流（A），目前總電流 "+fmt(res.totalI,2)+" A。";
+  if(isFinite(inp.iMax)&&inp.iMax>0){
+   if(res.totalI>inp.iMax){iKind="stop";iLabel="停止，過流";iDet="總電流 "+fmt(res.totalI,2)+" A 超出允許上限 "+fmt(inp.iMax,2)+" A。";}
+   else if(Math.abs(res.totalI-inp.iMax)<1e-6){iKind="warn";iLabel="恰達上限";iDet="總電流 "+fmt(res.totalI,2)+" A 恰等於上限 "+fmt(inp.iMax,2)+" A，無餘裕。";}
+   else{iKind="ok";iLabel="依輸入值未超流";iDet="總電流 "+fmt(res.totalI,2)+" A 未超出上限 "+fmt(inp.iMax,2)+" A，仍須核對導線規格。";}
+  }
+  rows.push({name:"電源總電流",kind:iKind,label:iLabel,detail:iDet});
+  return rows;
+ }
+ window.update=function(){
+  var inp={
+   topo:sv("topo"),n:v("n"),vs:v("vs"),rb:v("rb"),broken:sv("broken")==="1",
+   vRated:parseFloat(document.getElementById("v-rated").value),
+   iMax:parseFloat(document.getElementById("i-max").value)
+  };
+  var res=calcTopology(inp);
+  var rows=judgeTopology(inp,res);
+  clear();
+  if(!res.valid){
+   txt("輸入無效，停止計算",360,180,"#942b20","center",18);
+   metrics([["總電流","—"],["總功率","—"],["最亮燈泡功率","—"],["還亮著的燈泡","—"]]);
+  }else{
+   txt(inp.topo==="series"?"串聯：電壓平分，一顆斷全滅":inp.topo==="parallel"?"並聯：每顆都吃滿電壓，總電流相加":"混聯：兩串各自獨立",360,42,"#2b2622","center",16);
+   res.perV.forEach(function(pv,i){
+    var x=110+i*(520/Math.max(1,inp.n-1||1));if(inp.n===1)x=360;
+    var pw=res.perP[i],glow=Math.min(1,pw/1.2);
+    circ(x,180,24+glow*30,"rgba(255,180,60,"+(glow*0.6)+")");circ(x,180,22,pv>0?"#ffcf6e":"#dddddd","#8a5a33");
+    txt(fmt(pv,1)+"V",x,238,"#2b2622","center");txt(fmt(pw,2)+"W",x,262,"#6f6259","center",13);
+    if(inp.broken&&i===0)txt("✕ 燒斷",x,120,"#942b20","center");
+   });
+   metrics([
+    ["總電流",fmt(res.totalI*1000,0)+" mA"],
+    ["總功率",fmt(res.totalP,2)+" W"],
+    ["單顆最高功率",fmt(res.maxP,2)+" W"],
+    ["模型導通數",res.aliveCount+" / "+inp.n+" 顆"]
+   ]);
+  }
+  var hasStop=rows.some(function(r){return r.kind==="stop";});
+  var hasUnk=rows.some(function(r){return r.kind==="unknown";});
+  verdict(hasStop?"停止：有項目超出額定上限或整串斷路，請先調整接法或電源。":
+   hasUnk?"紙上試算完成，但尚缺負載額定電壓或電源總電流上限，無法判定可通電。":
+   "依目前輸入值未超出上限，仍須確認實物與導線規格後交教師複核。",hasStop?"bad":hasUnk?"warn":"");
+  document.getElementById("status-rows").innerHTML=rows.map(function(row){
+   return "<tr><td><b>"+row.name+"</b></td><td>"+badgeHtml(row.kind,row.label)+"</td><td>"+row.detail+"</td></tr>";
+  }).join("");
+ };
+ ["v-rated","i-max"].forEach(function(id){document.getElementById(id).addEventListener("input",window.update);});
+ if(location.search.indexOf("from=glow-backpack")>=0)document.getElementById("back-project-link").hidden=false;
+ window.__SP_TEST__={calcTopology:calcTopology,judgeTopology:judgeTopology};
+})();
 </script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

@@ -12,13 +12,29 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（37 labs）</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（38 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#c2410c 0%,#23170e 165%)">
 <span class="tag" style="background:rgba(0,0,0,.32)">穿戴服裝</span>
 <h1>LED 牛仔外套</h1><p>背後一整片星空，派對全場焦點。</p>
 <div class="chips"><span class="chip">難度 進階</span><span class="chip">預算 NT$400–900</span><span class="chip">時間 3–5 小時</span></div></div>
-<figure style="margin:16px 0"><img src="img/led-denim-jacket.webp" alt="LED 牛仔外套示意圖" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block"></figure>
-<section class="panel"><h2 style="margin-top:0">為什麼好玩</h2><p>牛仔布夠厚好縫，燈點陣列排出來超有科技感。</p></section>
+<section class="panel" aria-label="專題外觀與簡介">
+ <div class="wb-grid">
+  <div class="wb-col-5">
+   <figure class="proj-figure">
+    <img src="img/led-denim-jacket.webp" alt="LED 牛仔外套示意圖（外觀配置示意圖）" loading="eager">
+    <figcaption><span>外觀配置示意圖</span><button type="button" class="zoom-btn" id="open-zoom">放大檢視</button></figcaption>
+   </figure>
+  </div>
+  <div class="wb-col-7">
+   <h2 style="margin-top:0">為什麼好玩</h2>
+   <p>牛仔布夠厚好縫，燈點陣列排出來超有科技感。</p>
+   <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <a class="copybtn" href="../labs/led-resistor.html" style="text-decoration:none;display:inline-flex;align-items:center">先玩：LED 電阻計算 →</a>
+    <button type="button" class="btn-secondary" onclick="window.print()">列印紙本參考</button>
+   </div>
+  </div>
+ </div>
+</section>
 <h2>先玩這幾個 lab</h2>
 <div class="grid"><a class="card" href="../labs/led-resistor.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 38V24a8 8 0 0 1 16 0v14z"/><path d="M20 38h24M27 38v14M37 38v14M32 10v4M16 18l3 3M48 18l-3 3"/></svg></div><div class="cardbody"><h3>LED 電阻計算</h3><p>用歐姆定律選出 LED 限流電阻，看電流與亮度。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a><a class="card" href="../labs/pwm-dimming.html"><div class="cardhead" style="background:#8c5e04"><span class="card-meta-top">20 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 42h8V22h10v20h8V22h10v20h8"/></svg></div><div class="cardbody"><h3>PWM 調光調速</h3><p>理解 duty cycle 如何控制平均電壓、亮度與馬達轉速。</p><div class="chips"><span class="chip">電路與電子</span></div></div></a><a class="card" href="../labs/bom-cost.html"><div class="cardhead" style="background:#6b3d7d"><span class="card-meta-top">30 分鐘</span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 14h32v36H16zM22 24h20M22 33h14M22 42h18"/></svg></div><div class="cardbody"><h3>BOM 成本估算</h3><p>用零件清單加總成本、重量，並算量產折扣與售價。</p><div class="chips"><span class="chip">設計與製造</span></div></div></a></div>
 <div class="smallcards">
@@ -32,5 +48,22 @@
 <p class="crumb"><a href="../projects.html">← 回專題牆看其他專題</a></p>
 <footer>CAVEDU Maker Playground 天馬行空專題牆｜先玩 lab，再動手做。</footer>
 </main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="LED 牛仔外套示意圖放大檢視" hidden>
+ <img src="img/led-denim-jacket.webp" alt="LED 牛仔外套示意圖（放大）">
+ <div class="lightbox-bar"><span>按 Esc 鍵或點選關閉即可返回</span><button type="button" class="lightbox-close" id="close-zoom">關閉大圖</button></div>
+</div>
+<script>
+(function(){
+ var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");
+ if(!lb||!openBtn||!closeBtn)return;
+ function openLb(){lb.hidden=false;closeBtn.focus();}
+ function closeLb(){lb.hidden=true;openBtn.focus();}
+ openBtn.addEventListener("click",openLb);
+ closeBtn.addEventListener("click",closeLb);
+ lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)closeLb();});
+})();
+</script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

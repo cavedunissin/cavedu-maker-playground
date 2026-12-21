@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>電池容量與續航：mAh 不是全部｜CAVEDU Maker Playground</title>
-<meta name="description" content="用 Wh 算續航，並把電池重量一起納入選型。">
+<meta name="description" content="用 Wh 算續航，把電池重量、假設效率與放電倍率額定核對分開顯示。">
 <meta property="og:title" content="電池容量與續航：mAh 不是全部｜CAVEDU Maker Playground">
 <meta property="og:description" content="用 Wh 算續航，並把電池重量一起納入選型。">
 <meta property="og:type" content="website">
@@ -12,50 +12,129 @@
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Maker Playground</a>
 <nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM Playground</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI Playground</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養 Playground</a></nav></div></header>
 <main id="main">
-<nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
+<nav class="crumb" aria-label="麵包屑導覽">
+ <a href="../index.html">← 回首頁（全部 labs）</a>
+ <a href="../projects.html">天馬行空專題牆 →</a>
+ <a id="back-project-link" href="../projects/glow-backpack.html" hidden>← 回發光書包工單</a>
+</nav>
 <div class="labhero" style="background:linear-gradient(135deg,#8c5e04 0%,#23170e 165%)">
-<span class="tag" style="background:rgba(0,0,0,.32)">電路與電子</span>
-<h1>電池容量與續航</h1>
-<p>用 Wh 算續航，並把電池重量一起納入選型。</p>
-<div class="chips"><span class="chip">建議時間：20 分鐘</span></div></div>
-<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
-<div class="controls"><div class="ctl"><label for="mah">容量<output id="mah-val"></output></label><input type="range" id="mah" min="500" max="20000" step="100" value="5000" data-unit=" mAh"></div>
-<div class="ctl"><label for="volt">電池電壓</label><select id="volt"><option value="3.7" selected>3.7 V（單顆鋰電）</option><option value="7.4">7.4 V（2S 鋰電）</option><option value="12">12 V（鉛酸／3S）</option></select></div>
-<div class="ctl"><label for="load">負載功率<output id="load-val"></output></label><input type="range" id="load" min="0.5" max="50" step="0.5" value="5" data-unit=" W"></div>
-<div class="ctl"><label for="chem">電池種類</label><select id="chem"><option value="200" selected>鋰離子（200 Wh/kg）</option><option value="80">鎳氫（80 Wh/kg）</option><option value="35">鉛酸（35 Wh/kg）</option></select></div></div>
-<div class="metrics" id="out"></div>
-<div class="verdict" id="verdict"></div>
-<p class="hint">選電池化學與電壓、調容量與負載功率，看續航、重量與放電倍率。</p>
-</section>
-<div class="mis"><b>先打破誤解：</b>mAh 越大越好，買最大顆就對了。</div>
+ <span class="tag" style="background:rgba(0,0,0,.34)">電路與電子｜能量與負載預算</span>
+ <h1>電池容量與續航</h1>
+ <p>適用邊界：以<strong>標稱電壓、固定負載功率與假設轉換效率</strong>估算理想續航；實際續航仍受溫度、老化與低壓保護截止影響。</p>
+ <div class="chips"><span class="chip">建議時間：20 分鐘</span><span class="chip">僅供紙上估算，不代替規格書</span></div>
+</div>
 
-<div class="takeaway">核心重點：比電池要比 Wh 與重量，mAh 單獨看會騙人。</div>
-<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">能量 Wh = (mAh ÷ 1000) × V　，　續航（h）= 可用 Wh ÷ 負載功率（W）</div><ul><li>mAh = 容量，電荷量（毫安培小時；÷1000 換成 Ah）</li><li>V = 電池電壓（V）</li><li>Wh = 能量（瓦特小時），1 Wh = 用 1 W 供電 1 小時</li><li>可用 Wh = 總 Wh × 效率（本頁假設 85%）</li><li>重量（g）≈ Wh ÷ 能量密度（Wh/kg）× 1000</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 5000 mAh、3.7 V、負載 5 W、鋰離子 200 Wh/kg：能量 = 5 × 3.7 = 18.5 Wh，可用 18.5 × 0.85 ≈ 15.7 Wh，續航 = 15.7 ÷ 5 ≈ 3.1 小時；重量約 18.5 ÷ 200 × 1000 ≈ 93 g；放電電流 = 5 ÷ 3.7 ≈ 1.35 A，約 0.27C。</div><p><b>原理與提出者：</b>mAh 只講電荷、不講電壓，所以不同電壓的電池不能只比 mAh；乘上電壓得到 Wh 才是真正的能量（能量 = 功率 × 時間）。85% 是本頁假設的轉換與可用容量效率，實際續航還受溫度、放電電流與電池老化影響。</p></section>
-<details class="fold"><summary>教師提問</summary><p>3.7V 10000mAh 和 12V 3000mAh，哪顆能量比較多？</p></details>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+ <canvas id="cv" width="720" height="360" aria-label="電池能量、續航與重量比較長條圖"></canvas>
+ <div class="controls">
+  <div class="ctl"><label for="mah">容量<output id="mah-val"></output></label><input type="range" id="mah" min="500" max="20000" step="100" value="5000" data-unit=" mAh"></div>
+  <div class="ctl"><label for="volt">電池標稱電壓</label><select id="volt"><option value="3.7" selected>3.7 V（單顆鋰電）</option><option value="7.4">7.4 V（2S 鋰電）</option><option value="12">12 V（鉛酸／3S）</option></select></div>
+  <div class="ctl"><label for="load">負載平均功率<output id="load-val"></output></label><input type="range" id="load" min="0.5" max="50" step="0.5" value="5" data-unit=" W"></div>
+  <div class="ctl"><label for="chem">電池種類（估計密度）</label><select id="chem"><option value="200" selected>鋰離子（約 200 Wh/kg）</option><option value="80">鎳氫（約 80 Wh/kg）</option><option value="35">鉛酸（約 35 Wh/kg）</option></select></div>
+ </div>
+
+ <div class="controls" style="margin-top:14px;padding-top:12px;border-top:1.5px solid var(--line)">
+  <div class="ctl"><label for="eff">可用效率假設 (%)</label><input type="number" id="eff" min="10" max="100" step="5" value="85" aria-label="可用效率百分比" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit"></div>
+  <div class="ctl"><label for="c-max">電池允許持續放電倍率 (C，選填)</label><input type="number" id="c-max" min="0.1" step="0.1" placeholder="未知（請查電池規格書）" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit"></div>
+ </div>
+
+ <div class="metrics" id="out"></div>
+ <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+ <table class="status-table" aria-label="電池選型核對狀態表">
+  <thead><tr><th>檢查項目</th><th>狀態</th><th>判斷依據與待補事項</th></tr></thead>
+  <tbody id="status-rows"></tbody>
+ </table>
+ <p class="hint">選電池化學與電壓、調容量與負載功率，看 Wh、估計續航、重量與放電倍率核對。</p>
+</section>
+
+<div class="mis"><b>先打破誤解：</b>mAh 越大越好，買最大顆就對了；或是只看續航小時數，不看電池重量與允許放電倍率。</div>
+<div class="takeaway">核心重點：比電池要比 Wh 與重量，mAh 單獨看會騙人；未確認電池持續放電倍率（C）與保護板規格前，不得視為可安全使用。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">能量 Wh = (mAh ÷ 1000) × V　，　續航（h）= 可用 Wh ÷ 負載功率（W）</div><ul><li>mAh = 容量，電荷量（÷1000 換成 Ah）</li><li>V = 電池標稱電壓（V）</li><li>Wh = 能量（瓦特小時），1 Wh = 1 W 供電 1 小時</li><li>可用 Wh = 總 Wh × 可用效率（預設 85% 為示範假設）</li><li>估計重量（g）≈ Wh ÷ 能量密度（Wh/kg）× 1000</li></ul><div class="worked"><b>代入本頁預設值：</b>5000 mAh、3.7 V、負載 5 W、鋰離子 200 Wh/kg、效率 85%：能量 = 5 × 3.7 = 18.5 Wh，可用 18.5 × 0.85 ≈ 15.73 Wh，續航 ≈ 3.1 小時；估計重量約 93 g；放電電流 ≈ 1.35 A（約 0.27C）。</div></section>
+<details class="fold"><summary>教師提問</summary><p>3.7 V 10000 mAh 和 12 V 3000 mAh，哪顆能量比較多？如果帶去戶外還要考量什麼？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
-<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「電池容量與續航：mAh 不是全部」這個 lab。頁面上有這些控制項：「容量」滑桿（500–20000 mAh）、「電池電壓」選單（3.7 V（單顆鋰電）／7.4 V（2S 鋰電）／12 V（鉛酸／3S））、「負載功率」滑桿（0.5–50 W）、「電池種類」選單（鋰離子（200 Wh/kg）／鎳氫（80 Wh/kg）／鉛酸（35 Wh/kg）），調整後畫面與量化結果會即時更新。學習目標是：用 Wh 算續航，並把電池重量一起納入選型。要打破的誤解是：mAh 越大越好，買最大顆就對了。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
+<pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「電池容量與續航：mAh 不是全部」這個 lab。請你：(1) 解釋為什麼不同電壓的電池要用 Wh 比較而不是 mAh；(2) 用 3.7 V 10000 mAh 對比 12 V 3000 mAh 算給我看；(3) 說明為什麼高放電倍率會讓電池發熱、且實際續航會低於理論計算。</pre>
 <button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
 <div class="smallcards">
-<section class="smallcard"><h3>真的要做：材料</h3><p>行動電源、USB 電流計、秤、各種電池標籤照片</p></section>
-<section class="smallcard"><h3>安全提醒</h3><p>鋰電池不要刺穿、不要短路；膨脹的電池立刻停用並回收。</p></section>
+ <section class="smallcard"><h3>真的要做：材料</h3><p>行動電源、USB 電流計、電子秤、電池標籤照片</p></section>
+ <section class="smallcard"><h3>安全提醒</h3><p>鋰電池嚴禁刺穿、短路或過度充電；膨脹或異常發熱立即停用並依規定回收，不可當一般垃圾丟棄。</p></section>
 </div>
 <p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
 <script src="../assets/lab.js?v=2"></script>
 <script>
-function update(){var mah=v("mah"),volt=parseFloat(sv("volt")),load=v("load"),dens=parseFloat(sv("chem"));
- var wh=mah/1000*volt,usable=wh*0.85,runtime=usable/load,weight=wh/dens*1000,current=load/volt,crate=current/(mah/1000);
- bars([["總能量 Wh",wh,"#c75b26"],["可用能量 Wh",usable,"#b8860b"],["續航 h",runtime,"#3f7d5a"],["重量 g/10",weight/10,"#2f6f8f"]],
-  Math.max(wh,runtime,weight/10,1));
- txt("（重量柱為 g÷10，方便同圖比較）",360,30,"#6f6259","center",13);
- metrics([["總能量",fmt(wh,1)+" Wh"],["可用續航（85% 效率）",fmt(runtime,1)+" 小時"],
-  ["電池重量約",fmt(weight,0)+" g"],["放電電流 / 倍率",fmt(current,2)+" A / "+fmt(crate,2)+"C"]]);
- verdict(crate>2?"放電倍率 "+fmt(crate,1)+"C 太高，電池會發熱、壽命縮短，甚至保護板跳脫。":
-  weight>800?"續航夠但重量 "+fmt(weight,0)+" g，帶著走的產品要認真考慮——能量密度才是關鍵。":
-  "用 Wh 比較不同電壓的電池才公平，續航 = 可用 Wh ÷ 負載 W。",crate>2?"bad":weight>800?"warn":"");
-}
+(function(){
+ function badgeHtml(kind,label){
+  var icon=kind==="stop"?"■":kind==="warn"?"▲":kind==="ok"?"●":"◆";
+  return '<span class="status-badge status-'+kind+'"><span aria-hidden="true">'+icon+'</span>'+label+'</span>';
+ }
+ function calcBattery(inp){
+  if(!isFinite(inp.mah)||!isFinite(inp.volt)||!isFinite(inp.load)||!isFinite(inp.dens)||!isFinite(inp.effPct)||
+     inp.mah<=0||inp.volt<=0||inp.load<=0||inp.dens<=0||inp.effPct<=0||inp.effPct>100){
+   return {valid:false,reason:"容量、電壓、負載、密度或效率（需介於 1–100%）無效"};
+  }
+  var ah=inp.mah/1000;
+  var wh=ah*inp.volt;
+  var usable=wh*(inp.effPct/100);
+  var runtime=usable/inp.load;
+  var weight=wh/inp.dens*1000;
+  var current=inp.load/inp.volt;
+  var crate=current/ah;
+  return {valid:true,wh:wh,usable:usable,runtime:runtime,weight:weight,current:current,crate:crate};
+ }
+ function judgeBattery(inp,res){
+  if(!res.valid)return [{name:"輸入檢查",kind:"stop",label:"停止",detail:res.reason}];
+  var rows=[];
+  // 1. 放電倍率
+  var cKind="unknown",cLabel="未知／無法核對",cDet="尚缺電池允許持續放電倍率（C），目前估算放電電流 "+fmt(res.current,2)+" A（"+fmt(res.crate,2)+"C）。不可假設所有電池都可承受 2C。";
+  if(isFinite(inp.cMax)&&inp.cMax>0){
+   if(res.crate>inp.cMax){cKind="stop";cLabel="停止，超倍率";cDet="估算放電倍率 "+fmt(res.crate,2)+"C 超出輸入允許值 "+fmt(inp.cMax,2)+"C，易發熱或觸發保護板。";}
+   else if(Math.abs(res.crate-inp.cMax)<1e-6){cKind="warn";cLabel="恰達上限";cDet="估算放電倍率 "+fmt(res.crate,2)+"C 恰等於允許值 "+fmt(inp.cMax,2)+"C，無餘裕。";}
+   else{cKind="ok";cLabel="依輸入值未超限";cDet="估算放電倍率 "+fmt(res.crate,2)+"C 未超出輸入允許值 "+fmt(inp.cMax,2)+"C。";}
+  }
+  rows.push({name:"放電倍率 (C)",kind:cKind,label:cLabel,detail:cDet});
+  // 2. 重量與攜帶負擔
+  var wKind=res.weight>800?"warn":"ok";
+  var wLabel=res.weight>800?"重量偏高":"可攜範圍估算";
+  var wDet="估計約 "+fmt(res.weight,0)+" g（依電池種類典型密度估算，未含外殼與保護板重量）。";
+  rows.push({name:"重量估算",kind:wKind,label:wLabel,detail:wDet});
+  // 3. 效率與實測假設
+  rows.push({name:"估算邊界",kind:"unknown",label:"未實測",detail:"效率 "+fmt(inp.effPct,0)+"% 為試算假設；溫度、電池老化、升壓／降壓轉換損耗都會降低實際續航。"});
+  return rows;
+ }
+ window.update=function(){
+  var inp={
+   mah:v("mah"),volt:parseFloat(sv("volt")),load:v("load"),dens:parseFloat(sv("chem")),
+   effPct:parseFloat(document.getElementById("eff").value),
+   cMax:parseFloat(document.getElementById("c-max").value)
+  };
+  var res=calcBattery(inp);
+  var rows=judgeBattery(inp,res);
+  if(!res.valid){
+   clear();txt("輸入無效，停止計算",360,180,"#942b20","center",18);
+   metrics([["總能量","—"],["可用續航","—"],["電池重量約","—"],["放電電流 / 倍率","—"]]);
+  }else{
+   bars([["總能量 Wh",res.wh,"#b94a1c"],["可用能量 Wh",res.usable,"#8c5e04"],["續航 h",res.runtime,"#2d6a49"],["重量 g/10",res.weight/10,"#245b78"]],
+    Math.max(res.wh,res.runtime,res.weight/10,1));
+   txt("（重量柱為 g÷10，方便同圖比較）",360,30,"#63554b","center",13);
+   metrics([
+    ["總能量",fmt(res.wh,2)+" Wh"],
+    ["可用續航（"+fmt(inp.effPct,0)+"% 假設）",fmt(res.runtime,2)+" 小時"],
+    ["電池重量估計",fmt(res.weight,0)+" g"],
+    ["放電電流 / 倍率",fmt(res.current,2)+" A / "+fmt(res.crate,2)+"C"]
+   ]);
+  }
+  var hasStop=rows.some(function(r){return r.kind==="stop";});
+  verdict(hasStop?"停止：估算放電倍率超出允許上限，請換更大容量、更高倍率或降低負載。":
+   "紙上估算完成：用 Wh 比較不同電壓才公平；未填允許放電倍率（C）與實測前，不代表可安全通電。",hasStop?"bad":"warn");
+  document.getElementById("status-rows").innerHTML=rows.map(function(row){
+   return "<tr><td><b>"+row.name+"</b></td><td>"+badgeHtml(row.kind,row.label)+"</td><td>"+row.detail+"</td></tr>";
+  }).join("");
+ };
+ ["eff","c-max"].forEach(function(id){document.getElementById(id).addEventListener("input",window.update);});
+ if(location.search.indexOf("from=glow-backpack")>=0)document.getElementById("back-project-link").hidden=false;
+ window.__BAT_TEST__={calcBattery:calcBattery,judgeBattery:judgeBattery};
+})();
 </script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

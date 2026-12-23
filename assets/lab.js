@@ -54,3 +54,49 @@ document.addEventListener("DOMContentLoaded",function(){
    if(Number.isFinite(n))pill.textContent="👁️ 真實瀏覽 "+n.toLocaleString()+" 次";else pill.style.display="none"})
   .catch(function(){pill.style.display="none"});
 });
+
+/* Big easter egg A: first 3D printer (explore 10 labs) */
+document.addEventListener("DOMContentLoaded",function(){
+ if(location.search.indexOf("embed=1")>=0)return;
+ var KEY="cavedu-maker-printer-egg-v1",st={seen:[],unlocked:false};
+ try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
+ var slug=location.pathname.split("/").pop().replace(".html","");
+ if(slug&&st.seen.indexOf(slug)<0)st.seen.push(slug);
+ var fresh=st.seen.length>=10&&!st.unlocked;
+ if(fresh)st.unlocked=true;
+ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+ if(!st.unlocked)return;
+ var btn=document.createElement("button");btn.textContent="🖨️ 第一台 3D 列印機";
+ btn.style.cssText="position:fixed;right:14px;bottom:14px;z-index:9998;padding:.55rem 1rem;border-radius:999px;border:2px solid #f59e0b;background:#1c1917;color:#fde68a;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)";
+ btn.onclick=open;document.body.appendChild(btn);
+ function open(){
+  if(document.getElementById("makerEgg"))return;
+  var ov=document.createElement("div");ov.id="makerEgg";
+  ov.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px";
+  ov.innerHTML='<div style="max-width:520px;width:100%;background:#1c1917;color:#fef3c7;border:3px solid #f59e0b;border-radius:20px;padding:22px;text-align:center;font-family:system-ui">'
+  +'<div style="font-size:.85rem;font-weight:800;color:#fbbf24">🏆 探索 10 個實驗室解鎖 · CAVEDU 隱藏大彩蛋</div>'
+  +'<h2 style="margin:.5rem 0">🖨️ 第一台 3D 列印機</h2>'
+  +'<div style="position:relative;height:230px;background:#292524;border-radius:14px;overflow:hidden">'
+  +'<div id="eggHead" style="position:absolute;top:18px;left:10%;width:54px;height:34px;background:#f59e0b;border-radius:8px;transition:left .5s ease-in-out;font-size:20px">🖨️</div>'
+  +'<div id="eggDuck" style="position:absolute;bottom:52px;left:50%;transform:translateX(-50%);font-size:84px;clip-path:inset(100% 0 0 0);transition:clip-path 3.2s steps(16),left 1.6s ease-in">🦆</div>'
+  +'<div style="position:absolute;bottom:38px;left:8%;right:8%;height:12px;background:#78716c;border-radius:6px"></div>'
+  +'<div id="eggLayer" style="position:absolute;bottom:8px;left:0;right:0;font-weight:800;color:#fbbf24">第 1 / 16 層…</div></div>'
+  +'<p style="line-height:1.7">Maker 的起點不是買到最厲害的機器，是第一層黏得住、第二層不翹邊，然後你盯著它一層一層把想像印成真的。先動手做，做出來再改——這就是 CAVEDU。</p>'
+  +'<button id="eggAgain" style="padding:.55rem 1.1rem;border-radius:999px;border:0;background:#f59e0b;color:#1c1917;font-weight:800;cursor:pointer;margin-right:8px">再印一次</button>'
+  +'<button id="eggClose" style="padding:.55rem 1.1rem;border-radius:999px;border:2px solid #f59e0b;background:transparent;color:#fde68a;font-weight:800;cursor:pointer">關閉</button></div>';
+  document.body.appendChild(ov);
+  function run(){var d=ov.querySelector("#eggDuck"),h=ov.querySelector("#eggHead"),l=ov.querySelector("#eggLayer"),i=0;
+   d.style.transition="none";d.style.clipPath="inset(100% 0 0 0)";d.style.left="50%";
+   requestAnimationFrame(function(){d.style.transition="clip-path 3.2s steps(16),left 1.6s ease-in";d.style.clipPath="inset(0 0 0 0)"});
+   var t=setInterval(function(){i++;h.style.left=(i%2?78:10)+"%";l.textContent=i<16?"第 "+(i+1)+" / 16 層…":"印好了！鴨子下熱床囉 🦆";
+    if(i>=16){clearInterval(t);d.style.left="86%"}},200)}
+  run();
+  ov.querySelector("#eggAgain").onclick=run;
+  function close(){ov.remove();document.removeEventListener("keydown",esc)}
+  function esc(e){if(e.key==="Escape")close()}
+  ov.querySelector("#eggClose").onclick=close;
+  ov.addEventListener("click",function(e){if(e.target===ov)close()});
+  document.addEventListener("keydown",esc);
+ }
+ if(fresh)setTimeout(open,600);
+});

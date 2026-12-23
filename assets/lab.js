@@ -61,11 +61,12 @@ document.addEventListener("DOMContentLoaded",function(){
  var KEY="cavedu-maker-printer-egg-v1",st={seen:[],unlocked:false};
  try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
  var slug=location.pathname.split("/").pop().replace(".html","");
- if(slug&&st.seen.indexOf(slug)<0)st.seen.push(slug);
+ var direct=new URLSearchParams(location.search).get("egg")==="1";
+ if(slug&&slug!=="index"&&st.seen.indexOf(slug)<0)st.seen.push(slug);
  var fresh=st.seen.length>=10&&!st.unlocked;
  if(fresh)st.unlocked=true;
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
- if(!st.unlocked)return;
+ if(!st.unlocked&&!direct)return;
  var btn=document.createElement("button");btn.textContent="🖨️ 第一台 3D 列印機";
  btn.style.cssText="position:fixed;right:14px;bottom:14px;z-index:9998;padding:.55rem 1rem;border-radius:999px;border:2px solid #f59e0b;background:#1c1917;color:#fde68a;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)";
  btn.onclick=open;document.body.appendChild(btn);
@@ -98,5 +99,5 @@ document.addEventListener("DOMContentLoaded",function(){
   ov.addEventListener("click",function(e){if(e.target===ov)close()});
   document.addEventListener("keydown",esc);
  }
- if(fresh)setTimeout(open,600);
+ if(fresh||direct)setTimeout(open,direct?300:600);
 });

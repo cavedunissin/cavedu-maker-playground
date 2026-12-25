@@ -294,6 +294,14 @@ document.addEventListener("DOMContentLoaded",function(){
   else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}});
  if(window.update)update();
 });
+
+/* Per-lab mischievous easter eggs (assets/fun-eggs-maker.js, daily batches) */
+(function(){
+ if(!/\/labs\/[^/]+\.html$/.test(location.pathname))return;
+ var s=document.createElement("script");
+ s.src="../assets/fun-eggs-maker.js?v=1";
+ document.head.appendChild(s);
+})();
 """
 
 # ---------- A 機構與運動 ----------

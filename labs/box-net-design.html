@@ -18,10 +18,10 @@
 <div class="labhero" style="background:linear-gradient(135deg,#6b3d7d 0%,#23170e 165%)">
 <span class="tag" style="background:rgba(0,0,0,.32)">設計與製造</span>
 <h1>展開圖設計</h1>
-<p>算出紙盒展開圖尺寸、材料用量與板材利用率。</p>
+<p>想做一個盒子，到底要買多大張紙？六個面的面積加起來，為什麼還不夠？拉拉看左邊的展開圖和右邊的板材排版，答案就藏在黏貼邊和排不進去的廢料裡。</p>
 <div class="chips"><span class="chip">建議時間：30 分鐘</span></div></div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
-<canvas id="cv" width="720" height="360" aria-label="模擬畫面"></canvas>
+<canvas id="cv" width="720" height="360" role="img" aria-label="左：依比例畫的盒子展開圖（上蓋、盒底、四面壁與黏貼邊）；右：展開圖外框在板材上的格狀排版"></canvas>
 <div class="controls"><div class="ctl"><label for="L">盒長<output id="L-val"></output></label><input type="range" id="L" min="4" max="30" step="1" value="12" data-unit=" cm"></div>
 <div class="ctl"><label for="W">盒寬<output id="W-val"></output></label><input type="range" id="W" min="4" max="30" step="1" value="9" data-unit=" cm"></div>
 <div class="ctl"><label for="H">盒高<output id="H-val"></output></label><input type="range" id="H" min="3" max="25" step="1" value="7" data-unit=" cm"></div>
@@ -29,13 +29,13 @@
 <div class="ctl"><label for="sheet">板材大小</label><select id="sheet"><option value="60x40" selected>60×40 cm</option><option value="90x60">90×60 cm</option><option value="30x30">30×30 cm</option></select></div></div>
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div>
-<p class="hint">調盒子長寬高、黏貼邊與板材大小，看展開尺寸與利用率。</p>
+<p class="hint">左圖是照比例的展開圖（每面標了實際尺寸），右圖是把展開圖外框排進板材的樣子，灰色就是切剩的廢料。試試只改盒寬 W：盒底和上蓋會跟著變深，整張展開圖也變高。</p>
 </section>
-<div class="mis"><b>先打破誤解：</b>盒子就是六個面，面積加起來就是材料。</div>
+<div class="mis"><b>先打破誤解：</b>盒子就是六個面，面積加起來就是材料。——還漏了黏貼邊，而且展開圖的外框排不進板材的部分，買了也用不到，一樣要付錢。</div>
 
-<div class="takeaway">核心重點：展開圖要算黏貼邊、排版與廢料，材料帳才會準。</div>
-<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">盒子表面積 = 2(LW + LH + WH)（cm²）</div><ul><li>L、W、H = 盒長、盒寬、盒高（cm）；tab = 黏貼邊寬（cm）</li><li>本頁展開外框：寬 = 2W + 2H + tab、高 = L + 2H（cm）</li><li>材料利用率 = 每張板個數 × 展開圖面積 ÷ 板材面積 × 100%（%）</li><li>容積 = L × W × H（cm³）</li></ul><div class="worked"><b>代入本頁預設值：</b>L = 12、W = 9、H = 7、tab = 1.5 cm，表面積 = 2(108 + 84 + 63) = 510 cm²；本頁以 1.5 × 26 × 0.8 ≈ 31 cm² 估算黏貼邊（0.8 是本頁的形狀估算係數，實作請依圖面量測），展開圖面積約 541 cm²。展開外框 33.5 × 26 cm，轉向排版後 60 × 40 cm 板材可做 2 個，利用率 = 2 × 541 ÷ 2400 ≈ 45%；容積 = 756 cm³。</div><p><b>原理與提出者：</b>展開（忽略板厚與折彎）不改變面積，所以六個面的面積是材料下限；但真正要買的材料還要加上黏貼邊與排版切剩的廢料，外框尺寸決定一張板排得下幾個。</p></section>
-<details class="fold"><summary>教師提問</summary><p>為什麼展開圖排版方式會影響一張板能做幾個盒子？</p></details>
+<div class="takeaway">核心重點：材料帳 = 六個面 + 黏貼邊，再看展開外框能在一張板上排幾個；外框四個角是空的，所以利用率天生不會接近 100%。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">展開圖面積 = 2(LW + LH + WH) + tab × W（cm²）</div><ul><li>L、W、H = 盒長、盒寬、盒高（cm）；tab = 黏貼邊寬（cm）。盒底與上蓋各 L×W，前後壁各 L×H，左右壁各 H×W，黏貼邊 tab×W（貼在右壁外側）</li><li>本頁展開外框：寬 = L + 2H + tab、高 = 2W + 2H（cm）——左圖每一面都照這個尺寸畫</li><li>一張板可做 = max(直放格數, 轉 90° 格數)，格數 = ⌊板寬 ÷ 外框寬⌋ × ⌊板高 ÷ 外框高⌋（個）。這是「外框格狀排版」的保守算法，右圖畫的就是它；實際交錯嵌套（把凸出的面塞進別人的凹角）有機會多排</li><li>材料利用率 = 每張板個數 × 展開圖面積 ÷ 板材面積 × 100%（%）；容積 = L × W × H（cm³）</li></ul><div class="worked"><b>代入本頁預設值：</b>L = 12、W = 9、H = 7、tab = 1.5 cm，六個面 = 2(108 + 84 + 63) = 510 cm²，黏貼邊 = 1.5 × 9 = 13.5 cm²，展開圖面積 = 523.5 cm²。展開外框 = (12 + 14 + 1.5) × (18 + 14) = 27.5 × 32 cm；60 × 40 cm 板材直放可排 2 × 1 = 2 個、轉向只排 1 × 1 = 1 個，取 2 個，利用率 = 2 × 523.5 ÷ 2400 ≈ 43.6%；容積 = 756 cm³。</div><p><b>原理與模型範圍：</b>展開（忽略板厚與折彎）不改變面積，所以六個面的面積是材料下限；真正要買的材料還要加上黏貼邊與排版切剩的廢料，外框尺寸決定一張板排得下幾個。本頁模型是「六個面 + 一片黏貼邊」，未含蓋口插舌、板厚與折彎餘量——用厚紙板實作時，折線處要再預留約一個板厚的餘量，尺寸請依實物量測微調。</p></section>
+<details class="fold"><summary>教師提問</summary><p>為什麼展開圖排版方式會影響一張板能做幾個盒子？把盒寬 W 拉大時，展開圖哪幾面變了、外框為什麼變高？利用率為什麼很難超過六成？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「展開圖設計：盒子不只是六個面」這個 lab。頁面上有這些控制項：「盒長」滑桿（4–30 cm）、「盒寬」滑桿（4–30 cm）、「盒高」滑桿（3–25 cm）、「黏貼邊寬」滑桿（0.5–3 cm）、「板材大小」選單（60×40 cm／90×60 cm／30×30 cm），調整後畫面與量化結果會即時更新。學習目標是：算出紙盒展開圖尺寸、材料用量與板材利用率。要打破的誤解是：盒子就是六個面，面積加起來就是材料。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
 <button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
@@ -48,22 +48,100 @@
 </main>
 <script src="../assets/lab.js?v=5"></script>
 <script>
+/* 純計算：十字展開，盒底/上蓋 L×W、前後壁 L×H、左右壁 H×W、黏貼邊 tab×W。
+   faces 座標單位 cm，原點在外框左上角；畫面與 metrics 共用同一份 faces，保證一致。 */
+function computeBox(L,W,H,tab,sheetW,sheetH){
+ var faces=[
+  {x:H,     y:0,     w:L,   h:W, c:"#f6ecdd", label:"上蓋"},
+  {x:H,     y:W,     w:L,   h:H, c:"#f3e2c7", label:"後壁"},
+  {x:0,     y:W+H,   w:H,   h:W, c:"#e9d9bd", label:"左壁"},
+  {x:H,     y:W+H,   w:L,   h:W, c:"#f0c9a6", label:"盒底"},
+  {x:H+L,   y:W+H,   w:H,   h:W, c:"#e9d9bd", label:"右壁"},
+  {x:H,     y:2*W+H, w:L,   h:H, c:"#f3e2c7", label:"前壁"},
+  {x:L+2*H, y:W+H,   w:tab, h:W, c:"#b7d3bc", label:"黏貼邊"}];
+ var netW=L+2*H+tab, netH=2*W+2*H;
+ var faceArea=faces.reduce(function(a,f){return a+f.w*f.h},0);
+ var area=2*(L*W+L*H+W*H)+tab*W; /* 與 faceArea 應相等，測試會驗 */
+ var straight={cols:Math.floor(sheetW/netW),rows:Math.floor(sheetH/netH),rotated:false};
+ var turned={cols:Math.floor(sheetW/netH),rows:Math.floor(sheetH/netW),rotated:true};
+ straight.n=straight.cols*straight.rows; turned.n=turned.cols*turned.rows;
+ var pack=turned.n>straight.n?turned:straight;
+ var util=pack.n?pack.n*area/(sheetW*sheetH)*100:0;
+ var waste=pack.n?sheetW*sheetH/pack.n-area:0;
+ return {faces:faces,netW:netW,netH:netH,area:area,faceArea:faceArea,
+  vol:L*W*H,pack:pack,util:util,waste:waste};
+}
 function update(){var L=v("L"),W=v("W"),H=v("H"),tab=v("tab"),sheet=sv("sheet").split("x").map(Number);
- var netW=2*W+2*H+tab,netH=L+2*H; // 十字展開外框（簡化模型）
- var area=2*(L*W+L*H+W*H)+tab*(L+2*H)*0.8,vol=L*W*H;
- var perSheet=Math.floor(sheet[0]/netW)*Math.floor(sheet[1]/netH);
- var alt=Math.floor(sheet[0]/netH)*Math.floor(sheet[1]/netW);perSheet=Math.max(perSheet,alt);
- var util=perSheet?perSheet*area/(sheet[0]*sheet[1])*100:0;
- clear();var sc=Math.min(560/netW,270/netH),ox=(720-netW*sc)/2,oy=36;
- function face(x,y,w,h,c,label){rect(ox+x*sc,oy+y*sc,w*sc,h*sc,c,"#8a5a33");txt(label,ox+(x+w/2)*sc,oy+(y+h/2)*sc+5,"#2b2622","center",13)}
- face(H,0,L,H,"#f6ecdd","上蓋");face(0,H,H,L,"#e9d9bd","左");face(H,H,L,L,"#f0c9a6","盒底");
- face(H+L,H,H,L,"#e9d9bd","右");face(H,H+L,L,H,"#f6ecdd","前");face(H+L+H,H,tab,L,"#cfe0d2","黏貼邊");
- txt("展開外框 "+fmt(netW,1)+" × "+fmt(netH,1)+" cm",360,oy+netH*sc+28,"#2b2622","center");
- metrics([["盒子容積",fmt(vol,0)+" cm³"],["展開圖面積",fmt(area,0)+" cm²"],
-  ["一張板可做",perSheet+" 個"],["材料利用率",fmt(util,0)+" %"]]);
- verdict(perSheet===0?"展開圖比板材還大，一個都做不出來——縮小盒子或換大板。":
-  util<45?"利用率偏低，廢料很多：試著改盒子比例或轉方向排版。":
-  "排版利用率不錯。別忘了黏貼邊也要算進材料，這是新手最常漏的。",perSheet===0?"bad":util<45?"warn":"");
+ var r=computeBox(L,W,H,tab,sheet[0],sheet[1]);
+ clear();
+ txt("① 展開圖（照比例）",228,24,"#2b2622","center",15);
+ txt("② 板材排版（外框格狀）",571,24,"#2b2622","center",15);
+ line(440,36,440,322,"#d8cbb8",1.5);
+ /* --- 左：展開圖 --- */
+ var sc=Math.min(336/r.netW,258/r.netH);
+ var ox=228-r.netW*sc/2, oy=44+(258-r.netH*sc)/2;
+ r.faces.forEach(function(f){
+  var x=ox+f.x*sc,y=oy+f.y*sc,w=f.w*sc,h=f.h*sc;
+  rect(x,y,w,h,f.c,"#8a5a33");
+  if(f.label==="黏貼邊"){ /* 斜紋標示黏貼處，字轉直的才塞得下 */
+   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+   ctx.strokeStyle="rgba(45,106,73,.55)";ctx.lineWidth=1.5;
+   for(var d=-h;d<w;d+=7){ctx.beginPath();ctx.moveTo(x+d,y+h);ctx.lineTo(x+d+h,y);ctx.stroke()}
+   ctx.restore();
+   if(h>=56){ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(-Math.PI/2);
+    txt("黏貼邊",0,5,"#1b4332","center",13);ctx.restore()}
+  }else if(w>=62&&h>=38){
+   txt(f.label,x+w/2,y+h/2-2,"#2b2622","center",14);
+   txt(fmt(f.w,1)+"×"+fmt(f.h,1),x+w/2,y+h/2+16,"#6f6259","center",12);
+  }else if(w>=38&&h>=22){
+   txt(f.label,x+w/2,y+h/2+5,"#2b2622","center",13);
+  }
+ });
+ /* 外框尺寸標註：寬在下方、高在左側 */
+ var by=oy+r.netH*sc+16;
+ line(ox,by,ox+r.netW*sc,by,"#6f6259",1.5);
+ line(ox,by-4,ox,by+4,"#6f6259",1.5);line(ox+r.netW*sc,by-4,ox+r.netW*sc,by+4,"#6f6259",1.5);
+ txt("外框寬 "+fmt(r.netW,1)+" cm",228,by+20,"#2b2622","center",14);
+ var lx=ox-14;
+ line(lx,oy,lx,oy+r.netH*sc,"#6f6259",1.5);
+ line(lx-4,oy,lx+4,oy,"#6f6259",1.5);line(lx-4,oy+r.netH*sc,lx+4,oy+r.netH*sc,"#6f6259",1.5);
+ ctx.save();ctx.translate(lx-6,oy+r.netH*sc/2);ctx.rotate(-Math.PI/2);
+ txt("外框高 "+fmt(r.netH,1)+" cm",0,0,"#2b2622","center",14);ctx.restore();
+ /* --- 右：板材排版 --- */
+ var ssc=Math.min(232/sheet[0],258/sheet[1]);
+ var sx=571-sheet[0]*ssc/2, sy=44+(258-sheet[1]*ssc)/2;
+ rect(sx,sy,sheet[0]*ssc,sheet[1]*ssc,"#e3dacb","#8a5a33");
+ txt("板材 "+sheet[0]+"×"+sheet[1]+" cm",571,sy+sheet[1]*ssc+20,"#2b2622","center",14);
+ if(r.pack.n===0){
+  var bw=r.netW*ssc,bh=r.netH*ssc;
+  ctx.save();ctx.strokeStyle="#b91c1c";ctx.lineWidth=2;ctx.setLineDash([6,4]);
+  ctx.strokeRect(571-bw/2,sy+(sheet[1]*ssc-bh)/2,bw,bh);ctx.restore();
+  txt("展開外框 "+fmt(r.netW,1)+"×"+fmt(r.netH,1)+" cm",571,sy+sheet[1]*ssc/2-6,"#b91c1c","center",15);
+  txt("放不進這張板！",571,sy+sheet[1]*ssc/2+18,"#b91c1c","center",15);
+ }else{
+  var cellW=(r.pack.rotated?r.netH:r.netW)*ssc, cellH=(r.pack.rotated?r.netW:r.netH)*ssc;
+  for(var i=0;i<r.pack.cols;i++)for(var j=0;j<r.pack.rows;j++){
+   var cx=sx+i*cellW, cy=sy+j*cellH;
+   r.faces.forEach(function(f){
+    var fx,fy,fw,fh;
+    if(r.pack.rotated){fx=r.netH-f.y-f.h;fy=f.x;fw=f.h;fh=f.w}
+    else{fx=f.x;fy=f.y;fw=f.w;fh=f.h}
+    rect(cx+fx*ssc,cy+fy*ssc,fw*ssc,fh*ssc,f.c,null);
+   });
+   ctx.save();ctx.strokeStyle="rgba(138,90,51,.8)";ctx.lineWidth=1.2;ctx.setLineDash([4,3]);
+   ctx.strokeRect(cx,cy,cellW,cellH);ctx.restore();
+  }
+  txt((r.pack.rotated?"轉 90°":"直放")+" "+r.pack.cols+"×"+r.pack.rows+" = "+r.pack.n+" 個，灰色是廢料",
+      571,sy+sheet[1]*ssc+40,"#6f6259","center",13);
+ }
+ metrics([["盒子容積",fmt(r.vol,0)+" cm³"],["展開外框",fmt(r.netW,1)+"×"+fmt(r.netH,1)+" cm"],
+  ["展開圖面積（含黏貼邊）",fmt(r.area,1)+" cm²"],["一張板可做",r.pack.n+" 個"],
+  ["材料利用率",fmt(r.util,1)+" %"],["分攤廢料／每盒",r.pack.n?fmt(r.waste,1)+" cm²":"—"]]);
+ verdict(r.pack.n===0?"展開圖比板材還大，一個都做不出來——縮小盒子或換大板。":
+  r.util<30?"利用率很低，廢料比盒子還多：改盒子比例、換板材，或試著讓展開圖交錯嵌套。":
+  r.util<42?"利用率普通。外框四個角本來就是空的，改盒子比例讓外框剛好整除板材，利用率會跳一截。":
+  "排版利用率不錯（外框四角是空的，很難再高很多）。別忘了黏貼邊也要算進材料，這是新手最常漏的。",
+  r.pack.n===0?"bad":r.util<42?"warn":"");
 }
 </script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

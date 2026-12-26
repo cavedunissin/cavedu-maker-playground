@@ -36,7 +36,21 @@
     'material-selection': { label: '✨ 材料聖衣著裝', sound: 'cloth', effect: 'cloth', quote: '燃燒吧小宇宙！材料聖衣著裝，最硬的不一定最好，合用才是王道 ✨🧱' },
     'box-net-design': { label: '📦 展開圖大迴旋', sound: 'boing', effect: 'spin', quote: '盒子不只是六個面！展開圖轉一圈，黏貼邊和摺線全現形 📦🌀' },
     'bom-cost': { label: '💸 BOM 金幣雨', sound: 'chime', effect: 'rain', glyphs: ['🪙', '💸', '🦆', '🧾'], quote: '材料費只是冰山！金幣雨下的是運費、耗損和你沒算到的螺絲 💸🧾' },
-    'ergonomics-size': { label: '🍮 人因果凍手', sound: 'boing', effect: 'jelly', quote: '手的大小決定設計！握把ㄉㄨㄞ 成果凍，太大太小都握不住 🍮✋' }
+    'ergonomics-size': { label: '🍮 人因果凍手', sound: 'boing', effect: 'jelly', quote: '手的大小決定設計！握把ㄉㄨㄞ 成果凍，太大太小都握不住 🍮✋' },
+    // Batch 2026-12-26: Maker catalog #26-36 + standalone adc-dac, origami-miura.
+    'accessible-switch': { label: '🍮 大按鈕果凍按壓', sound: 'boing', effect: 'jelly', quote: '按鈕做大、力道放輕！果凍按下去ㄉㄨㄞ 一聲，每個人都按得到 🍮🔘' },
+    'poka-yoke': { label: '🧩 裝反裝不進去大搖晃', sound: 'boom', effect: 'shake', quote: '搖也搖不進去就對了！防呆不是罵使用者，是讓錯誤根本裝不進去 🧩🚫' },
+    'prototype-ab': { label: '🌀 A/B 版本大迴旋', sound: 'boing', effect: 'spin', quote: 'A 版 B 版轉一圈！別用感覺選版本，讓數據轉出贏家 🌀📊' },
+    'user-testing': { label: '👀 觀察筆記雨', sound: 'chime', effect: 'rain', glyphs: ['👀', '📝', '🦆', '✨'], quote: '別問他喜不喜歡，看他卡在哪！觀察筆記下成雨，問題自己現形 👀📝' },
+    'repairable-design': { label: '✨ 維修聖衣著裝', sound: 'cloth', effect: 'cloth', quote: '燃燒吧小宇宙！螺絲聖衣著裝，拆得開、換得到，才用得久 ✨🪛' },
+    'desktop-car': { label: '🦾 桌面小車 HUD', sound: 'power', effect: 'ironman', quote: 'J.A.R.V.I.S.：小車全系統掃描完成，馬達、電池、感測器一起算才不會翻車！' },
+    'auto-watering': { label: '💧 自動澆水雨', sound: 'quack', effect: 'rain', glyphs: ['💧', '🌱', '🦆', '✨'], quote: '下雨啦！但水量要算、電也要算，澆太多根會爛、澆太少葉會垂 💧🌱' },
+    'bridge-budget': { label: '🦆 載重鴨子跌倒', sound: 'fall', effect: 'fall', quote: '便宜又載重才是王道！鴨子一站上去就跌倒的橋，預算再省也沒用 🦆🌉' },
+    'tiny-house-energy': { label: '🏠 小屋霓虹夜燈', sound: 'laser', effect: 'neon', quote: '白天存電、晚上亮燈！霓虹全開之前，先算電池撐不撐得到天亮 🏠🌙' },
+    'scrap-reuse': { label: '♻️ 廢料變寶大迴旋', sound: 'boing', effect: 'spin', quote: '轉一圈變新品！廢料不是垃圾，是放錯位置的材料 ♻️🌀' },
+    'project-showcase': { label: '🎉 掌聲大爆發', sound: 'boom', effect: 'boom', quote: '砰！好作品也要講得好，掌聲大爆發之前先把故事講順（卡通版）🎉🎤' },
+    'adc-dac': { label: '〰️ 波形霓虹翻譯秀', sound: 'laser', effect: 'neon', quote: '類比進、數位出！取樣太慢波形就變臉，翻譯官也要跟上速度 〰️🌈' },
+    'origami-miura': { label: '✨ 三浦摺疊聖衣展開', sound: 'cloth', effect: 'cloth', quote: '燃燒吧小宇宙！一拉就展開的摺紙聖衣，太空太陽能板也這樣收 ✨🛰️' }
   };
 
   const egg = EGGS[slug];

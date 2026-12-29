@@ -72,9 +72,24 @@
 <p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Maker Playground｜設計得出來、做得出來、用得久、修得好。純瀏覽器模擬，離線可跑。</footer>
 </main>
-<script src="../assets/lab.js?v=6"></script>
+<script src="../assets/lab.js?v=7"></script>
 <script>
+var eggOn=false,kikkoPat=null;
+window.addEventListener("cavedu-egg",function(e){eggOn=!!e.detail.active;update()});
+function kikko(){if(kikkoPat)return kikkoPat;
+ var c=document.createElement("canvas");c.width=56;c.height=48;var g=c.getContext("2d");
+ g.fillStyle="#1d5c3a";g.fillRect(0,0,56,48);
+ var cols2=["#e8c832","#7fb069","#f2d24b","#2e7d4f"];
+ function hex(cx,cy,r,fill){g.beginPath();for(var k=0;k<6;k++){var a=Math.PI/3*k+Math.PI/6;
+  var x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();
+  g.fillStyle=fill;g.fill();g.strokeStyle="#14402a";g.lineWidth=2;g.stroke()}
+ var n=0;
+ for(var ry=-1;ry<3;ry++)for(var rx=-1;rx<3;rx++){
+  hex(rx*28+(ry%2?14:0),ry*24,13,cols2[(n++)%4]);
+  hex(rx*28+(ry%2?0:14),ry*24+12,13,cols2[(n++)%4]);}
+ kikkoPat=ctx.createPattern(c,"repeat");return kikkoPat}
 function update(){var dep=v("deploy")/100,gamma=v("gamma"),cols=v("cols"),rows=v("rows");
+ if(dep===0&&cols>=10)eggOn=true; /* 彩蛋:全收合+橫向10格觸發,鎖定後展開也看得到 */
  var fold=(1-dep)*75*Math.PI/180;               /* 示意摺角:全開0度,全收75度 */
  var fx=Math.cos(fold), fy=Math.sqrt(1-0.55*Math.pow(Math.sin(fold),2));
  var areaRatio=fx*fy, pack=1/Math.max(areaRatio,0.01);
@@ -88,8 +103,18 @@ function update(){var dep=v("deploy")/100,gamma=v("gamma"),cols=v("cols"),rows=v
   var a=P(i,j),b=P(i+1,j),c=P(i+1,j+1),d=P(i,j+1);
   var shade=((i+j)%2===0)?1:0, k=0.55+0.45*dep;
   ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();
+  if(eggOn){ /* 富岡義勇羽織:左半深紅素色、右半綠黃龜甲紋 */
+   var cx=(a[0]+c[0])/2, midX=ox+(W+slant)/2;
+   if(cx<midX){ctx.fillStyle=shade?"#7a1622":"#961e2c";ctx.fill()}
+   else{ctx.save();ctx.clip();ctx.fillStyle=kikko();
+    ctx.fillRect(ox-60,oy-60,W+slant+120,H+120);
+    ctx.fillStyle=shade?"rgba(0,0,0,.18)":"rgba(255,255,255,.10)";
+    ctx.fillRect(ox-60,oy-60,W+slant+120,H+120);ctx.restore();
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath()}
+   ctx.strokeStyle="#3d2b1f";ctx.lineWidth=1.6;ctx.stroke();
+  }else{
   ctx.fillStyle=shade?("rgba(217,119,54,"+(0.35+0.55*k)+")"):("rgba(253,230,170,"+(0.45+0.5*k)+")");
-  ctx.fill();ctx.strokeStyle="#8a4a22";ctx.lineWidth=1.6;ctx.stroke();
+  ctx.fill();ctx.strokeStyle="#8a4a22";ctx.lineWidth=1.6;ctx.stroke();}
   if(dep>0.85){ctx.fillStyle="rgba(36,91,120,.55)";ctx.beginPath();
    ctx.arc((a[0]+c[0])/2,(a[1]+c[1])/2,3,0,7);ctx.fill()}
  }
@@ -100,7 +125,7 @@ function update(){var dep=v("deploy")/100,gamma=v("gamma"),cols=v("cols"),rows=v
  txt("拉",ox-52,midY-12,"#2d6a49","center",15);txt("拉",ox+W+slant+52,midY-12,"#2d6a49","center",15);
  txt(dep>0.9?"全展開:太陽能板開始發電 ☀️":dep<0.1?"全收合:塞進火箭整流罩 🚀":"摺線一起動,整張同步開合",360,34,"#9a4416","center",16);
  txt("三浦摺疊示意圖(非真實材料模擬)",360,356,"#6f6259","center",13);
- if(dep===0&&cols>=10)txt("🦆 收得比鴨餅乾還小",360,330,"#9a4416","center",15);
+ if(eggOn)txt("🌊 彩蛋:富岡義勇的羽織配色——左半深紅、右半綠黃龜甲紋,拉開展開程度看全圖",360,330,"#7a1622","center",15);
  metrics([["展開程度",fmt(dep*100,0)+" %"],["投影面積比",fmt(areaRatio*100,0)+" %"],
   ["收納比(示意)",fmt(pack,1)+" 倍"],["自由度","1(一個動作全開)"],
   ["格子總數",fmt(cols*rows,0)+" 格"],["單格面積 a=b=10cm",fmt(100*Math.sin(gamma*Math.PI/180),1)+" cm²"]]);

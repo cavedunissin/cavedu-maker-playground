@@ -50,7 +50,7 @@
     'scrap-reuse': { label: '♻️ 廢料變寶大迴旋', sound: 'boing', effect: 'spin', quote: '轉一圈變新品！廢料不是垃圾，是放錯位置的材料 ♻️🌀' },
     'project-showcase': { label: '🎉 掌聲大爆發', sound: 'boom', effect: 'boom', quote: '砰！好作品也要講得好，掌聲大爆發之前先把故事講順（卡通版）🎉🎤' },
     'adc-dac': { label: '〰️ 波形霓虹翻譯秀', sound: 'laser', effect: 'neon', quote: '類比進、數位出！取樣太慢波形就變臉，翻譯官也要跟上速度 〰️🌈' },
-    'origami-miura': { label: '✨ 三浦摺疊聖衣展開', sound: 'cloth', effect: 'cloth', quote: '燃燒吧小宇宙！一拉就展開的摺紙聖衣，太空太陽能板也這樣收 ✨🛰️' }
+    'origami-miura': { label: '🌊 富岡義勇羽織配色', sound: 'cloth', effect: 'cloth', quote: '彩蛋：摺紙面換上富岡義勇的羽織——左半深紅素色、右半綠黃龜甲紋。幾何摺紋配幾何紋樣，剛剛好 🌊' }
   };
 
   const egg = EGGS[slug];
@@ -180,6 +180,7 @@
 
     active = !active;
     btn.classList.toggle('active', active);
+    window.dispatchEvent(new CustomEvent('cavedu-egg', { detail: { slug, active } }));
     showToast(active ? egg.quote : '已恢復正常嚴肅科學家模式 🔬');
 
     if (egg.effect === 'neon') {

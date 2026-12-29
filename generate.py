@@ -250,6 +250,53 @@ footer{color:var(--muted);font-size:.88rem;border-top:1.5px solid var(--line);ma
  .wallentry .go{margin-left:0;width:100%;text-align:center;padding:8px 16px}
  .two{grid-template-columns:1fr}
 }
+
+/* ===== CAVEDU unified lab layout v1 (2026-12-29, benchmark: Physical vla.html one-screen) =====
+   Adapted to header.top + .crumb + .labhero + .playpanel; site accent colour kept.
+   header 34px / title row single line / injected banners after lab / compact controls.
+   No info-banner injection on this site today (lab.js only adds the #labVisits pill
+   to the header); banner order rules kept so future injection lands after the lab. */
+@media (min-width:641px){
+ header.top{height:34px;padding:0 18px;overflow:hidden}
+ header.top .wrap{max-width:1420px;height:30px;flex-wrap:nowrap;gap:14px}
+ header.top .brand{font-size:15px;white-space:nowrap;flex:none;padding:0!important}
+ header.top nav{flex:1 1 auto;min-width:0;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none}
+ header.top nav::-webkit-scrollbar{display:none}
+ header.top nav a{white-space:nowrap;max-height:28px;font-size:12.5px;padding:3px 7px}
+ #labVisits{flex:none;font-size:11.5px!important;padding:2px 8px!important}
+ main{display:flex;flex-direction:column;max-width:1420px;padding:0 18px 40px}
+ main>*{order:10;min-width:0}
+ main>.crumb{order:1}
+ main>.labhero,main>.hero{order:2}
+ main>.playpanel{order:3}
+ main>.cavedu-info-banner{order:20!important}
+ main>.tech-info-panel{order:21!important}
+ main>footer{order:30}
+ main>.hero{margin-top:10px}
+ .crumb{margin:4px 0 0;font-size:12px;gap:12px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+ .labhero{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;max-height:38px;margin:4px 0 6px;padding:6px 14px;border-radius:12px;overflow:hidden}
+ .labhero .tag{display:none}
+ .labhero h1{flex:none;max-width:55%;margin:0;font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .labhero p{flex:1 1 auto;min-width:0;margin:0;font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .labhero .chips{flex:none;flex-wrap:nowrap;margin:0}
+ .labhero .chip{padding:1px 8px;font-size:11px;white-space:nowrap}
+ .tabs{margin:4px 0 0;padding:3px;gap:5px;flex-wrap:nowrap;overflow-x:auto}
+ .tabs button{padding:4px 10px;font-size:11.5px;white-space:nowrap}
+ .labgrid,.grid{margin-top:6px;gap:12px}
+ .panel{margin:12px 0;padding:16px 18px}
+ .playpanel{margin:6px 0 12px;padding:12px 16px}
+ .playpanel>h2{margin:0 0 4px;font-size:15px;border-left-width:4px;padding-left:8px}
+ .playpanel canvas{display:block;width:min(880px,100%);margin:6px auto 0}
+ .playpanel .controls{margin-top:10px;gap:8px 18px}
+ .ctl label{font-size:12.5px;margin-bottom:2px}
+ .ctl input[type=range]{height:24px}
+ .ctl select{padding:6px 9px}
+ .metrics{margin-top:10px;gap:8px}
+ .metric{padding:8px 12px}
+ .metric b{font-size:1.25rem}
+ .verdict{margin-top:10px;padding:9px 14px}
+ .playpanel .hint{margin:8px 0 0;font-size:12.5px}
+}
 """
 
 LABJS = r"""
@@ -1825,7 +1872,7 @@ def lab_page(L):
     color=CATCOLOR[L["cat"]]; cat=CATNAME[L["cat"]]
     ctrls="\n".join(control_html(c) for c in L["controls"])
     sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
-    return (head_tags(f"{L['title']}｜CAVEDU Maker Playground", L["goal"], "../assets/lab.css") +
+    return (head_tags(f"{L['title']}｜CAVEDU Maker Playground", L["goal"], "../assets/lab.css?v=2") +
             header_html("../index.html", sisters) + f"""<main id="main">
 <nav class="crumb" aria-label="麵包屑導覽"><a href="../index.html">← 回首頁（全部 labs）</a><a href="../projects.html">天馬行空專題牆 →</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,{color} 0%,#23170e 165%)">
@@ -1865,7 +1912,7 @@ def index_page():
     sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
     return (head_tags("CAVEDU Maker Playground｜設計、製造、產品、永續",
                       "36 個互動式 Maker 模擬實驗室與 24 個台灣教室版動手做專題，涵蓋機構、電路、感測控制、設計製造與永續。",
-                      "assets/lab.css") +
+                      "assets/lab.css?v=2") +
             header_html("index.html", sisters) + f"""<main id="main">
 <section class="hero">
 <div class="kicker">CAVEDU MAKER PLAYGROUND</div>
@@ -1944,7 +1991,7 @@ def projects_page():
     sisters="".join(f'<a href="{u}">{esc(n)}</a>' for n,u in SISTERS)
     return (head_tags("天馬行空專題牆｜CAVEDU Maker Playground",
                       "24 個原創台灣教室版 Maker 專題，材料在五金行、文具店、蝦皮與光華商場都買得到。",
-                      "assets/lab.css") +
+                      "assets/lab.css?v=2") +
             header_html("index.html", sisters) + f"""<main id="main">
 <nav class="crumb" aria-label="麵包屑導覽"><a href="index.html">← 回首頁（{len(LABS)} labs）</a></nav>
 <section class="hero">
@@ -2023,7 +2070,7 @@ def project_page(P):
     mat="".join(f"<li>{esc(m)}</li>" for m in P["mat"])
     steps="".join(f"<li>{esc(s)}</li>" for s in P["steps"])
     variants="".join(f"<li>{esc(v)}</li>" for v in P["variants"])
-    return (head_tags(f"{P['title']}｜天馬行空專題牆", P["sell"], "../assets/lab.css") +
+    return (head_tags(f"{P['title']}｜天馬行空專題牆", P["sell"], "../assets/lab.css?v=2") +
             header_html("../index.html", sisters) + f"""<main id="main">
 <nav class="crumb" aria-label="麵包屑導覽"><a href="../projects.html">← 回專題牆</a><a href="../index.html">回首頁（{len(LABS)} labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,{color} 0%,#23170e 165%)">

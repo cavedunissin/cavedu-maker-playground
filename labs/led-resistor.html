@@ -226,7 +226,7 @@
   }
   var worst=null;
   var tol=inp.tol, vsMax=inp.vsMax, vfMin=inp.vfMin;
-  if(isFinite(tol)&&tol>=0&&tol<1&&isFinite(vsMax)&&isFinite(vfMin)){
+  if(isFinite(tol)&&tol>=0&&tol<1&&isFinite(vsMax)&&isFinite(vfMin)&&vsMax>=vs&&vfMin>=0&&vfMin<=vf){
    var rMin=r*(1-tol);
    var dvMax=Math.max(0,vsMax-vfMin);
    var iMaxMa=(dvMax/rMin)*1000;
@@ -252,10 +252,16 @@
    rows.push({name:"設計目標",kind:diff>0.05?"warn":"ok",label:diff>0.05?"高於目標":"未超目標",detail:"名目 "+fmt(res.iMa,2)+" mA（比目標 "+fmt(inp.targetMa,0)+" mA "+diffTxt+"）。"+sugTxt});
   }
   // 2. LED 額定
-  var ledKind="unknown", ledLabel="未知／無法核對", ledDet="";
+  var ledKind="unknown", ledLabel="資料不足，無法判斷", ledDet="";
   var hasPart=!!(inp.ledPart&&inp.ledPart.trim());
   var hasWork=isFinite(inp.ledWorkMax)&&inp.ledWorkMax>0;
   var hasAbs=isFinite(inp.ledAbsMax)&&inp.ledAbsMax>0;
+  var ledMissing=[];
+  if(!hasPart)ledMissing.push("LED 料號與規格書來源");
+  if(!hasWork)ledMissing.push("設計工作電流上限");
+  if(!hasAbs)ledMissing.push("絕對最大連續電流");
+  if(hasWork&&hasAbs&&inp.ledWorkMax>inp.ledAbsMax)ledMissing.push("設計上限大於絕對最大（資料不一致，請核對規格書）");
+  if(!res.worst)ledMissing.push("最壞情況資料（電阻容差、Vs,max、Vf,min，且須 Vs,max ≥ Vs、Vf,min ≤ Vf）");
   var iCheck=res.worst?Math.max(res.iMa,res.worst.iMaxMa):res.iMa;
   if(hasAbs && iCheck>=inp.ledAbsMax){
    ledKind="stop"; ledLabel="停止，重選";
@@ -263,19 +269,28 @@
   }else if(hasWork && iCheck>inp.ledWorkMax){
    ledKind="warn"; ledLabel="超出設計條件";
    ledDet="電流 "+fmt(iCheck,2)+" mA 超出輸入的設計工作上限 "+fmt(inp.ledWorkMax,1)+" mA。";
-  }else if(hasPart && (hasWork||hasAbs)){
+  }else if(ledMissing.length===0){
    ledKind="ok"; ledLabel="依輸入值未超出";
-   ledDet="料號「"+inp.ledPart.trim()+"」，名目 "+fmt(res.iMa,2)+" mA 未超出輸入上限（仍需依環境溫度與實物核對）。";
+   ledDet="料號「"+inp.ledPart.trim()+"」，名目 "+fmt(res.iMa,2)+" mA、最壞情況 "+fmt(res.worst.iMaxMa,2)+" mA 均未超出輸入上限（仍需依環境溫度與實物核對）。";
   }else{
-   ledDet="尚缺 LED 料號或規格書工作／絕對最大額定，不可用通用 30 mA 代替。";
+   ledDet="尚缺："+ledMissing.join("、")+"。資料未填齊前不給未超出結論，也不可用通用 30 mA 代替。";
   }
   rows.push({name:"LED 額定",kind:ledKind,label:ledLabel,detail:ledDet});
 
   // 3. 電阻額定
-  var rKind="unknown", rLabel="未知／無法核對", rDet="";
+  var rKind="unknown", rLabel="資料不足，無法判斷", rDet="";
   var hasRAllow=isFinite(inp.rAllowMw)&&inp.rAllowMw>0;
-  if(!hasRAllow){
-   rDet="尚缺電阻在實際環境下的允許耗散功率（mW），目前 PR = "+fmt(res.prMw,2)+" mW"+(res.worst?"，最壞情況 "+fmt(res.worst.prMaxMw,2)+" mW":"")+"。";
+  if(!hasRAllow||!res.worst){
+   var rMissing=[];
+   if(!hasRAllow)rMissing.push("電阻在實際環境下的允許耗散功率（mW）");
+   if(!res.worst)rMissing.push("最壞情況資料（電阻容差、Vs,max、Vf,min，且須 Vs,max ≥ Vs、Vf,min ≤ Vf）");
+   // 名目或已知最壞情況已超限時仍先報停，不被資料不足遮住
+   if(hasRAllow&&(res.prMw>inp.rAllowMw||(res.worst&&res.worst.prMaxMw>inp.rAllowMw))){
+    rKind="stop"; rLabel="停止，超出耗散";
+    rDet="耗散 "+fmt(Math.max(res.prMw,res.worst?res.worst.prMaxMw:0),2)+" mW 已超出允許值 "+fmt(inp.rAllowMw,0)+" mW。";
+   }else{
+    rDet="尚缺："+rMissing.join("、")+"。目前名目 PR = "+fmt(res.prMw,2)+" mW"+(res.worst?"，最壞情況 "+fmt(res.worst.prMaxMw,2)+" mW":"")+"；資料未填齊前不給未超出結論。";
+   }
   }else{
    var nomPct=(res.prMw/inp.rAllowMw)*100;
    if(res.prMw>inp.rAllowMw){
@@ -402,7 +417,7 @@
    vEl.textContent="停止：有一項以上條件已達或超出額定上限，請重新選用元件或電源後再試算。";
   }else if(j.overall==="unknown"){
    vEl.className="verdict warn";
-   vEl.textContent="紙上試算完成，但尚缺 LED 或電阻額定資料，無法核對是否可實作。";
+   vEl.textContent="資料不足，無法判斷：尚缺 LED 或電阻額定／最壞情況資料，未填齊前不給未超出結論，也無法核對是否可實作。";
   }else if(j.overall==="warn"){
    vEl.className="verdict warn";
    vEl.textContent="名目試算完成，請留意設計條件提示與誤差；任何一格都不代表網頁授權通電。";

@@ -88,7 +88,7 @@
   if(!res.valid)return [{name:"輸入檢查",kind:"stop",label:"停止",detail:res.reason}];
   var rows=[];
   // 1. 放電倍率
-  var cKind="unknown",cLabel="未知／無法核對",cDet="尚缺電池允許持續放電倍率（C），目前估算放電電流 "+fmt(res.current,2)+" A（"+fmt(res.crate,2)+"C）。不可假設所有電池都可承受 2C。";
+  var cKind="unknown",cLabel="資料不足，無法判斷",cDet="尚缺電池允許持續放電倍率（C），目前估算放電電流 "+fmt(res.current,2)+" A（"+fmt(res.crate,2)+"C）。不可假設所有電池都可承受 2C。";
   if(isFinite(inp.cMax)&&inp.cMax>0){
    if(res.crate>inp.cMax){cKind="stop";cLabel="停止，超倍率";cDet="估算放電倍率 "+fmt(res.crate,2)+"C 超出輸入允許值 "+fmt(inp.cMax,2)+"C，易發熱或觸發保護板。";}
    else if(Math.abs(res.crate-inp.cMax)<1e-6){cKind="warn";cLabel="恰達上限";cDet="估算放電倍率 "+fmt(res.crate,2)+"C 恰等於允許值 "+fmt(inp.cMax,2)+"C，無餘裕。";}
@@ -127,8 +127,10 @@
    ]);
   }
   var hasStop=rows.some(function(r){return r.kind==="stop";});
+  var cUnknown=rows.some(function(r){return r.name==="放電倍率 (C)"&&r.kind==="unknown";});
   verdict(hasStop?"停止：估算放電倍率超出允許上限，請換更大容量、更高倍率或降低負載。":
-   "紙上估算完成：用 Wh 比較不同電壓才公平；未填允許放電倍率（C）與實測前，不代表可安全通電。",hasStop?"bad":"warn");
+   cUnknown?"資料不足，無法判斷：尚缺電池允許持續放電倍率（C），未填前不給未超限結論；用 Wh 比較不同電壓才公平，未實測前不代表可安全通電。":
+   "依輸入值放電倍率未超限；但效率為試算假設、尚未實測，不代表可安全通電。",hasStop?"bad":"warn");
   document.getElementById("status-rows").innerHTML=rows.map(function(row){
    return "<tr><td><b>"+row.name+"</b></td><td>"+badgeHtml(row.kind,row.label)+"</td><td>"+row.detail+"</td></tr>";
   }).join("");

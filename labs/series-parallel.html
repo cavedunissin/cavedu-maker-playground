@@ -112,7 +112,7 @@
    rows.push({name:"拓撲與故障",kind:"ok",label:"全部導通",detail:"模型下 "+res.aliveCount+" / "+inp.n+" 顆導通，單顆最高分壓 "+fmt(res.maxV,2)+" V。"});
   }
   // 2. 單顆額定電壓
-  var vKind="unknown",vLabel="未知／無法核對",vDet="尚缺單顆負載額定電壓（V），無法判斷 "+fmt(res.maxV,2)+" V 是否超限。";
+  var vKind="unknown",vLabel="資料不足，無法判斷",vDet="尚缺單顆負載額定電壓（V），無法判斷 "+fmt(res.maxV,2)+" V 是否超限。";
   if(isFinite(inp.vRated)&&inp.vRated>0){
    if(res.maxV>inp.vRated){vKind="stop";vLabel="停止，超壓";vDet="單顆最高分壓 "+fmt(res.maxV,2)+" V 超出額定 "+fmt(inp.vRated,1)+" V，易燒毀。";}
    else if(Math.abs(res.maxV-inp.vRated)<1e-6){vKind="warn";vLabel="恰達上限";vDet="單顆分壓 "+fmt(res.maxV,2)+" V 恰等於額定 "+fmt(inp.vRated,1)+" V，無餘裕。";}
@@ -120,7 +120,7 @@
   }
   rows.push({name:"單顆額定電壓",kind:vKind,label:vLabel,detail:vDet});
   // 3. 電源總電流
-  var iKind="unknown",iLabel="未知／無法核對",iDet="尚缺電源與導線允許總電流（A），目前總電流 "+fmt(res.totalI,2)+" A。";
+  var iKind="unknown",iLabel="資料不足，無法判斷",iDet="尚缺電源與導線允許總電流（A），目前總電流 "+fmt(res.totalI,2)+" A。";
   if(isFinite(inp.iMax)&&inp.iMax>0){
    if(res.totalI>inp.iMax){iKind="stop";iLabel="停止，過流";iDet="總電流 "+fmt(res.totalI,2)+" A 超出允許上限 "+fmt(inp.iMax,2)+" A。";}
    else if(Math.abs(res.totalI-inp.iMax)<1e-6){iKind="warn";iLabel="恰達上限";iDet="總電流 "+fmt(res.totalI,2)+" A 恰等於上限 "+fmt(inp.iMax,2)+" A，無餘裕。";}
@@ -160,7 +160,7 @@
   var hasStop=rows.some(function(r){return r.kind==="stop";});
   var hasUnk=rows.some(function(r){return r.kind==="unknown";});
   verdict(hasStop?"停止：有項目超出額定上限或整串斷路，請先調整接法或電源。":
-   hasUnk?"紙上試算完成，但尚缺負載額定電壓或電源總電流上限，無法判定可通電。":
+   hasUnk?"資料不足，無法判斷：尚缺負載額定電壓或電源總電流上限，未填齊前不給未超出結論，也無法判定可通電。":
    "依目前輸入值未超出上限，仍須確認實物與導線規格後交教師複核。",hasStop?"bad":hasUnk?"warn":"");
   document.getElementById("status-rows").innerHTML=rows.map(function(row){
    return "<tr><td><b>"+row.name+"</b></td><td>"+badgeHtml(row.kind,row.label)+"</td><td>"+row.detail+"</td></tr>";

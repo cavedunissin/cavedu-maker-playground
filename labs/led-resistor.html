@@ -210,9 +210,18 @@
   if(!isFinite(vs)||!isFinite(vf)||!isFinite(targetMa)||!isFinite(r)||r<=0||targetMa<=0){
    return {valid:false,reason:"輸入包含非有限值、零阻值或非正目標電流"};
   }
+  var worst=null;
+  var tol=inp.tol, vsMax=inp.vsMax, vfMin=inp.vfMin;
+  if(isFinite(tol)&&tol>=0&&tol<1&&isFinite(vsMax)&&isFinite(vfMin)&&vsMax>=vs&&vfMin>=0&&vfMin<=vf){
+   var rMin=r*(1-tol);
+   var dvMax=Math.max(0,vsMax-vfMin);
+   var iMaxMa=(dvMax/rMin)*1000;
+   var prMaxMw=((dvMax*dvMax)/rMin)*1000;
+   worst={rMin:rMin,dvMax:dvMax,iMaxMa:iMaxMa,prMaxMw:prMaxMw};
+  }
   var dv=vs-vf;
   if(dv<=0){
-   return {valid:true,lackMargin:true,dv:dv,iA:0,iMa:0,prW:0,prMw:0,rTarget:NaN,suggestedR:null,ratio20:0};
+   return {valid:true,lackMargin:true,dv:dv,iA:0,iMa:0,prW:0,prMw:0,rTarget:NaN,suggestedR:null,ratio20:0,worst:worst};
   }
   var iA=dv/r;
   var iMa=iA*1000;
@@ -223,15 +232,6 @@
   var suggestedR=null;
   for(var k=0;k<STD_R.length;k++){
    if(STD_R[k]>=rTarget){suggestedR=STD_R[k];break;}
-  }
-  var worst=null;
-  var tol=inp.tol, vsMax=inp.vsMax, vfMin=inp.vfMin;
-  if(isFinite(tol)&&tol>=0&&tol<1&&isFinite(vsMax)&&isFinite(vfMin)&&vsMax>=vs&&vfMin>=0&&vfMin<=vf){
-   var rMin=r*(1-tol);
-   var dvMax=Math.max(0,vsMax-vfMin);
-   var iMaxMa=(dvMax/rMin)*1000;
-   var prMaxMw=((dvMax*dvMax)/rMin)*1000;
-   worst={rMin:rMin,dvMax:dvMax,iMaxMa:iMaxMa,prMaxMw:prMaxMw};
   }
   return {
    valid:true,lackMargin:false,dv:dv,iA:iA,iMa:iMa,prW:prW,prMw:prMw,
@@ -447,7 +447,7 @@
  bindSync("target","target-num");
  ["color","r","led-part","led-work-max","led-abs-max","r-allow","r-tol","vs-max","vf-min"].forEach(function(id){
   document.getElementById(id).addEventListener("input",function(){
-   if(id==="color"||id==="r")invalidateChecks();
+   invalidateChecks();
    update();
   });
  });
@@ -477,13 +477,20 @@
  // A/B 比較與複製工單
  function snapshotText(tag){
   var inp=readInputs(), res=calcCore(inp), j=judgeCore(inp,res);
-  return "["+tag+"] Vs="+inp.vs+"V, Vf="+inp.vf+"V, R="+inp.r+"Ω → I="+fmt(res.iMa,2)+"mA, PR="+fmt(res.prMw,2)+"mW｜LED:"+j.rows[1].label+"｜電阻:"+j.rows[2].label;
+  if(!res.valid) return null;
+  var ledLbl=(j.rows[1]&&j.rows[1].label)||"未知";
+  var rLbl=(j.rows[2]&&j.rows[2].label)||"未知";
+  return "["+tag+"] Vs="+inp.vs+"V, Vf="+inp.vf+"V, R="+inp.r+"Ω → I="+fmt(res.iMa,2)+"mA, PR="+fmt(res.prMw,2)+"mW｜LED:"+ledLbl+"｜電阻:"+rLbl;
  }
  function saveSlot(key){
   var txt=snapshotText("方案 "+key.toUpperCase());
+  var fb=document.getElementById("save-feedback");
+  if(!txt){
+   if(fb) fb.textContent="輸入資料不完整或無效，未儲存方案 "+key.toUpperCase()+"（原方案保留不變）。";
+   return;
+  }
   slots[key]=txt;
   document.getElementById("slot-"+key).innerHTML="<b>方案 "+key.toUpperCase()+"：</b>"+txt;
-  var fb=document.getElementById("save-feedback");
   try{localStorage.setItem("cavedu_led_slot_"+key,txt);fb.textContent="已暫存於本機瀏覽器（僅供比較，不代表核准）。";}
   catch(e){fb.textContent="已於目前頁面保留比較；本機儲存被停用，請改用「複製工單」或「列印」。";}
  }
@@ -499,6 +506,11 @@
  // 來源參數檢查
  if(location.search.indexOf("from=glow-backpack")>=0){
   document.getElementById("back-project-link").hidden=false;
+ }
+ var _pm=location.search.match(/[?&]ptype=(discrete|strip|unknown)/);
+ if(_pm){
+  var _pb=document.querySelector('.part-type-btn[data-ptype="'+_pm[1]+'"]');
+  if(_pb) _pb.click();
  }
  // 匯出供測試使用
  window.__LED_TEST__={calcCore:calcCore,judgeCore:judgeCore};

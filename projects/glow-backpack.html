@@ -148,6 +148,7 @@
    document.querySelectorAll(".part-type-btn").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
    guideEl.textContent=guides[t];
    calcBtn.style.opacity=(t==="discrete"?"1":".72");
+   if(calcBtn.tagName==="A") calcBtn.href="../labs/led-resistor.html?from=glow-backpack&ptype="+encodeURIComponent(t);
   });
  });
  var lb=document.getElementById("lightbox"), openBtn=document.getElementById("open-zoom"), closeBtn=document.getElementById("close-zoom");

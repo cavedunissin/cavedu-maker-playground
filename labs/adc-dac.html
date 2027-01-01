@@ -34,7 +34,7 @@
 <div class="mis"><b>先打破誤解：</b>analogRead 讀到的數字就是真實電壓，位元數越多、取樣越快就一定越準。</div>
 
 <div class="takeaway">核心重點：ADC 只做兩件事——每隔一段時間看一眼（取樣），把看到的電壓歸到最近的格子（量化）。格子多細看位元數，看得夠不夠勤看取樣率，兩者缺一不可。</div>
-<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">階層數 = 2ⁿ　，　LSB = Vref ÷ 2ⁿ　，　奈奎斯特條件：fs &gt; 2 × f訊號</div><ul><li>n = 位元數（bit），例如 Arduino Uno 的 ADC 是 10 bit</li><li>Vref = 參考電壓（V），量測範圍 0～Vref</li><li>LSB = 最小一格的電壓（V），數字跳一格代表的電壓變化</li><li>量化誤差最大約 ±LSB÷2，歸格子時被捨掉的部分</li><li>fs = 取樣率（Hz，每秒看幾次）；f訊號 = 訊號最高頻率（Hz）</li><li>混疊（aliasing）：fs 太慢時，高頻訊號會被誤認成假的低頻 f假 = |f − k·fs|（k 取最接近的整數）</li><li>DAC 輸出 Vout = 數值 ÷ 2ⁿ × Vref，先輸出階梯，再用低通濾波磨平；PWM 則是 duty = 數值 ÷ 2ⁿ，靠平均近似同一個電壓</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 4 bit、Vref = 5 V：階層數 2⁴ = 16 格，LSB = 5 ÷ 16 = 0.3125 V，量化誤差最大約 ±0.16 V——所以階梯看起來很粗。換成 Arduino 的 10 bit：1024 格，LSB = 5 ÷ 1024 ≈ 4.9 mV，2.5 V 讀到約 512。取樣方面，訊號 8 Hz 需要 fs &gt; 16 Hz；把 fs 拉到 10 Hz，8 Hz 會混疊成 |8 − 10| = 2 Hz 的假波形。</div><p><b>原理與提出者：</b>取樣定理由 Harry Nyquist（1928，電報傳輸）與 Claude Shannon（1949，通訊理論）奠定：只要取樣率超過訊號最高頻率的兩倍，原訊號就能完整重建，慢了就會混疊、資訊永久遺失，事後補救不回來。實務上感測器進 ADC 前常先加低通濾波（抗混疊濾波器），把太快的成分先擋掉；DAC 後面也加低通濾波，把階梯磨回平滑曲線。微控制器常沒有真 DAC，就用 PWM＋RC 濾波近似。</p></section>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">階層數 = 2ⁿ　，　LSB = Vref ÷ 2ⁿ　，　奈奎斯特條件：fs &gt; 2 × f訊號</div><ul><li>n = 位元數（bit），例如 Arduino Uno 的 ADC 是 10 bit</li><li>Vref = 參考電壓（V），量測範圍 0～Vref</li><li>LSB = 最小一格的電壓（V），數字跳一格代表的電壓變化</li><li>量化誤差最大約 ±LSB÷2，歸格子時被捨掉的部分</li><li>fs = 取樣率（Hz，每秒看幾次）；f訊號 = 訊號最高頻率（Hz）</li><li>混疊（aliasing）：fs 太慢時，高頻訊號會被誤認成假的低頻 f假 = |f − k·fs|（k 取最接近的整數）</li><li>DAC 輸出 Vout = 數值 ÷ 2ⁿ × Vref，先輸出階梯，再用低通濾波磨平；PWM 則是 duty = 數值 ÷ 2ⁿ，靠平均近似同一個電壓。注意最大碼是 2ⁿ−1，所以輸出最高只到 (2ⁿ−1)÷2ⁿ × Vref，永遠差 1 LSB 才碰到 Vref——位元數越少，這一格差越明顯（2 bit 時最高只有 3÷4 × Vref）</li></ul><div class="worked"><b>代入本頁預設值：</b>預設 4 bit、Vref = 5 V：階層數 2⁴ = 16 格，LSB = 5 ÷ 16 = 0.3125 V，量化誤差最大約 ±0.16 V——所以階梯看起來很粗。換成 Arduino 的 10 bit：1024 格，LSB = 5 ÷ 1024 ≈ 4.9 mV，2.5 V 讀到約 512。取樣方面，訊號 8 Hz 需要 fs &gt; 16 Hz；把 fs 拉到 10 Hz，8 Hz 會混疊成 |8 − 10| = 2 Hz 的假波形。</div><p><b>原理與提出者：</b>取樣定理由 Harry Nyquist（1928，電報傳輸）與 Claude Shannon（1949，通訊理論）奠定：只要取樣率超過訊號最高頻率的兩倍，原訊號就能完整重建，慢了就會混疊、資訊永久遺失，事後補救不回來。實務上感測器進 ADC 前常先加低通濾波（抗混疊濾波器），把太快的成分先擋掉；DAC 後面也加低通濾波，把階梯磨回平滑曲線。微控制器常沒有真 DAC，就用 PWM＋RC 濾波近似。</p></section>
 <details class="fold"><summary>教師提問</summary><p>手機錄音取樣率 44.1 kHz，為什麼偏偏是這個數字？它能錄到的最高頻率是多少？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Maker Playground 玩「ADC 與 DAC：類比和數位的翻譯官」這個 lab。頁面上有這些控制項：「模式」選單（ADC 取樣＋量化／DAC 階梯重建＋濾波／PWM 近似 DAC）、「訊號頻率」滑桿（1–60 Hz）、「取樣率 fs」滑桿（10–400 Hz）、「位元數」滑桿（2–12 bit）、「參考電壓 Vref」滑桿（1.8–5 V），調整後畫面與量化結果會即時更新。學習目標是：用取樣率與位元數看懂 ADC 量化、混疊與 DAC 重建，算出 LSB 解析度。要打破的誤解是：analogRead 讀到的數字就是真實電壓，位元數越多、取樣越快就一定越準。請你：(1) 用國中生能懂的話解釋背後原理；(2) 給我一組值得試的控制項數值組合，預測結果並說明為什麼；(3) 設計一個真的動手做的延伸專題，列材料與安全注意事項。</pre>
@@ -57,7 +57,7 @@ function update(){var mode=sv("mode"),fin=v("fin"),fs=v("fs"),bits=v("bits"),vre
  var levels=Math.pow(2,bits),lsb=vref/levels,nyq=fs/2;
  var alias=Math.abs(fin-Math.round(fin/fs)*fs);
  function sig(t){return vref*(0.5+0.42*Math.sin(2*Math.PI*fin*t))}
- function quant(x){var c=Math.round(x/vref*(levels-1));c=Math.max(0,Math.min(levels-1,c));return c/(levels-1)*vref}
+ function quant(x){var c=Math.round(x/vref*levels);c=Math.max(0,Math.min(levels-1,c));return c/levels*vref}
  clear();var Lx=64,Rx=688,T=44,B=292;
  function X(t){return Lx+(Rx-Lx)*t} function Y(volt){return B-(B-T)*volt/vref}
  line(Lx,T,Lx,B,"#8a5a33",2);line(Lx,B,Rx,B,"#8a5a33",2);
@@ -92,12 +92,13 @@ function update(){var mode=sv("mode"),fin=v("fin"),fs=v("fs"),bits=v("bits"),vre
  if(bits>=12&&fs>=400)txt("🦆 解析度拉滿，小鴨都看得清",Rx-8,T-14,"#9a4416","right",14);
  metrics([["階層數 2^"+bits,fmt(levels,0)+" 格"],["LSB 解析度",fmt(lsb*1000,lsb<0.01?2:1)+" mV"],
   ["量化誤差最大約","±"+fmt(lsb*500,lsb<0.01?2:1)+" mV"],["奈奎斯特上限 fs÷2",fmt(nyq,0)+" Hz"],
-  ["混疊後看起來像",fin>nyq?fmt(alias,0)+" Hz（假的！）":"無混疊"]]);
+  ["混疊後看起來像",fin>nyq?fmt(alias,0)+" Hz（假的！）":fin===nyq?"邊界：fs 恰好 = 2f":"無混疊"]]);
  verdict(fin>nyq?"取樣太慢！"+fin+" Hz 被誤認成 "+fmt(alias,0)+" Hz 的假波形，這就是混疊——資訊已經遺失，事後救不回來。提高 fs 或先低通濾波。":
+  fin===nyq?"邊界情況：fs 恰好等於訊號頻率的兩倍還不夠——奈奎斯特條件是 fs > 2f（嚴格大於）。現在每次取樣都剛好落在同一個相位，波形看起來像一條平線，振幅資訊已經遺失。把 fs 再提高一點。":
   bits<=3?"位元數太少，階梯很粗：電壓被歸到 "+levels+" 個格子，細節全被捨掉。":
   mode==="pwm"?"PWM 用脈波寬度編碼數值，經過 RC 低通濾波取平均，就近似 DAC 輸出。":
   "取樣夠勤、格子夠細，翻譯失真就小。試著把 fs 降到 "+fmt(2*fin,0)+" Hz 以下看混疊。",
-  fin>nyq?"warn":bits<=3?"warn":"");
+  fin>=nyq?"warn":bits<=3?"warn":"");
 }
 </script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
